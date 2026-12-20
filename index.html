@@ -41,19 +41,10 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .brand { font-size: 1.35rem; font-weight: 800; }
     .brand span { color: var(--accent); }
 
-    .controls {
-      display: flex;
-      gap: 0.6rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .controls { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
 
     input, select, button {
       font-family: inherit;
@@ -63,32 +54,11 @@
       font-size: 0.95rem;
     }
 
-    input, select {
-      background: var(--card);
-      color: var(--text);
-      outline: none;
-    }
+    input, select { background: var(--card); color: var(--text); outline: none; }
+    button { cursor: pointer; font-weight: 600; }
+    .cart-btn { background: var(--accent); color: #06121e; border: none; }
 
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    button:hover { opacity: 0.92; }
-    button:active { transform: scale(0.98); }
-
-    .cart-btn {
-      background: var(--accent);
-      color: #06121e;
-      border: none;
-    }
-
-    .hero {
-      max-width: 1120px;
-      margin: 2rem auto 1rem;
-      padding: 0 1.5rem;
-    }
-
+    .hero { max-width: 1120px; margin: 2rem auto 1rem; padding: 0 1.5rem; }
     .hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
     .hero p { margin: 0; color: var(--muted); max-width: 640px; line-height: 1.6; }
 
@@ -121,30 +91,12 @@
       font-size: 2.2rem;
     }
 
-    .tag {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-top: 0.6rem;
-    }
-
+    .tag { font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-top: 0.6rem; }
     .title { margin: 0.25rem 0; font-size: 1.08rem; }
     .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 0.4rem;
-    }
-
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; }
     .price { font-weight: 700; font-size: 1.05rem; color: var(--accent-2); }
-
-    .add-btn {
-      background: var(--card-2);
-      color: var(--text);
-    }
+    .add-btn { background: var(--card-2); color: var(--text); }
 
     .drawer-backdrop {
       position: fixed;
@@ -167,14 +119,7 @@
       gap: 1rem;
     }
 
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
     .cart-item {
       background: var(--card-2);
       border-radius: 12px;
@@ -185,13 +130,30 @@
       gap: 0.6rem;
     }
 
-    .checkout-btn {
-      width: 100%;
-      background: var(--accent-2);
-      color: #052e16;
-      border: none;
-      padding: 0.85rem;
+    .checkout-btn { width: 100%; background: var(--accent-2); color: #052e16; border: none; padding: 0.85rem; }
+
+    /* Admin Panel */
+    .admin-panel {
+      max-width: 1120px;
+      margin: 0 auto 3rem;
+      padding: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: none;
     }
+    .admin-panel.open { display: block; }
+    .admin-row {
+      display: grid;
+      grid-template-columns: 1fr 120px auto;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+    .save-btn { background: var(--accent-2); color: #052e16; border: none; }
+    .reset-btn { background: var(--card-2); color: var(--text); }
 
     footer {
       text-align: center;
@@ -199,7 +161,13 @@
       padding: 2rem 1rem 3rem;
       border-top: 1px solid var(--border);
       font-size: 0.9rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
     }
+    .admin-link { background: transparent; color: var(--accent); border: 1px solid var(--border); padding: 0.35rem 0.7rem; }
   </style>
 </head>
 <body>
@@ -224,6 +192,19 @@
 
   <main class="grid" id="productsGrid"></main>
 
+  <section class="admin-panel" id="adminPanel">
+    <h2 style="margin-top:0;">پەنێلی دەستکاری نرخەکان (Azmar shop)</h2>
+    <p style="color:var(--muted);font-size:0.9rem;">
+      نرخەکان بگۆڕە و <strong>پاشەکەوت</strong> بکە. بۆ ئەوەی هەموو کڕیارەکان بیبینن، دواتر <strong>کۆپی JSON</strong> بکە و لە GitHub نوێی بکەرەوە.
+    </p>
+    <div id="adminList"></div>
+    <div class="admin-actions">
+      <button class="save-btn" id="savePricesBtn">پاشەکەوتکردن</button>
+      <button class="reset-btn" id="copyJsonBtn">کۆپی JSON</button>
+      <button class="reset-btn" id="resetPricesBtn">گەڕانەوە بۆ سەرەتا</button>
+    </div>
+  </section>
+
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer">
       <div class="row">
@@ -239,12 +220,16 @@
     </aside>
   </div>
 
-  <footer>Azmar shop — پشتگیری تیکتی سێرڤەر و دیسکۆرد</footer>
+  <footer>
+    <span>Azmar shop — پشتگیری تیکتی سێرڤەر و دیسکۆرد</span>
+    <button class="admin-link" id="toggleAdminBtn">Admin Panel</button>
+  </footer>
 
   <script>
     const DISCORD_USER_ID = "1216346530638991382";
+    const ADMIN_PASS = "ayman@2009";
 
-    const products = [
+    const defaultProducts = [
       { id: 1, name: "Discord Nitro Boost (1 Month)", cat: "nitro", price: 10, icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 28, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       { id: 3, name: "FiveM Starter Supporter", cat: "fivem", price: 15, icon: "🏙️", desc: "پاکێجی پشتگیری یاریزان و مافی تایبەت لەناو سێرڤەر." },
@@ -253,7 +238,13 @@
       { id: 6, name: "Temporary Spoofer Key", cat: "spoofer", price: 18, icon: "🔑", desc: "کلیلی کاتیی خێرا بۆ بەکارهێنانی ڕۆژانە." }
     ];
 
+    function cloneProducts() {
+      return JSON.parse(JSON.stringify(defaultProducts));
+    }
+
+    let products = JSON.parse(localStorage.getItem("azmar_products") || "null") || cloneProducts();
     let cart = JSON.parse(localStorage.getItem("azmar_server_cart") || "[]");
+    let adminUnlocked = false;
 
     const grid = document.getElementById("productsGrid");
     const searchInput = document.getElementById("searchInput");
@@ -262,6 +253,8 @@
     const cartItems = document.getElementById("cartItems");
     const cartTotal = document.getElementById("cartTotal");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminList = document.getElementById("adminList");
 
     function saveCart() {
       localStorage.setItem("azmar_server_cart", JSON.stringify(cart));
@@ -308,16 +301,15 @@
 
     function renderCart() {
       cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
-
       if (!cart.length) {
         cartItems.innerHTML = `<p style="color:var(--muted)">سەبەتەکەت بەتاڵە.</p>`;
         cartTotal.textContent = "$0";
         return;
       }
-
       let sum = 0;
       cartItems.innerHTML = cart.map(item => {
         const p = products.find(x => x.id === item.id);
+        if (!p) return "";
         sum += p.price * item.qty;
         return `
           <div class="cart-item">
@@ -332,6 +324,53 @@
       cartTotal.textContent = `$${sum}`;
     }
 
+    function renderAdminList() {
+      adminList.innerHTML = products.map(p => `
+        <div class="admin-row">
+          <div><strong>${p.name}</strong></div>
+          <input type="number" min="0" step="0.5" data-id="${p.id}" value="${p.price}" />
+          <span style="color:var(--muted);">$</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+      if (!adminUnlocked) {
+        const pass = prompt("پاسۆردی پەنێل بنووسە:");
+        if (pass !== ADMIN_PASS) return alert("پاسۆرد هەڵەیە.");
+        adminUnlocked = true;
+      }
+      adminPanel.classList.toggle("open");
+      renderAdminList();
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("savePricesBtn").addEventListener("click", () => {
+      adminList.querySelectorAll("input[type='number']").forEach(inp => {
+        const id = Number(inp.dataset.id);
+        const val = Number(inp.value);
+        const prod = products.find(p => p.id === id);
+        if (prod && !Number.isNaN(val) && val >= 0) prod.price = val;
+      });
+      localStorage.setItem("azmar_products", JSON.stringify(products));
+      renderProducts();
+      renderCart();
+      alert("نرخەکان پاشەکەوت کران.");
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      const json = JSON.stringify(products.map(({ id, name, price }) => ({ id, name, price })), null, 2);
+      navigator.clipboard.writeText(json).then(() => alert("JSON کۆپی کرا."));
+    });
+
+    document.getElementById("resetPricesBtn").addEventListener("click", () => {
+      products = cloneProducts();
+      localStorage.removeItem("azmar_products");
+      renderAdminList();
+      renderProducts();
+      renderCart();
+    });
+
     searchInput.addEventListener("input", renderProducts);
     categorySelect.addEventListener("change", renderProducts);
     document.getElementById("openCartBtn").addEventListener("click", () => drawerBackdrop.classList.add("open"));
@@ -342,14 +381,12 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (!cart.length) return alert("سەرەتا پاکێجێک زیاد بکە.");
-
       const lines = cart.map(i => {
         const p = products.find(x => x.id === i.id);
         return `- ${p.name} x${i.qty} ($${p.price * i.qty})`;
       });
-      const total = cart.reduce((sum, i) => sum + products.find(x => x.id === i.id).price * i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (products.find(x => x.id === i.id)?.price || 0) * i.qty, 0);
       const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total}`;
-
       navigator.clipboard.writeText(message).catch(() => {});
       alert("داواکارییەکەت کۆپی کرا! ئێستا چاتی دیسکۆرد دەکرێتەوە، تەنیا Paste بکە و بینێرە.");
       window.open(`https://discord.com/users/${DISCORD_USER_ID}`, "_blank");
