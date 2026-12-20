@@ -236,19 +236,20 @@
   <script>
     const DISCORD_USER_ID = "1216346530638991382";
     const ADMIN_PASS = "ayman@2009";
+    const STORAGE_KEY = "azmar_products_v2";
 
     const defaultProducts = [
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 10, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
-      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 28, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
-      { id: 3, name: "Fivem start spoofer", cat: "spoofer", price: 15, img: "./download%20(43).jpg", icon: "🛡️", desc: "پاکێجی دەستپێکی سپووفەری FiveM بۆ سێرڤەر و یاری." },
-      { id: 7, name: "Rob bun cheat", cat: "cheat", price: 20, img: "./Good%20Morning_.jpg", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 11.99, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 5, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 3, name: "Fivem start spoofer", cat: "spoofer", price: 17, img: "./download%20(43).jpg", icon: "🛡️", desc: "پاکێجی دەستپێکی سپووفەری FiveM بۆ سێرڤەر و یاری." },
+      { id: 7, name: "Rob bun cheat", cat: "cheat", price: 22, img: "./Good%20Morning_.jpg", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
     function cloneProducts() {
       return JSON.parse(JSON.stringify(defaultProducts));
     }
 
-    let products = JSON.parse(localStorage.getItem("azmar_products") || "null") || cloneProducts();
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || cloneProducts();
     let cart = JSON.parse(localStorage.getItem("azmar_server_cart") || "[]");
     let adminUnlocked = false;
 
@@ -358,7 +359,7 @@
         const prod = products.find(p => p.id === id);
         if (prod && !Number.isNaN(val) && val >= 0) prod.price = val;
       });
-      localStorage.setItem("azmar_products", JSON.stringify(products));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
       renderProducts();
       renderCart();
       alert("نرخەکان پاشەکەوت کران.");
@@ -371,7 +372,7 @@
 
     document.getElementById("resetPricesBtn").addEventListener("click", () => {
       products = cloneProducts();
-      localStorage.removeItem("azmar_products");
+      localStorage.removeItem(STORAGE_KEY);
       renderAdminList();
       renderProducts();
       renderCart();
