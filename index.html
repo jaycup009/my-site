@@ -219,7 +219,7 @@
 
   <section class="hero">
     <h1>Azmar shop — سێرڤەر و خزمەتگوزاری دیجیتاڵی</h1>
-    <p>پاکێجەکانی سێرڤەر، Discord Nitro، و HWID Spoofer هەڵبژێرە و داواکارییەکەت لە سەبەتەدا ئامادە بکە.</p>
+    <p>پاکێجەکانی سێرڤەر، Discord Nitro، و HWID Spoofer هەڵبژێرە و داواکارییەکەت ڕاستەوخۆ بنێرە بۆ دیسکۆردی ئێمە.</p>
   </section>
 
   <main class="grid" id="productsGrid"></main>
@@ -235,13 +235,15 @@
         <strong>کۆی گشتی:</strong>
         <strong id="cartTotal">$0</strong>
       </div>
-      <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری</button>
+      <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری لە دیسکۆرد</button>
     </aside>
   </div>
 
   <footer>Azmar shop — پشتگیری تیکتی سێرڤەر و دیسکۆرد</footer>
 
   <script>
+    const DISCORD_USER_ID = "1216346530638991382";
+
     const products = [
       { id: 1, name: "Discord Nitro Boost (1 Month)", cat: "nitro", price: 10, icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 28, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
@@ -340,11 +342,17 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (!cart.length) return alert("سەرەتا پاکێجێک زیاد بکە.");
+
       const lines = cart.map(i => {
         const p = products.find(x => x.id === i.id);
         return `- ${p.name} x${i.qty} ($${p.price * i.qty})`;
       });
-      alert("داواکاریی Azmar shop ئامادەیە (تیکتی دیسکۆرد بنێرە):\n" + lines.join("\n"));
+      const total = cart.reduce((sum, i) => sum + products.find(x => x.id === i.id).price * i.qty, 0);
+      const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total}`;
+
+      navigator.clipboard.writeText(message).catch(() => {});
+      alert("داواکارییەکەت کۆپی کرا! ئێستا چاتی دیسکۆرد دەکرێتەوە، تەنیا Paste بکە و بینێرە.");
+      window.open(`https://discord.com/users/${DISCORD_USER_ID}`, "_blank");
     });
 
     renderProducts();
