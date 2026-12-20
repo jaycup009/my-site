@@ -6,14 +6,15 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg: #070b14;
-      --card: #0f172a;
-      --card-2: #162036;
+      --bg: #050811;
+      --card: rgba(13, 21, 42, 0.88);
+      --card-2: #172342;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #9fb0cc;
       --accent: #38bdf8;
+      --accent-pink: #a855f7;
       --accent-2: #22c55e;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(56, 189, 248, 0.18);
     }
 
     * { box-sizing: border-box; }
@@ -21,17 +22,55 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 58%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Gaming Grid + Aura (Silent, no audio) */
+    .bg-fx {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.12), transparent 48%),
+        linear-gradient(180deg, #070c1a 0%, #050811 100%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+      animation: gridDrift 18s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(46px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+      50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.18); }
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(14px);
+      background: rgba(6, 10, 20, 0.78);
       border-bottom: 1px solid var(--border);
       padding: 1rem 1.5rem;
       display: flex;
@@ -41,75 +80,165 @@
       flex-wrap: wrap;
     }
 
-    .brand { font-size: 1.35rem; font-weight: 800; }
-    .brand span { color: var(--accent); }
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
 
     .controls { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
 
     input, select, button {
       font-family: inherit;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      padding: 0.6rem 0.9rem;
+      padding: 0.62rem 0.95rem;
       font-size: 0.95rem;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    input, select { background: var(--card); color: var(--text); outline: none; }
-    button { cursor: pointer; font-weight: 600; }
-    .cart-btn { background: var(--accent); color: #06121e; border: none; }
+    input, select { background: rgba(15, 23, 42, 0.9); color: var(--text); outline: none; }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+    button { cursor: pointer; font-weight: 700; }
+    button:active { transform: scale(0.97); }
 
-    .hero { max-width: 1120px; margin: 2rem auto 1rem; padding: 0 1.5rem; }
-    .hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
-    .hero p { margin: 0; color: var(--muted); max-width: 640px; line-height: 1.6; }
+    .cart-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+      color: #050811;
+      border: none;
+      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.25);
+    }
+
+    .hero {
+      max-width: 1140px;
+      margin: 2rem auto 1rem;
+      padding: 1.8rem;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(125deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.08) 55%, rgba(13, 21, 42, 0.9));
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+    .hero p { margin: 0; color: var(--muted); max-width: 680px; line-height: 1.65; }
 
     .grid {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 1.5rem auto 3rem;
-      padding: 0 1.5rem;
+      padding: 0 0.2rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 0.95rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), transparent 45%, rgba(168, 85, 247, 0.12));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+    .card:hover::before { opacity: 1; }
+
     .thumb {
-      height: 120px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--card-2), #0b1120);
+      height: 132px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.22), transparent 65%),
+        linear-gradient(135deg, var(--card-2), #090f1d);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       display: grid;
       place-items: center;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       overflow: hidden;
+      position: relative;
     }
 
     .thumb img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      border-radius: 8px;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
     }
+    .card:hover .thumb img { transform: scale(1.06); }
 
-    .tag { font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-top: 0.6rem; }
-    .title { margin: 0.25rem 0; font-size: 1.08rem; }
-    .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-top: 0.7rem;
+    }
+    .title { margin: 0.4rem 0 0.25rem; font-size: 1.1rem; }
+    .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; }
-    .price { font-weight: 700; font-size: 1.05rem; color: var(--accent-2); }
-    .add-btn { background: var(--card-2); color: var(--text); }
+    .price { font-weight: 800; font-size: 1.1rem; color: var(--accent-2); text-shadow: 0 0 14px rgba(34, 197, 94, 0.25); }
+    .add-btn {
+      background: linear-gradient(135deg, var(--card-2), #233560);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .add-btn:hover { border-color: var(--accent); box-shadow: 0 0 16px rgba(56, 189, 248, 0.22); }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
       display: none;
       justify-content: flex-end;
       z-index: 30;
@@ -119,7 +248,7 @@
     .drawer {
       width: min(410px, 100vw);
       height: 100%;
-      background: var(--card);
+      background: #0d152a;
       border-left: 1px solid var(--border);
       padding: 1.3rem;
       display: flex;
@@ -130,6 +259,7 @@
     .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
     .cart-item {
       background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
       padding: 0.85rem;
       display: flex;
@@ -138,16 +268,22 @@
       gap: 0.6rem;
     }
 
-    .checkout-btn { width: 100%; background: var(--accent-2); color: #052e16; border: none; padding: 0.85rem; }
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-2), #10b981);
+      color: #042111;
+      border: none;
+      padding: 0.88rem;
+    }
 
     /* Admin Panel */
     .admin-panel {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto 3rem;
-      padding: 1.25rem;
+      padding: 1.35rem;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       display: none;
     }
     .admin-panel.open { display: block; }
@@ -156,8 +292,8 @@
       grid-template-columns: 1fr 120px auto;
       gap: 0.6rem;
       align-items: center;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .admin-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
     .save-btn { background: var(--accent-2); color: #052e16; border: none; }
@@ -175,12 +311,18 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .admin-link { background: transparent; color: var(--accent); border: 1px solid var(--border); padding: 0.35rem 0.7rem; }
+    .admin-link { background: rgba(56, 189, 248, 0.08); color: var(--accent); border: 1px solid var(--border); padding: 0.38rem 0.78rem; }
   </style>
 </head>
 <body>
+  <div class="bg-fx"></div>
+  <div class="bg-grid"></div>
+
   <header>
-    <div class="brand">Azmar <span>shop</span></div>
+    <div class="brand">
+      <span class="live-dot"></span>
+      Azmar <span>shop</span>
+    </div>
     <div class="controls">
       <input id="searchInput" type="search" placeholder="گەڕان لە خزمەتگوزارییەکان..." />
       <select id="categorySelect">
@@ -194,11 +336,11 @@
   </header>
 
   <section class="hero">
+    <div class="hero-badge">✦ CYBER EDITION • GIF READY</div>
     <h1>Azmar shop — سێرڤەر و خزمەتگوزاری دیجیتاڵی</h1>
     <p>پاکێجەکانی Discord Nitro، HWID Spoofer، و Rob bun cheat هەڵبژێرە و داواکارییەکەت ڕاستەوخۆ بنێرە بۆ دیسکۆردی ئێمە.</p>
+    <main class="grid" id="productsGrid"></main>
   </section>
-
-  <main class="grid" id="productsGrid"></main>
 
   <section class="admin-panel" id="adminPanel">
     <h2 style="margin-top:0;">پەنێلی دەستکاری نرخەکان (Azmar shop)</h2>
@@ -238,6 +380,7 @@
     const ADMIN_PASS = "ayman@2009";
     const STORAGE_KEY = "azmar_products_v2";
 
+    // دەتوانیت وێنەی .gif لە GitHub بەرز بکەیتەوە و ناوەکەی لە img دابنێیت (بۆ نموونە "./rob-bun.gif")
     const defaultProducts = [
       { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 11.99, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 5, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
@@ -281,7 +424,7 @@
       grid.innerHTML = filtered.map(p => `
         <article class="card">
           <div>
-            <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" />` : p.icon}</div>
+            <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
             <div class="tag">${p.cat.toUpperCase()}</div>
             <h3 class="title">${p.name}</h3>
             <p class="desc">${p.desc}</p>
