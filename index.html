@@ -89,6 +89,14 @@
       display: grid;
       place-items: center;
       font-size: 2.2rem;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
     .tag { font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-top: 0.6rem; }
@@ -230,7 +238,7 @@
     const ADMIN_PASS = "ayman@2009";
 
     const defaultProducts = [
-      { id: 1, name: "Discord Nitro Boost (1 Month)", cat: "nitro", price: 10, icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 10, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 28, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       { id: 3, name: "FiveM Starter Supporter", cat: "fivem", price: 15, icon: "🏙️", desc: "پاکێجی پشتگیری یاریزان و مافی تایبەت لەناو سێرڤەر." },
       { id: 4, name: "FiveM VIP Garage & Plate", cat: "fivem", price: 25, icon: "🚘", desc: "تابلۆی تایبەت و شوێنی زیادە بۆ ئۆتۆمبێلەکانت." },
@@ -274,7 +282,7 @@
       grid.innerHTML = filtered.map(p => `
         <article class="card">
           <div>
-            <div class="thumb">${p.icon}</div>
+            <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" />` : p.icon}</div>
             <div class="tag">${p.cat.toUpperCase()}</div>
             <h3 class="title">${p.name}</h3>
             <p class="desc">${p.desc}</p>
