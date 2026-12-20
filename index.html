@@ -6,11 +6,11 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #1f2937;
-      --text: #f9fafb;
-      --muted: #9ca3af;
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-2: #162036;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --border: rgba(255, 255, 255, 0.08);
@@ -21,7 +21,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 58%);
       color: var(--text);
       min-height: 100vh;
     }
@@ -31,7 +31,7 @@
       top: 0;
       z-index: 10;
       backdrop-filter: blur(12px);
-      background: rgba(11, 17, 32, 0.8);
+      background: rgba(7, 11, 20, 0.85);
       border-bottom: 1px solid var(--border);
       padding: 1rem 1.5rem;
       display: flex;
@@ -44,10 +44,8 @@
     .brand {
       font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
       color: var(--text);
     }
-
     .brand span { color: var(--accent); }
 
     .controls {
@@ -76,7 +74,6 @@
       font-weight: 600;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
     button:hover { opacity: 0.92; }
     button:active { transform: scale(0.98); }
 
@@ -87,25 +84,20 @@
     }
 
     .hero {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 2rem auto 1rem;
       padding: 0 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
     }
 
-    .hero h1 { margin: 0 0 0.4rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
-    .hero p { margin: 0; color: var(--muted); max-width: 560px; }
+    .hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    .hero p { margin: 0; color: var(--muted); max-width: 640px; line-height: 1.6; }
 
     .grid {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 1.5rem auto 3rem;
       padding: 0 1.5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 1.2rem;
     }
 
@@ -113,7 +105,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.1rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -121,22 +113,23 @@
     }
 
     .thumb {
-      height: 130px;
+      height: 120px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--card-2), #0f172a);
+      background: linear-gradient(135deg, var(--card-2), #0b1120);
       display: grid;
       place-items: center;
-      font-size: 2.3rem;
+      font-size: 2.2rem;
     }
 
     .tag {
       font-size: 0.78rem;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
+      margin-top: 0.6rem;
     }
 
-    .title { margin: 0.2rem 0; font-size: 1.08rem; }
-    .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    .title { margin: 0.25rem 0; font-size: 1.08rem; }
+    .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 
     .row {
       display: flex;
@@ -153,7 +146,6 @@
       color: var(--text);
     }
 
-    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -162,11 +154,10 @@
       justify-content: flex-end;
       z-index: 30;
     }
-
     .drawer-backdrop.open { display: flex; }
 
     .drawer {
-      width: min(400px, 100vw);
+      width: min(410px, 100vw);
       height: 100%;
       background: var(--card);
       border-left: 1px solid var(--border);
@@ -187,7 +178,7 @@
     .cart-item {
       background: var(--card-2);
       border-radius: 12px;
-      padding: 0.8rem;
+      padding: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -199,7 +190,7 @@
       background: var(--accent-2);
       color: #052e16;
       border: none;
-      padding: 0.8rem;
+      padding: 0.85rem;
     }
 
     footer {
@@ -215,22 +206,20 @@
   <header>
     <div class="brand">Azmar <span>shop</span></div>
     <div class="controls">
-      <input id="searchInput" type="search" placeholder="گەڕان بۆ بەرهەم..." />
+      <input id="searchInput" type="search" placeholder="گەڕان لە خزمەتگوزارییەکان..." />
       <select id="categorySelect">
         <option value="all">هەموو بەشەکان</option>
-        <option value="gear">ئامێر و گەیمینگ</option>
-        <option value="audio">دەنگ و هێدسێت</option>
-        <option value="accessories">ئێکسسوارات</option>
+        <option value="nitro">Discord Nitro</option>
+        <option value="fivem">FiveM Packs</option>
+        <option value="spoofer">HWID Spoofer</option>
       </select>
       <button class="cart-btn" id="openCartBtn">سەبەتە (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
   <section class="hero">
-    <div>
-      <h1>بەخێربێیت بۆ Azmar shop</h1>
-      <p>فرۆشگایەکی خێرا و سادە بۆ بەرهەمە هەڵبژێردراوەکان — بەرهەمەکان زیاد بکە بۆ سەبەتە و داواکارییەکەت ئامادە بکە.</p>
-    </div>
+    <h1>Azmar shop — سێرڤەر و خزمەتگوزاری دیجیتاڵی</h1>
+    <p>پاکێجەکانی سێرڤەر، Discord Nitro، و HWID Spoofer هەڵبژێرە و داواکارییەکەت لە سەبەتەدا ئامادە بکە.</p>
   </section>
 
   <main class="grid" id="productsGrid"></main>
@@ -250,19 +239,19 @@
     </aside>
   </div>
 
-  <footer>Azmar shop — هەموو مافێک پارێزراوە</footer>
+  <footer>Azmar shop — پشتگیری تیکتی سێرڤەر و دیسکۆرد</footer>
 
   <script>
     const products = [
-      { id: 1, name: "Azmar Pro Headset", cat: "audio", price: 65, icon: "🎧", desc: "دەنگی ڕوون و گونجاو بۆ یاری و گفتوگۆی درێژ." },
-      { id: 2, name: "Mechanical Keycap Set", cat: "gear", price: 35, icon: "⌨️", desc: "کوالێتی بەرز بە ڕەنگی جێگیر و هەستی خۆش." },
-      { id: 3, name: "Speed Desk Mat XL", cat: "accessories", price: 22, icon: "🖱️", desc: "ڕووی نەرم بۆ جووڵەی خێرا و وردی ماوس." },
-      { id: 4, name: "USB-C Hub 7-in-1", cat: "accessories", price: 40, icon: "🔌", desc: "بەستنی چەند ئامێرێک بە خێرایی بەرز بۆ لاپتۆپ." },
-      { id: 5, name: "Studio Condenser Mic", cat: "audio", price: 85, icon: "🎙️", desc: "تۆمارکردنی دەنگ بە کەمترین ژاوەژاو." },
-      { id: 6, name: "RGB Monitor Lightbar", cat: "gear", price: 48, icon: "💡", desc: "ڕووناککردنەوەی مێز بەبێ دروستکردنی ڕەنگدانەوە لەسەر شاشە." }
+      { id: 1, name: "Discord Nitro Boost (1 Month)", cat: "nitro", price: 10, icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 28, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 3, name: "FiveM Starter Supporter", cat: "fivem", price: 15, icon: "🏙️", desc: "پاکێجی پشتگیری یاریزان و مافی تایبەت لەناو سێرڤەر." },
+      { id: 4, name: "FiveM VIP Garage & Plate", cat: "fivem", price: 25, icon: "🚘", desc: "تابلۆی تایبەت و شوێنی زیادە بۆ ئۆتۆمبێلەکانت." },
+      { id: 5, name: "Permanent HWID Spoofer", cat: "spoofer", price: 35, icon: "🛡️", desc: "گۆڕینی ناسنامەی ڕەقەکاڵا بۆ تاقیکردنەوە و چاککردنەوەی کێشەی بان." },
+      { id: 6, name: "Temporary Spoofer Key", cat: "spoofer", price: 18, icon: "🔑", desc: "کلیلی کاتیی خێرا بۆ بەکارهێنانی ڕۆژانە." }
     ];
 
-    let cart = JSON.parse(localStorage.getItem("azmar_cart") || "[]");
+    let cart = JSON.parse(localStorage.getItem("azmar_server_cart") || "[]");
 
     const grid = document.getElementById("productsGrid");
     const searchInput = document.getElementById("searchInput");
@@ -273,7 +262,7 @@
     const drawerBackdrop = document.getElementById("drawerBackdrop");
 
     function saveCart() {
-      localStorage.setItem("azmar_cart", JSON.stringify(cart));
+      localStorage.setItem("azmar_server_cart", JSON.stringify(cart));
       renderCart();
     }
 
@@ -300,7 +289,7 @@
             <button class="add-btn" onclick="addToCart(${p.id})">زیادکردن</button>
           </div>
         </article>
-      `).join("") || `<p style="color:var(--muted)">هیچ بەرهەمێک نەدۆزرایەوە.</p>`;
+      `).join("") || `<p style="color:var(--muted)">هیچ پاکێجێک نەدۆزرایەوە.</p>`;
     }
 
     function addToCart(id) {
@@ -316,8 +305,7 @@
     }
 
     function renderCart() {
-      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-      cartCount.textContent = totalQty;
+      cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
 
       if (!cart.length) {
         cartItems.innerHTML = `<p style="color:var(--muted)">سەبەتەکەت بەتاڵە.</p>`;
@@ -344,7 +332,6 @@
 
     searchInput.addEventListener("input", renderProducts);
     categorySelect.addEventListener("change", renderProducts);
-
     document.getElementById("openCartBtn").addEventListener("click", () => drawerBackdrop.classList.add("open"));
     document.getElementById("closeCartBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
     drawerBackdrop.addEventListener("click", (e) => {
@@ -352,12 +339,12 @@
     });
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
-      if (!cart.length) return alert("سەرەتا بەرهەمێک زیاد بکە.");
+      if (!cart.length) return alert("سەرەتا پاکێجێک زیاد بکە.");
       const lines = cart.map(i => {
         const p = products.find(x => x.id === i.id);
         return `- ${p.name} x${i.qty} ($${p.price * i.qty})`;
       });
-      alert("داواکاریی Azmar shop ئامادەیە:\n" + lines.join("\n"));
+      alert("داواکاریی Azmar shop ئامادەیە (تیکتی دیسکۆرد بنێرە):\n" + lines.join("\n"));
     });
 
     renderProducts();
