@@ -29,7 +29,6 @@
       position: relative;
     }
 
-    /* Animated Gaming Grid + Aura (Silent, no audio) */
     .bg-fx {
       position: fixed;
       inset: 0;
@@ -276,7 +275,6 @@
       padding: 0.88rem;
     }
 
-    /* Admin Panel */
     .admin-panel {
       max-width: 1140px;
       margin: 0 auto 3rem;
@@ -312,6 +310,11 @@
       align-items: center;
     }
     .admin-link { background: rgba(56, 189, 248, 0.08); color: var(--accent); border: 1px solid var(--border); padding: 0.38rem 0.78rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-grid, .hero { animation: none; }
+      .card, .thumb img, button { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -380,7 +383,6 @@
     const ADMIN_PASS = "ayman@2009";
     const STORAGE_KEY = "azmar_products_v2";
 
-    // دەتوانیت وێنەی .gif لە GitHub بەرز بکەیتەوە و ناوەکەی لە img دابنێیت (بۆ نموونە "./rob-bun.gif")
     const defaultProducts = [
       { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 11.99, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 5, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
