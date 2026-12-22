@@ -34,6 +34,71 @@
         var(--bg-0);
     }
 
+    /* Promo Countdown Banner */
+    .promo-banner {
+      position: relative;
+      z-index: 25;
+      background: #0b0d12;
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.55rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .promo-banner.hidden { display: none; }
+    .promo-banner-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      direction: ltr;
+    }
+    .promo-banner-code {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.12rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.6px;
+    }
+    .promo-banner-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .promo-copy-btn {
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.34rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .promo-copy-btn:hover { background: #be123c; }
+    .promo-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .promo-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
     /* Split Login Gate Screen */
     .gate-screen {
       position: fixed;
@@ -315,6 +380,21 @@
   </style>
 </head>
 <body>
+  <div class="promo-banner" id="promoBanner" role="region" aria-label="Promo countdown">
+    <div class="promo-banner-text">
+      <span>⚡</span>
+      <strong id="promoBannerDiscount">-20%</strong>
+      <span id="promoBannerOff">off — use code</span>
+      <span class="promo-banner-code">HEWRRTX</span>
+      <span id="promoBannerEnds">— Ends in</span>
+      <strong id="promoCountdown">2d 00h 00m 00s</strong>
+    </div>
+    <div class="promo-banner-actions">
+      <button class="promo-copy-btn" type="button" id="promoCopyBtn">Copy</button>
+      <button class="promo-close-btn" type="button" id="promoCloseBtn" aria-label="Close">×</button>
+    </div>
+  </div>
+
   <div class="gate-screen" id="gateScreen">
     <div class="gate-card">
       <div class="gate-visual">
@@ -516,6 +596,9 @@
     const PUBLIC_PRICES_URL = "./prices.json";
     const PROMO_CODE = "HEWRRTX";
     const DISCOUNT_RATE = 0.20;
+    const PROMO_DURATION_MS = 2 * 24 * 60 * 60 * 1000;
+    const PROMO_END_KEY = "azmar_promo_end_v1";
+    const PROMO_DISMISSED_KEY = "azmar_promo_dismissed_v1";
     const ACCOUNT_KEY = "azmar_account_v1";
     const ORDERS_KEY = "azmar_orders_v1";
 
@@ -615,6 +698,7 @@
         faq2Q: "شێوازەکانی پارەدان چین؟", faq2A: "لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت.",
         faq3Q: "مەرجی گەڕانەوەی پارە (Refund)", faq3A: "بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە.",
         promoOk: "کۆدی HEWRRTX چالاک کرا (20% داشکاندن).", promoBad: "کۆدی داشکاندن هەڵەیە.",
+        promoExpired: "کۆدی داشکاندن بەسەر چوو.", copiedText: "Copied!",
         needLogin: "سەرەتا پێویستە ئەکاونتت هەبێت و Login بکەیت بۆ داواکاری."
       },
       ar: {
@@ -647,6 +731,7 @@
         faq2Q: "ما طرق الدفع؟", faq2A: "يتم الاتفاق على طريقة الدفع داخل التذكرة مع فريق Azmar shop.",
         faq3Q: "سياسة الاسترجاع", faq3A: "المنتجات الرقمية غير قابلة للاسترجاع بعد التسليم أو التفعيل.",
         promoOk: "تم تفعيل كود HEWRRTX (خصم 20%).", promoBad: "كود الخصم غير صحيح.",
+        promoExpired: "انتهت صلاحية كود الخصم.", copiedText: "تم النسخ!",
         needLogin: "يجب تسجيل الدخول بحسابك أولاً لإتمام الطلب."
       },
       en: {
@@ -679,6 +764,7 @@
         faq2Q: "Payment methods?", faq2A: "Confirmed with Azmar shop staff inside your ticket.",
         faq3Q: "Refund policy", faq3A: "Digital goods are non-refundable once delivered or activated.",
         promoOk: "Code HEWRRTX applied (20% off).", promoBad: "Invalid promo code.",
+        promoExpired: "Promo code has expired.", copiedText: "Copied!",
         needLogin: "You must log in with an account before ordering."
       }
     };
@@ -693,6 +779,66 @@
     const adminPanel = document.getElementById("adminPanel");
     const adminList = document.getElementById("adminList");
     const gateScreen = document.getElementById("gateScreen");
+    const promoBanner = document.getElementById("promoBanner");
+    const promoCountdown = document.getElementById("promoCountdown");
+
+    function getPromoEndTime() {
+      let endTime = Number(localStorage.getItem(PROMO_END_KEY) || "0");
+      if (!endTime || Number.isNaN(endTime)) {
+        endTime = Date.now() + PROMO_DURATION_MS;
+        localStorage.setItem(PROMO_END_KEY, String(endTime));
+      }
+      return endTime;
+    }
+
+    function isPromoExpired() {
+      return Date.now() >= getPromoEndTime();
+    }
+
+    function formatRemaining(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+    }
+
+    function updatePromoBanner() {
+      if (localStorage.getItem(PROMO_DISMISSED_KEY) === "1") {
+        promoBanner.classList.add("hidden");
+        return;
+      }
+      const remaining = getPromoEndTime() - Date.now();
+      if (remaining <= 0) {
+        promoCountdown.textContent = "0d 00h 00m 00s";
+        document.getElementById("promoCopyBtn").disabled = true;
+        if (promoApplied) {
+          promoApplied = false;
+          renderCart();
+        }
+        return;
+      }
+      promoCountdown.textContent = formatRemaining(remaining);
+    }
+
+    document.getElementById("promoCopyBtn").addEventListener("click", async () => {
+      if (isPromoExpired()) return;
+      await navigator.clipboard.writeText(PROMO_CODE).catch(() => {});
+      const promoInput = document.getElementById("promoInput");
+      promoInput.value = PROMO_CODE;
+      document.getElementById("applyPromoBtn").click();
+      const btn = document.getElementById("promoCopyBtn");
+      const oldText = btn.textContent;
+      btn.textContent = i18n[lang].copiedText;
+      setTimeout(() => { btn.textContent = oldText; }, 1400);
+    });
+
+    document.getElementById("promoCloseBtn").addEventListener("click", () => {
+      localStorage.setItem(PROMO_DISMISSED_KEY, "1");
+      promoBanner.classList.add("hidden");
+    });
 
     function setGateLang(chosen) {
       lang = chosen;
@@ -823,6 +969,7 @@
       document.getElementById("faq2A").textContent = t.faq2A;
       document.getElementById("faq3Q").textContent = t.faq3Q;
       document.getElementById("faq3A").textContent = t.faq3A;
+      document.getElementById("promoCopyBtn").textContent = t.copyBtn;
       renderProducts();
       renderCart();
       renderOrders();
@@ -981,7 +1128,8 @@
         const unitPrice = v ? Number(v.price) : Number(p.price);
         subtotal += unitPrice * item.qty;
       });
-      const discount = promoApplied ? subtotal * DISCOUNT_RATE : 0;
+      const activePromo = promoApplied && !isPromoExpired();
+      const discount = activePromo ? subtotal * DISCOUNT_RATE : 0;
       const total = Math.max(0, subtotal - discount);
       return { subtotal, discount, total };
     }
@@ -1017,7 +1165,7 @@
       const { subtotal, discount, total } = calcCartTotals();
       document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
       const discountRow = document.getElementById("discountRow");
-      if (promoApplied && discount > 0) {
+      if (discount > 0) {
         discountRow.style.display = "flex";
         document.getElementById("cartDiscount").textContent = `-$${discount.toFixed(2)}`;
       } else {
@@ -1031,9 +1179,15 @@
       const code = document.getElementById("promoInput").value.trim().toUpperCase();
       const msg = document.getElementById("promoMsg");
       if (code === PROMO_CODE) {
-        promoApplied = true;
-        msg.style.color = "#059669";
-        msg.textContent = t.promoOk;
+        if (isPromoExpired()) {
+          promoApplied = false;
+          msg.style.color = "#dc2626";
+          msg.textContent = t.promoExpired;
+        } else {
+          promoApplied = true;
+          msg.style.color = "#059669";
+          msg.textContent = t.promoOk;
+        }
       } else {
         promoApplied = false;
         msg.style.color = "#dc2626";
@@ -1171,7 +1325,7 @@
 
       const orderId = `#AZ-${Math.floor(1000 + Math.random() * 9000)}`;
       const { subtotal, discount, total } = calcCartTotals();
-      const promoLine = promoApplied ? `Promo: ${PROMO_CODE} (-20%: -$${discount.toFixed(2)})\n` : "";
+      const promoLine = discount > 0 ? `Promo: ${PROMO_CODE} (-20%: -$${discount.toFixed(2)})\n` : "";
       const accountLines = `Order ID: ${orderId}\nUser: ${currentUser.username}\nDiscord: ${currentUser.discord}\n`;
       const message = `داواکاریی Azmar shop:\n${accountLines}${lines.join("\n")}\nSubtotal: $${subtotal.toFixed(2)}\n${promoLine}کۆی گشتی: $${total.toFixed(2)}`;
 
@@ -1191,6 +1345,9 @@
       window.open(DISCORD_INVITE_URL, "_blank");
     });
 
+    getPromoEndTime();
+    updatePromoBanner();
+    setInterval(updatePromoBanner, 1000);
     trackVisitor();
     syncAccountUI();
     applyLang();
