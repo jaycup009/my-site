@@ -322,9 +322,6 @@
           <option value="accounts">Old Accounts</option>
           <option value="cheat">Rob bun cheat</option>
         </select>
-        <select id="statusSelect">
-          <option value="all">UNDETECTED</option>
-        </select>
       </div>
     </div>
     <main class="grid" id="productsGrid"></main>
@@ -420,8 +417,8 @@
       { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "UNDETECTED", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
       { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
       { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "UNDETECTED", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
-      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "UNDETECTED", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
         id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "UNDETECTED", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
         desc: "هەڵبژاردنی ماوەی سپووفەر.",
@@ -432,9 +429,9 @@
           { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
         ]
       },
-      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "UNDETECTED", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
-      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "UNDETECTED", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
-      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "UNDETECTED", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
       { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
@@ -452,7 +449,7 @@
     };
 
     function cloneProducts() {
-      return JSON.parse(JSON.stringify(defaultProducts)).map(p => ({ ...p, status: "UNDETECTED" }));
+      return JSON.parse(JSON.stringify(defaultProducts));
     }
 
     function mergePrices(remoteData) {
@@ -469,7 +466,7 @@
         } else if (typeof match.price === "number") {
           p.price = match.price;
         }
-        return { ...p, status: "UNDETECTED" };
+        return p;
       });
     }
 
@@ -677,13 +674,15 @@
           </div>
         ` : `<div style="margin-top:0.65rem;">${qtyBoxHtml}</div>`;
 
+        const statusHtml = p.status ? `<span class="status-badge">● ${p.status}</span>` : "";
+
         return `
           <article class="card">
             <div>
               <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
               <div class="meta-row">
                 <span class="tag">${p.cat.toUpperCase()}</span>
-                <span class="status-badge">● UNDETECTED</span>
+                ${statusHtml}
               </div>
               <h3 class="title">${p.name}</h3>
               <p class="desc">${descText}</p>
