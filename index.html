@@ -153,25 +153,26 @@
     .lang-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.4rem;
+      gap: 0.35rem;
       background: var(--input-bg);
-      padding: 0.3rem;
+      padding: 0.28rem;
       border-radius: 12px;
       border: 1px solid var(--border);
     }
     .lang-chip {
-      padding: 0.48rem 0.25rem;
+      padding: 0.46rem 0.25rem;
       border: none;
       border-radius: 9px;
       background: transparent;
       color: var(--muted);
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
     .lang-chip.active {
       background: var(--surface-3);
       color: var(--ink);
+      border: 1px solid var(--border-strong);
     }
 
     .login-box { display: flex; flex-direction: column; gap: 0.78rem; }
@@ -207,7 +208,7 @@
     /* App Shell with Sidebar */
     .app-shell {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 276px 1fr;
       min-height: 100vh;
     }
     @media (max-width: 960px) {
@@ -226,19 +227,19 @@
       height: 100vh;
       background: var(--surface);
       border-inline-end: 1px solid var(--border);
-      padding: 1.35rem 1.15rem;
+      padding: 1.3rem 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.15rem;
       overflow-y: auto;
     }
-    .side-top { display: flex; flex-direction: column; gap: 1.2rem; }
+    .side-top { display: flex; flex-direction: column; gap: 1.05rem; }
     .side-logo {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 1rem;
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
     .side-logo-main {
@@ -262,12 +263,11 @@
     .side-section-label {
       font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.42rem;
     }
-    .side-nav { display: flex; flex-direction: column; gap: 0.28rem; }
+    .side-nav { display: flex; flex-direction: column; gap: 0.25rem; }
     .side-cat-btn {
       width: 100%;
       text-align: start;
@@ -275,8 +275,8 @@
       color: var(--muted);
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      font-size: 0.86rem;
+      padding: 0.56rem 0.78rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -290,15 +290,15 @@
       border-color: rgba(255, 59, 48, 0.35);
     }
 
-    .side-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+    .side-actions { display: flex; flex-direction: column; gap: 0.48rem; }
     .side-btn {
       width: 100%;
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.6rem 0.85rem;
-      font-size: 0.84rem;
+      padding: 0.58rem 0.82rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -312,7 +312,7 @@
       color: #fff;
       border: none;
     }
-    .side-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .side-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.42rem; }
 
     /* Main Content */
     .main-area {
@@ -384,6 +384,9 @@
       flex-wrap: wrap;
       margin-bottom: 1.8rem;
     }
+    body.theme-light .hero-banner {
+      background: linear-gradient(120deg, rgba(225, 29, 72, 0.08), rgba(255, 255, 255, 0.98) 55%), var(--surface);
+    }
     .hero-kicker {
       display: inline-flex;
       align-items: center;
@@ -420,7 +423,7 @@
       border-radius: 14px;
       padding: 0.85rem;
     }
-    .kpi strong { display: block; font-size: 1.2rem; font-weight: 900; color: var(--ink); }
+    .kpi strong { display: block; font-size: 1.12rem; font-weight: 900; color: var(--ink); }
     .kpi span { font-size: 0.74rem; color: var(--muted); }
 
     /* Toolbar */
@@ -773,9 +776,9 @@
         </div>
 
         <div class="lang-row">
-          <button class="lang-chip active" type="button" id="langKuBtn" onclick="setGateLang('ku')">کوردی</button>
-          <button class="lang-chip" type="button" id="langArBtn" onclick="setGateLang('ar')">العربية</button>
-          <button class="lang-chip" type="button" id="langEnBtn" onclick="setGateLang('en')">English</button>
+          <button class="lang-chip active" type="button" id="langKuBtn" onclick="setLang('ku')">کوردی</button>
+          <button class="lang-chip" type="button" id="langArBtn" onclick="setLang('ar')">العربية</button>
+          <button class="lang-chip" type="button" id="langEnBtn" onclick="setLang('en')">English</button>
         </div>
 
         <form class="login-box" id="loginForm">
@@ -809,23 +812,32 @@
         </div>
 
         <div>
-          <div class="side-section-label">Categories</div>
-          <div class="side-nav" id="catTabs">
-            <button class="side-cat-btn active" data-cat="all"><span>All Packages</span><span>•</span></button>
-            <button class="side-cat-btn" data-cat="optimizer"><span>SwiftOS Optimizer</span><span>⚙️</span></button>
-            <button class="side-cat-btn" data-cat="aim"><span>Dstn Aim</span><span>🎯</span></button>
-            <button class="side-cat-btn" data-cat="cheat"><span>Cheats</span><span>🔥</span></button>
-            <button class="side-cat-btn" data-cat="spoofer"><span>HWID Spoofer</span><span>🛡️</span></button>
-            <button class="side-cat-btn" data-cat="nitro"><span>Nitro & Boosts</span><span>⚡</span></button>
-            <button class="side-cat-btn" data-cat="accounts"><span>Old Accounts</span><span>🪪</span></button>
+          <div class="side-section-label" id="sideLangLabel">Language / زمان</div>
+          <div class="lang-row">
+            <button class="lang-chip active" type="button" id="sideLangKuBtn" onclick="setLang('ku')">کوردی</button>
+            <button class="lang-chip" type="button" id="sideLangArBtn" onclick="setLang('ar')">العربية</button>
+            <button class="lang-chip" type="button" id="sideLangEnBtn" onclick="setLang('en')">EN</button>
           </div>
         </div>
 
         <div>
-          <div class="side-section-label">Quick Links</div>
+          <div class="side-section-label" id="sideCatsLabel">Categories</div>
+          <div class="side-nav" id="catTabs">
+            <button class="side-cat-btn active" data-cat="all"><span id="catAllLabel">All Packages</span><span>•</span></button>
+            <button class="side-cat-btn" data-cat="optimizer"><span>SwiftOS Optimizer</span><span>⚙️</span></button>
+            <button class="side-cat-btn" data-cat="aim"><span>Dstn Aim</span><span>🎯</span></button>
+            <button class="side-cat-btn" data-cat="cheat"><span id="catCheatLabel">Cheats</span><span>🔥</span></button>
+            <button class="side-cat-btn" data-cat="spoofer"><span id="catSpooferLabel">HWID Spoofer</span><span>🛡️</span></button>
+            <button class="side-cat-btn" data-cat="nitro"><span id="catNitroLabel">Nitro & Boosts</span><span>⚡</span></button>
+            <button class="side-cat-btn" data-cat="accounts"><span id="catAccountsLabel">Old Accounts</span><span>🪪</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="side-section-label" id="sideLinksLabel">Quick Links</div>
           <div class="side-nav">
-            <a class="side-btn" href="#vouchesSection"><span>Vouches</span><span>★★★★★</span></a>
-            <a class="side-btn" href="#faqSection"><span>FAQ & Policy</span><span>?</span></a>
+            <a class="side-btn" href="#vouchesSection"><span id="linkVouchesLabel">Vouches</span><span>★★★★★</span></a>
+            <a class="side-btn" href="#faqSection"><span id="linkFaqLabel">FAQ & Policy</span><span>?</span></a>
             <a class="side-btn" id="supportLink" href="https://discord.gg/ZNvRt8DTbr" target="_blank" rel="noopener"><span id="supportLabel">Discord</span><span>↗</span></a>
           </div>
         </div>
@@ -838,10 +850,10 @@
         </button>
         <button class="side-btn" id="accountBtn">
           <span>👤 <span id="accountLabel">Login</span></span>
-          <span>Account</span>
+          <span id="accountTagLabel">Account</span>
         </button>
         <div class="side-row-2">
-          <button class="side-btn" id="themeToggleBtn" type="button" style="justify-content:center;">☀️ <span id="themeToggleLabel">Light</span></button>
+          <button class="side-btn" id="themeToggleBtn" type="button" style="justify-content:center;">☀️ Light</button>
           <button class="side-btn" id="logoutBtn" style="display:none;justify-content:center;">🚪 <span id="logoutLabel">Logout</span></button>
         </div>
       </div>
@@ -869,10 +881,10 @@
           <p id="heroDesc">ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر — خێرا، ڕێک و بە شێوەی Ticket.</p>
         </div>
         <div class="hero-kpi-grid">
-          <div class="kpi"><strong>UNDETECTED</strong><span>Live Status</span></div>
+          <div class="kpi"><strong>UNDETECTED</strong><span id="kpiStatus">Live Status</span></div>
           <div class="kpi"><strong>-20%</strong><span>HEWRRTX</span></div>
-          <div class="kpi"><strong>∞ Stock</strong><span>Instant</span></div>
-          <div class="kpi"><strong>€4.99</strong><span>Spoofer Start</span></div>
+          <div class="kpi"><strong>∞ Stock</strong><span id="kpiStock">Instant</span></div>
+          <div class="kpi"><strong>€4.99</strong><span id="kpiSpoofer">Spoofer Start</span></div>
         </div>
       </section>
 
@@ -882,13 +894,13 @@
           <div class="search-sort">
             <input id="searchInput" type="search" placeholder="گەڕان لە خزمەتگوزارییەکان..." />
             <select id="categorySelect" style="display:none;">
-              <option value="all">هەموو بەشەکان</option>
-              <option value="optimizer">SwiftOS Optimizer</option>
-              <option value="aim">Dstn Aim</option>
-              <option value="nitro">Discord Nitro</option>
-              <option value="spoofer">HWID Spoofer</option>
-              <option value="accounts">Old Accounts</option>
-              <option value="cheat">Rob bun cheat</option>
+              <option value="all">All</option>
+              <option value="optimizer">Optimizer</option>
+              <option value="aim">Aim</option>
+              <option value="nitro">Nitro</option>
+              <option value="spoofer">Spoofer</option>
+              <option value="accounts">Accounts</option>
+              <option value="cheat">Cheat</option>
             </select>
             <select id="sortSelect">
               <option value="default">ڕیزکردنی بنەڕەت</option>
@@ -1001,6 +1013,7 @@
     const ACCOUNT_KEY = "azmar_account_v1";
     const ORDERS_KEY = "azmar_orders_v1";
     const THEME_KEY = "azmar_theme_v1";
+    const LANG_KEY = "azmar_lang_v1";
 
     const themeToggleBtn = document.getElementById("themeToggleBtn");
     function applyTheme(mode) {
@@ -1076,7 +1089,7 @@
     let selectedVariants = { 10: "1d" };
     let selectedQtys = {};
     let adminUnlocked = false;
-    let lang = "ku";
+    let lang = localStorage.getItem(LANG_KEY) || "ku";
     let promoApplied = false;
 
     const i18n = {
@@ -1084,9 +1097,14 @@
         dir: "rtl", gateTitle: "چوونە ژوورەوە", gateSub: "بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت",
         labelUsername: "Username (ناوی بەکارهێنەر)", labelDiscord: "Discord Tag / ID",
         loginErr: "تکایە Username و Discord IDـی دروست بنووسە.", loginSubmitBtn: "دەستپێبکە و بچۆ ناو شۆپ",
+        sideLangLabel: "زمان / Language", sideCatsLabel: "بەشەکان", sideLinksLabel: "بەستەرە خێراکان",
+        catAllLabel: "هەموو پاکێجەکان", catCheatLabel: "چیتەکان", catSpooferLabel: "سپووفەر",
+        catNitroLabel: "نیترو و بووست", catAccountsLabel: "ئەکاونتی کۆن",
+        linkVouchesLabel: "بۆچوونەکان", linkFaqLabel: "پرسیار و مەرج", accountTagLabel: "ئەکاونت",
         logoutLabel: "چوونە دەرەوە", supportLabel: "دیسکۆرد", cartText: "سەبەتە",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر — خێرا، ڕێک و بە شێوەی Ticket.",
+        kpiStatus: "دۆخی زیندوو", kpiStock: "خێرا", kpiSpoofer: "دەستپێکی سپووفەر",
         sectionHeading: "Azmar shop — پاکێجەکان", searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...",
         sortDefault: "ڕیزکردنی بنەڕەت", sortLow: "نرخ: کەم بۆ زۆر", sortHigh: "نرخ: زۆر بۆ کەم",
         drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن",
@@ -1097,6 +1115,7 @@
         afterCode: "دوای HEWRRTX", mostPopular: "★ زۆرترین", bestValue: "Best value",
         vouchesHeading: "بۆچوونی کڕیاران (Vouches)", faqHeading: "پرسیارە باوەکان و مەرجەکان",
         myOrdersHeading: "داواکارییەکانی من", noOrders: "هیچ داواکارییەک تۆمار نەکراوە.", copyBtn: "کۆپی",
+        todayVisitorsLabel: "سەردانی ئەمڕۆ", totalVisitorsLabel: "کۆی سەردانیکەران",
         promoOk: "کۆدی HEWRRTX چالاک کرا (20% داشکاندن).", promoBad: "کۆدی داشکاندن هەڵەیە.",
         promoExpired: "کۆدی داشکاندن بەسەر چوو.", copiedText: "Copied!",
         needLogin: "سەرەتا پێویستە Login بکەیت بۆ داواکاری."
@@ -1105,9 +1124,14 @@
         dir: "rtl", gateTitle: "تسجيل الدخول", gateSub: "يجب تسجيل الدخول لطلب المنتجات",
         labelUsername: "Username (اسم المستخدم)", labelDiscord: "Discord Tag / ID",
         loginErr: "يرجى إدخال Username وDiscord ID بشكل صحيح.", loginSubmitBtn: "دخول للمتجر",
+        sideLangLabel: "اللغة / Language", sideCatsLabel: "الأقسام", sideLinksLabel: "روابط سريعة",
+        catAllLabel: "كل الباقات", catCheatLabel: "أدوات اللعب", catSpooferLabel: "سبوفر HWID",
+        catNitroLabel: "نيترو وبوستات", catAccountsLabel: "حسابات قديمة",
+        linkVouchesLabel: "آراء العملاء", linkFaqLabel: "الأسئلة والسياسة", accountTagLabel: "الحساب",
         logoutLabel: "خروج", supportLabel: "ديسكورد", cartText: "السلة",
         heroTitle: "جميع خدماتك الرقمية في مكان واحد",
         heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد — بسرعة وسهولة عبر Ticket.",
+        kpiStatus: "الحالة المباشرة", kpiStock: "فوري", kpiSpoofer: "يبدأ من",
         sectionHeading: "Azmar shop — الباقات", searchPlaceholder: "ابحث في الخدمات...",
         sortDefault: "الترتيب الافتراضي", sortLow: "السعر: الأقل إلى الأعلى", sortHigh: "السعر: الأعلى إلى الأقل",
         drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق",
@@ -1118,6 +1142,7 @@
         afterCode: "بعد HEWRRTX", mostPopular: "★ الأكثر", bestValue: "Best value",
         vouchesHeading: "آراء العملاء (Vouches)", faqHeading: "الأسئلة الشائعة والسياسات",
         myOrdersHeading: "طلباتي", noOrders: "لا توجد طلبات مسجلة.", copyBtn: "نسخ",
+        todayVisitorsLabel: "زوار اليوم", totalVisitorsLabel: "إجمالي الزوار",
         promoOk: "تم تفعيل كود HEWRRTX (خصم 20%).", promoBad: "كود الخصم غير صحيح.",
         promoExpired: "انتهت صلاحية كود الخصم.", copiedText: "تم النسخ!",
         needLogin: "يجب تسجيل الدخول أولاً لإتمام الطلب."
@@ -1126,9 +1151,14 @@
         dir: "ltr", gateTitle: "Sign In", gateSub: "Sign in to place orders via Discord ticket",
         labelUsername: "Username", labelDiscord: "Discord Tag / ID",
         loginErr: "Please enter a valid Username and Discord ID.", loginSubmitBtn: "Enter Storefront",
+        sideLangLabel: "Language", sideCatsLabel: "Categories", sideLinksLabel: "Quick Links",
+        catAllLabel: "All Packages", catCheatLabel: "Cheats", catSpooferLabel: "HWID Spoofer",
+        catNitroLabel: "Nitro & Boosts", catAccountsLabel: "Old Accounts",
+        linkVouchesLabel: "Vouches", linkFaqLabel: "FAQ & Policy", accountTagLabel: "Account",
         logoutLabel: "Logout", supportLabel: "Discord", cartText: "Cart",
         heroTitle: "All Your Digital Services in One Place",
         heroDesc: "Memberships, server boosts, spoofers and more — fast, clean and ticket-ready.",
+        kpiStatus: "Live Status", kpiStock: "Instant", kpiSpoofer: "Spoofer Start",
         sectionHeading: "Azmar shop — Packages", searchPlaceholder: "Search services...",
         sortDefault: "Default order", sortLow: "Price: Low → High", sortHigh: "Price: High → Low",
         drawerTitle: "Azmar shop Cart", closeCartBtn: "Close",
@@ -1139,6 +1169,7 @@
         afterCode: "after HEWRRTX", mostPopular: "★ POPULAR", bestValue: "Best value",
         vouchesHeading: "Customer Vouches", faqHeading: "FAQ & Policy",
         myOrdersHeading: "My Orders", noOrders: "No orders recorded yet.", copyBtn: "Copy",
+        todayVisitorsLabel: "Today's visits", totalVisitorsLabel: "Total visitors",
         promoOk: "Code HEWRRTX applied (20% off).", promoBad: "Invalid promo code.",
         promoExpired: "Promo code has expired.", copiedText: "Copied!",
         needLogin: "Please sign in before ordering."
@@ -1207,11 +1238,15 @@
       setTimeout(() => btn.textContent = old, 1200);
     }
 
-    function setGateLang(chosen) {
+    function setLang(chosen) {
       lang = chosen;
+      localStorage.setItem(LANG_KEY, lang);
       document.getElementById("langKuBtn").classList.toggle("active", lang === "ku");
       document.getElementById("langArBtn").classList.toggle("active", lang === "ar");
       document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+      document.getElementById("sideLangKuBtn").classList.toggle("active", lang === "ku");
+      document.getElementById("sideLangArBtn").classList.toggle("active", lang === "ar");
+      document.getElementById("sideLangEnBtn").classList.toggle("active", lang === "en");
       applyLang();
     }
 
@@ -1280,11 +1315,25 @@
       document.getElementById("labelUsername").textContent = t.labelUsername;
       document.getElementById("labelDiscord").textContent = t.labelDiscord;
       document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
+      document.getElementById("sideLangLabel").textContent = t.sideLangLabel;
+      document.getElementById("sideCatsLabel").textContent = t.sideCatsLabel;
+      document.getElementById("sideLinksLabel").textContent = t.sideLinksLabel;
+      document.getElementById("catAllLabel").textContent = t.catAllLabel;
+      document.getElementById("catCheatLabel").textContent = t.catCheatLabel;
+      document.getElementById("catSpooferLabel").textContent = t.catSpooferLabel;
+      document.getElementById("catNitroLabel").textContent = t.catNitroLabel;
+      document.getElementById("catAccountsLabel").textContent = t.catAccountsLabel;
+      document.getElementById("linkVouchesLabel").textContent = t.linkVouchesLabel;
+      document.getElementById("linkFaqLabel").textContent = t.linkFaqLabel;
+      document.getElementById("accountTagLabel").textContent = t.accountTagLabel;
       document.getElementById("logoutLabel").textContent = t.logoutLabel;
       document.getElementById("supportLabel").textContent = t.supportLabel;
       document.getElementById("cartText").textContent = t.cartText;
       document.getElementById("heroTitle").textContent = t.heroTitle;
       document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("kpiStatus").textContent = t.kpiStatus;
+      document.getElementById("kpiStock").textContent = t.kpiStock;
+      document.getElementById("kpiSpoofer").textContent = t.kpiSpoofer;
       document.getElementById("sectionHeading").textContent = t.sectionHeading;
       searchInput.placeholder = t.searchPlaceholder;
       sortSelect.options[0].textContent = t.sortDefault;
@@ -1299,6 +1348,8 @@
       document.getElementById("vouchesHeading").textContent = t.vouchesHeading;
       document.getElementById("faqHeading").textContent = t.faqHeading;
       document.getElementById("myOrdersHeading").textContent = t.myOrdersHeading;
+      document.getElementById("todayVisitorsLabel").textContent = t.todayVisitorsLabel;
+      document.getElementById("totalVisitorsLabel").textContent = t.totalVisitorsLabel;
       renderProducts(); renderCart(); renderOrders();
     }
 
@@ -1549,7 +1600,7 @@
     });
 
     getPromoEndTime(); updatePromoBanner(); setInterval(updatePromoBanner, 1000);
-    trackVisitor(); syncAccountUI(); applyLang(); loadGlobalPrices();
+    trackVisitor(); syncAccountUI(); setLang(lang); loadGlobalPrices();
   </script>
 </body>
 </html>
