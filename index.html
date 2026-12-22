@@ -207,7 +207,7 @@
     .title { margin: 0.45rem 0 0.25rem; font-size: 1.12rem; }
     .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
-    .price { font-weight: 800; font-size: 1.15rem; color: var(--accent-2); }
+    .price { font-weight: 800; font-size: 1.15rem; color: var(--accent-2); direction: ltr; }
     .stock-ok { font-size: 0.8rem; color: #4ade80; font-weight: 700; }
     .add-btn { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: none; }
 
@@ -235,7 +235,7 @@
     .variant-opt.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); }
     .variant-left { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 700; }
     .badge-popular { font-size: 0.66rem; background: #eab308; color: #1a1100; padding: 0.1rem 0.4rem; border-radius: 6px; font-weight: 900; }
-    .variant-right { text-align: left; }
+    .variant-right { text-align: left; direction: ltr; }
     .variant-price { font-weight: 800; font-size: 0.92rem; color: #fff; }
     .variant-day { font-size: 0.72rem; color: var(--muted); }
 
@@ -249,7 +249,7 @@
       background: rgba(11, 16, 38, 0.85);
       font-size: 0.86rem;
     }
-    .qty-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .qty-controls { display: flex; align-items: center; gap: 0.5rem; direction: ltr; }
     .qty-btn { padding: 0.2rem 0.55rem; border-radius: 8px; background: var(--card-2); color: #fff; }
 
     .drawer-backdrop {
@@ -406,7 +406,7 @@
     let products = cloneProducts();
     let cart = JSON.parse(localStorage.getItem("azmar_server_cart_v4") || "[]");
     let selectedVariants = { 10: "3d" };
-    let selectedQtys = { 10: 1 };
+    let selectedQtys = {};
     let adminUnlocked = false;
     let lang = "ku";
 
@@ -492,6 +492,17 @@
         const qty = selectedQtys[p.id] || 1;
         const activeKey = selectedVariants[p.id] || (p.variants && p.variants[0].key);
 
+        const qtyBoxHtml = `
+          <div class="qty-box">
+            <span>Quantity</span>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
+              <strong>${qty}</strong>
+              <button class="qty-btn" type="button" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+
         const variantHtml = p.variants ? `
           <div class="variant-box">
             <div class="variant-label">CHOOSE A VARIANT</div>
@@ -513,16 +524,9 @@
                 </div>
               `;
             }).join("")}
-            <div class="qty-box">
-              <span>Quantity</span>
-              <div class="qty-controls">
-                <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
-                <strong>${qty}</strong>
-                <button class="qty-btn" type="button" onclick="changeQty(${p.id}, 1)">+</button>
-              </div>
-            </div>
+            ${qtyBoxHtml}
           </div>
-        ` : "";
+        ` : `<div style="margin-top:0.65rem;">${qtyBoxHtml}</div>`;
 
         return `
           <article class="card">
@@ -552,7 +556,7 @@
       const p = products.find(x => x.id === id);
       if (!p) return;
       const variantKey = p.variants ? (selectedVariants[id] || p.variants[0].key) : null;
-      const qty = p.variants ? (selectedQtys[id] || 1) : 1;
+      const qty = selectedQtys[id] || 1;
       const existing = cart.find(i => i.id === id && i.variantKey === variantKey);
       if (existing) existing.qty += qty;
       else cart.push({ id, variantKey, qty });
