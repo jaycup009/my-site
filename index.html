@@ -354,6 +354,11 @@
           <option value="accounts">Old Accounts</option>
           <option value="cheat">Rob bun cheat</option>
         </select>
+        <select id="sortSelect" aria-label="Sort by price">
+          <option value="default">ڕیزکردنی بنەڕەت</option>
+          <option value="low">نرخ: کەم بۆ زۆر (Low → High)</option>
+          <option value="high">نرخ: زۆر بۆ کەم (High → Low)</option>
+        </select>
       </div>
     </div>
     <main class="grid" id="productsGrid"></main>
@@ -547,6 +552,7 @@
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر، خێرا و ئاسان.",
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
         searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...", allCats: "هەموو بەشەکان",
+        sortDefault: "ڕیزکردنی بنەڕەت", sortLow: "نرخ: کەم بۆ زۆر (Low → High)", sortHigh: "نرخ: زۆر بۆ کەم (High → Low)",
         promoPlaceholder: "کۆدی داشکاندن (HEWRRTX)",
         drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن",
         subtotalLabel: "کۆی سەرەتایی:", discountLabel: "داشکاندن (20%):", totalLabel: "کۆی گشتی:",
@@ -578,6 +584,7 @@
         heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد بسرعة وسهولة.",
         seeProductsBtn: "عرض المنتجات", sectionHeading: "Azmar shop — الباقات",
         searchPlaceholder: "ابحث في الخدمات...", allCats: "جميع الأقسام",
+        sortDefault: "الترتيب الافتراضي", sortLow: "السعر: الأقل إلى الأعلى (Low → High)", sortHigh: "السعر: الأعلى إلى الأقل (High → Low)",
         promoPlaceholder: "كود الخصم (HEWRRTX)",
         drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق",
         subtotalLabel: "المجموع الفرعي:", discountLabel: "خصم (20%):", totalLabel: "المجموع:",
@@ -609,6 +616,7 @@
         heroDesc: "Memberships, server boosts, spoofers and more — fast and easy.",
         seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
         searchPlaceholder: "Search services...", allCats: "All Categories",
+        sortDefault: "Default order", sortLow: "Price: Low → High", sortHigh: "Price: High → Low",
         promoPlaceholder: "Promo code (HEWRRTX)",
         drawerTitle: "Azmar shop Cart", closeCartBtn: "Close",
         subtotalLabel: "Subtotal:", discountLabel: "Discount (20%):", totalLabel: "Total:",
@@ -634,6 +642,7 @@
     const grid = document.getElementById("productsGrid");
     const searchInput = document.getElementById("searchInput");
     const categorySelect = document.getElementById("categorySelect");
+    const sortSelect = document.getElementById("sortSelect");
     const cartCount = document.getElementById("cartCount");
     const cartItems = document.getElementById("cartItems");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
@@ -746,6 +755,9 @@
       document.getElementById("sectionHeading").textContent = t.sectionHeading;
       searchInput.placeholder = t.searchPlaceholder;
       categorySelect.options[0].textContent = t.allCats;
+      sortSelect.options[0].textContent = t.sortDefault;
+      sortSelect.options[1].textContent = t.sortLow;
+      sortSelect.options[2].textContent = t.sortHigh;
       document.getElementById("promoInput").placeholder = t.promoPlaceholder;
       document.getElementById("drawerTitle").textContent = t.drawerTitle;
       document.getElementById("closeCartBtn").textContent = t.closeCartBtn;
@@ -811,13 +823,20 @@
       const t = i18n[lang];
       const q = searchInput.value.trim().toLowerCase();
       const cat = categorySelect.value;
+      const sortMode = sortSelect.value;
 
-      const filtered = products.filter(p => {
-        const matchCat = cat === "all" || p.cat === cat;
-        const descText = (descI18n[p.id] && descI18n[p.id][lang]) || p.desc;
-        const matchText = p.name.toLowerCase().includes(q) || descText.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
+      const filtered = products
+        .filter(p => {
+          const matchCat = cat === "all" || p.cat === cat;
+          const descText = (descI18n[p.id] && descI18n[p.id][lang]) || p.desc;
+          const matchText = p.name.toLowerCase().includes(q) || descText.toLowerCase().includes(q);
+          return matchCat && matchText;
+        })
+        .sort((a, b) => {
+          if (sortMode === "low") return getProductPrice(a) - getProductPrice(b);
+          if (sortMode === "high") return getProductPrice(b) - getProductPrice(a);
+          return 0;
+        });
 
       grid.innerHTML = filtered.map(p => {
         const unitPrice = getProductPrice(p);
@@ -1086,6 +1105,7 @@
 
     searchInput.addEventListener("input", renderProducts);
     categorySelect.addEventListener("change", renderProducts);
+    sortSelect.addEventListener("change", renderProducts);
     document.getElementById("openCartBtn").addEventListener("click", () => {
       if (!requireAccount()) return;
       drawerBackdrop.classList.add("open");
