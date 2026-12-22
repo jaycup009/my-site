@@ -78,10 +78,7 @@
       text-decoration: none;
       transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .pill-btn:hover {
-      background: rgba(34, 211, 238, 0.14);
-      border-color: var(--cyan);
-    }
+    .pill-btn:hover { background: rgba(34, 211, 238, 0.14); border-color: var(--cyan); }
 
     .logo-az {
       display: inline-flex;
@@ -102,12 +99,7 @@
     }
 
     .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .cart-pill {
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      color: #050712;
-      border: none;
-      font-weight: 900;
-    }
+    .cart-pill { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #050712; border: none; font-weight: 900; }
 
     .hero {
       min-height: calc(100vh - 74px);
@@ -139,9 +131,7 @@
       line-height: 1.18;
       font-weight: 900;
       color: #ffffff;
-      text-shadow:
-        0 0 18px rgba(34, 211, 238, 0.42),
-        0 0 42px rgba(168, 85, 247, 0.45);
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.42), 0 0 42px rgba(168, 85, 247, 0.45);
     }
 
     .hero p { margin: 0; max-width: 620px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7; }
@@ -189,11 +179,7 @@
       gap: 0.9rem;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--cyan);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.16);
-    }
+    .card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.16); }
 
     .thumb {
       height: 135px;
@@ -326,6 +312,7 @@
           <option value="all">هەموو بەشەکان</option>
           <option value="nitro">Discord Nitro</option>
           <option value="spoofer">HWID Spoofer</option>
+          <option value="accounts">Old Accounts</option>
           <option value="cheat">Rob bun cheat</option>
         </select>
       </div>
@@ -336,11 +323,11 @@
   <section class="admin-panel" id="adminPanel">
     <h2 style="margin-top:0;">پەنێلی دەستکاری نرخەکان (Azmar shop)</h2>
     <p style="color:var(--muted);font-size:0.9rem;">
-      نرخەکان بگۆڕە و <strong>پاشەکەوت</strong> بکە؛ یەکسەر لەسەر وێبسایت و Variantـەکانی <strong>ROB RUN SPOOFER</strong> نوێ دەبنەوە.
+      نرخەکان بگۆڕە و <strong>پاشەکەوت بۆ هەموو خەڵک</strong> دابگرە تا لە ڕێگەی <code>/api/prices</code> لە <code>prices.json</code> نوێ ببێتەوە.
     </p>
     <div id="adminList"></div>
     <div class="admin-actions">
-      <button class="save-btn" id="savePricesBtn">پاشەکەوتکردن</button>
+      <button class="save-btn" id="savePricesBtn">پاشەکەوت بۆ هەموو خەڵک</button>
       <button class="reset-btn" id="copyJsonBtn">کۆپی JSON</button>
       <button class="reset-btn" id="resetPricesBtn">گەڕانەوە بۆ سەرەتا</button>
     </div>
@@ -370,7 +357,8 @@
     const TICKET_CHANNEL_ID = "1584282197630914732";
     const DISCORD_SERVER_ID = "ID_ی_سێرڤەرەکەت_لێرە_دابنێ";
     const ADMIN_PASS = "ayman@2009";
-    const STORAGE_KEY = "azmar_products_v4";
+    const PRICES_API_URL = "/api/prices";
+    const PUBLIC_PRICES_URL = "./prices.json";
 
     const defaultProducts = [
       { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 11.99, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
@@ -389,12 +377,33 @@
           { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
         ]
       },
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦) • In stock." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧) • In stock." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨) • In stock." },
       { id: 7, name: "Rob bun cheat", cat: "cheat", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
     function cloneProducts() { return JSON.parse(JSON.stringify(defaultProducts)); }
 
-    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || cloneProducts();
+    function mergePrices(remoteData) {
+      const base = cloneProducts();
+      if (!Array.isArray(remoteData)) return base;
+      return base.map(p => {
+        const match = remoteData.find(r => r.id === p.id);
+        if (!match) return p;
+        if (p.variants && Array.isArray(match.variants)) {
+          p.variants = p.variants.map(v => {
+            const mv = match.variants.find(x => x.key === v.key);
+            return mv && typeof mv.price === "number" ? { ...v, price: mv.price } : v;
+          });
+        } else if (typeof match.price === "number") {
+          p.price = match.price;
+        }
+        return p;
+      });
+    }
+
+    let products = cloneProducts();
     let cart = JSON.parse(localStorage.getItem("azmar_server_cart_v4") || "[]");
     let selectedVariants = { 10: "3d" };
     let selectedQtys = { 10: 1 };
@@ -536,15 +545,8 @@
       }).join("") || `<p style="color:var(--muted)">هیچ پاکێجێک نەدۆزرایەوە.</p>`;
     }
 
-    function selectVariant(id, key) {
-      selectedVariants[id] = key;
-      renderProducts();
-    }
-
-    function changeQty(id, delta) {
-      selectedQtys[id] = Math.max(1, (selectedQtys[id] || 1) + delta);
-      renderProducts();
-    }
+    function selectVariant(id, key) { selectedVariants[id] = key; renderProducts(); }
+    function changeQty(id, delta) { selectedQtys[id] = Math.max(1, (selectedQtys[id] || 1) + delta); renderProducts(); }
 
     function addToCart(id) {
       const p = products.find(x => x.id === id);
@@ -557,10 +559,7 @@
       saveCart();
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      saveCart();
-    }
+    function removeFromCart(index) { cart.splice(index, 1); saveCart(); }
 
     function renderCart() {
       const t = i18n[lang];
@@ -617,14 +616,28 @@
       adminList.innerHTML = rows.join("");
     }
 
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "ku" ? "en" : "ku";
-      applyLang();
-    });
+    function exportCompactPrices() {
+      return products.map(p => ({
+        id: p.id,
+        price: p.variants ? undefined : Number(p.price),
+        variants: p.variants ? p.variants.map(v => ({ key: v.key, price: Number(v.price) })) : undefined
+      }));
+    }
 
-    document.getElementById("seeProductsBtn").addEventListener("click", () => {
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    });
+    async function loadGlobalPrices() {
+      try {
+        const res = await fetch(`${PUBLIC_PRICES_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        products = mergePrices(data);
+        renderProducts();
+        renderCart();
+        if (adminPanel.classList.contains("open")) renderAdminList();
+      } catch (_) {}
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "ku" ? "en" : "ku"; applyLang(); });
+    document.getElementById("seeProductsBtn").addEventListener("click", () => document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" }));
 
     document.getElementById("toggleAdminBtn").addEventListener("click", () => {
       if (!adminUnlocked) {
@@ -637,7 +650,7 @@
       adminPanel.scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("savePricesBtn").addEventListener("click", () => {
+    document.getElementById("savePricesBtn").addEventListener("click", async () => {
       adminList.querySelectorAll("input[type='number']").forEach(inp => {
         const pid = Number(inp.dataset.pid);
         const vkey = inp.dataset.vkey;
@@ -652,19 +665,32 @@
           prod.price = val;
         }
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-      renderProducts();
-      renderCart();
-      alert("نرخەکان پاشەکەوت کران و یەکسەر نوێ بوونەوە.");
+
+      const payload = exportCompactPrices();
+      try {
+        const res = await fetch(PRICES_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pass: ADMIN_PASS, prices: payload })
+        });
+        if (!res.ok) throw new Error("API not configured");
+        renderProducts();
+        renderCart();
+        alert("نرخەکان بۆ هەموو خەڵک پاشەکەوت کران.");
+      } catch (_) {
+        await navigator.clipboard.writeText(JSON.stringify(payload, null, 2)).catch(() => {});
+        renderProducts();
+        renderCart();
+        alert("هێشتا /api/prices لە Vercel دانەنراوە. JSONـی نرخەکان کۆپی کرا؛ بیخە ناو prices.json لە GitHub تا لای هەموو خەڵک بگۆڕێت.");
+      }
     });
 
     document.getElementById("copyJsonBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(JSON.stringify(products, null, 2)).then(() => alert("JSON کۆپی کرا."));
+      navigator.clipboard.writeText(JSON.stringify(exportCompactPrices(), null, 2)).then(() => alert("JSON کۆپی کرا."));
     });
 
     document.getElementById("resetPricesBtn").addEventListener("click", () => {
       products = cloneProducts();
-      localStorage.removeItem(STORAGE_KEY);
       renderAdminList();
       renderProducts();
       renderCart();
@@ -674,9 +700,7 @@
     categorySelect.addEventListener("change", renderProducts);
     document.getElementById("openCartBtn").addEventListener("click", () => drawerBackdrop.classList.add("open"));
     document.getElementById("closeCartBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
-    drawerBackdrop.addEventListener("click", (e) => {
-      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
-    });
+    drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open"); });
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (!cart.length) return alert("سەرەتا پاکێجێک زیاد بکە.");
@@ -698,6 +722,7 @@
     });
 
     applyLang();
+    loadGlobalPrices();
   </script>
 </body>
 </html>
