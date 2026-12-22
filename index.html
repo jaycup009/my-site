@@ -294,7 +294,7 @@
     <button class="pill-btn" id="openGateBtn">🔐 <span id="gateBtnLabel">شاشەی چوونەوە</span></button>
     <div class="logo-az" aria-label="Azmar shop">AZ <span>SHOP</span></div>
     <div class="header-actions">
-      <a class="pill-btn" id="supportLink" href="#" target="_blank" rel="noopener">💬 <span id="supportLabel">Discord Support</span></a>
+      <a class="pill-btn" id="supportLink" href="https://discord.gg/ZNvRt8DTbr" target="_blank" rel="noopener">💬 <span id="supportLabel">Discord Support</span></a>
       <button class="pill-btn cart-pill" id="openCartBtn">
         <span id="cartText">سەبەتە</span> (<span id="cartCount">0</span>)
       </button>
@@ -389,8 +389,7 @@
   </footer>
 
   <script>
-    const TICKET_CHANNEL_ID = "1584282197630914732";
-    const DISCORD_SERVER_ID = "ID_ی_سێرڤەرەکەت_لێرە_دابنێ";
+    const DISCORD_INVITE_URL = "https://discord.gg/ZNvRt8DTbr";
     const ADMIN_PASS = "ayman@2009";
     const PRICES_API_URL = "/api/prices";
     const PUBLIC_PRICES_URL = "./prices.json";
@@ -526,7 +525,7 @@
     const gateScreen = document.getElementById("gateScreen");
 
     function getTicketUrl() {
-      return `https://discord.com/channels/${DISCORD_SERVER_ID}/${TICKET_CHANNEL_ID}`;
+      return DISCORD_INVITE_URL;
     }
 
     function trackVisitor() {
@@ -850,7 +849,7 @@
 
       const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total.toFixed(2)}`;
       navigator.clipboard.writeText(message).catch(() => {});
-      alert("داواکارییەکەت کۆپی کرا! ئێستا چەناڵی Ticket دەکرێتەوە، لەوێ کلیک لە Create ticket بکە و Pasteـی بکە.");
+      alert("داواکارییەکەت کۆپی کرا! ئێستا سێرڤەری دیسکۆرد دەکرێتەوە، لەوێ Ticket بکەرەوە و Pasteـی بکە.");
       window.open(getTicketUrl(), "_blank");
     });
 
