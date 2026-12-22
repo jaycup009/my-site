@@ -6,17 +6,17 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg-0: #040611;
-      --bg-1: #090e24;
-      --card: rgba(12, 17, 40, 0.78);
+      --bg-0: #04050e;
+      --bg-1: #090b22;
+      --card: rgba(12, 16, 42, 0.76);
       --card-2: #19224d;
       --text: #f8fafc;
-      --muted: #b6c2e8;
+      --muted: #b9c5ec;
       --cyan: #22d3ee;
       --violet: #a855f7;
       --pink: #ec4899;
       --accent-2: #22c55e;
-      --border: rgba(125, 211, 252, 0.22);
+      --border: rgba(139, 92, 246, 0.28);
     }
 
     * { box-sizing: border-box; scroll-behavior: smooth; }
@@ -28,21 +28,57 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(34, 211, 238, 0.16), transparent 62%),
-        radial-gradient(ellipse 65% 55% at 12% 85%, rgba(168, 85, 247, 0.22), transparent 60%),
-        radial-gradient(ellipse 60% 50% at 90% 80%, rgba(56, 189, 248, 0.14), transparent 58%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 70%, #020309 100%);
+        radial-gradient(ellipse 85% 60% at 20% 15%, rgba(168, 85, 247, 0.28), transparent 60%),
+        radial-gradient(ellipse 80% 55% at 82% 22%, rgba(34, 211, 238, 0.22), transparent 60%),
+        radial-gradient(ellipse 75% 60% at 50% 92%, rgba(236, 72, 153, 0.20), transparent 62%),
+        linear-gradient(175deg, var(--bg-1) 0%, var(--bg-0) 72%, #020308 100%);
       position: relative;
     }
 
-    #rainCanvas {
+    /* Animated Aurora orbs */
+    .aurora-layer {
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(58px);
+      opacity: 0.72;
+      background:
+        conic-gradient(from 120deg at 30% 35%, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.28), rgba(236, 72, 153, 0.25), rgba(168, 85, 247, 0.35));
+      animation: auroraSpin 24s linear infinite alternate;
+    }
+
+    @keyframes auroraSpin {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.08) rotate(16deg); }
+    }
+
+    /* Perspective Cyber Grid */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(circle at 50% 38%, rgba(0,0,0,0.95) 12%, rgba(0,0,0,0.28) 68%, transparent 96%);
+      animation: gridDrift 18s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 52px 52px, 52px 52px; }
+    }
+
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.72;
     }
 
     header, section, footer, .drawer-backdrop {
@@ -56,7 +92,7 @@
       z-index: 20;
       backdrop-filter: blur(14px);
       background: rgba(5, 8, 20, 0.78);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.18);
       padding: 0.9rem 1.4rem;
       display: flex;
       align-items: center;
@@ -120,10 +156,10 @@
       letter-spacing: 1.2px;
       color: #cffafe;
       background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.38);
+      border: 1px solid rgba(34, 211, 238, 0.42);
       padding: 0.34rem 0.95rem;
       border-radius: 999px;
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
     }
 
     .hero h1 {
@@ -132,8 +168,10 @@
       font-size: clamp(2.1rem, 5.2vw, 4.1rem);
       line-height: 1.18;
       font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 0 18px rgba(34, 211, 238, 0.42), 0 0 42px rgba(168, 85, 247, 0.45);
+      background: linear-gradient(90deg, #ffffff 0%, #cffafe 42%, #f5d0fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
     }
 
     .hero p { margin: 0; max-width: 620px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7; }
@@ -142,9 +180,9 @@
       margin-top: 0.75rem;
       padding: 0.42rem;
       border-radius: 22px;
-      border: 1.5px solid rgba(34, 211, 238, 0.38);
+      border: 1.5px solid rgba(168, 85, 247, 0.48);
       background: rgba(11, 16, 38, 0.65);
-      box-shadow: 0 0 34px rgba(34, 211, 238, 0.24);
+      box-shadow: 0 0 38px rgba(168, 85, 247, 0.3), 0 0 24px rgba(34, 211, 238, 0.2);
     }
 
     .cta-btn {
@@ -171,7 +209,7 @@
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.15rem;
@@ -181,7 +219,7 @@
       gap: 0.9rem;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 211, 238, 0.18); }
+    .card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(168, 85, 247, 0.22); }
 
     .thumb {
       height: 135px;
@@ -285,7 +323,9 @@
   </style>
 </head>
 <body>
-  <canvas id="rainCanvas" aria-hidden="true"></canvas>
+  <div class="aurora-layer" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
   <header>
     <button class="pill-btn" id="langBtn">🌐 <span id="langLabel">کوردی</span></button>
@@ -360,11 +400,12 @@
   </footer>
 
   <script>
-    // Rain background
+    // Interactive Constellation + Shooting Stars background
     (() => {
-      const canvas = document.getElementById("rainCanvas");
+      const canvas = document.getElementById("fxCanvas");
       const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, drops = [], splashes = [];
+      let w = 0, h = 0, stars = [], meteors = [];
+      const pointer = { x: -9999, y: -9999 };
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -374,63 +415,97 @@
         canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.min(180, Math.max(70, Math.floor(w / 8)));
-        drops = Array.from({ length: count }, () => makeDrop(true));
+        const count = Math.min(95, Math.max(38, Math.floor(w / 18)));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: 1.1 + Math.random() * 1.8,
+          hue: Math.random() < 0.6 ? "34, 211, 238" : "192, 132, 252"
+        }));
       }
 
-      function makeDrop(randomY = false) {
-        const depth = Math.random();
-        return {
-          x: Math.random() * (w + 160) - 80,
-          y: randomY ? Math.random() * h : -Math.random() * 140,
-          len: 10 + depth * 22,
-          speed: 7 + depth * 12,
-          wind: -1.1 - depth * 0.9,
-          width: 0.7 + depth * 1.1,
-          alpha: 0.14 + depth * 0.36,
-          hue: Math.random() < 0.78 ? "34, 211, 238" : "168, 85, 247"
-        };
+      function spawnMeteor() {
+        meteors.push({
+          x: Math.random() * w * 0.85,
+          y: -20,
+          vx: 5.5 + Math.random() * 4.5,
+          vy: 4.5 + Math.random() * 3.5,
+          life: 1
+        });
       }
 
       function tick() {
         ctx.clearRect(0, 0, w, h);
 
-        for (let i = 0; i < drops.length; i++) {
-          const d = drops[i];
-          ctx.beginPath();
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(d.x + d.wind * 2.4, d.y + d.len);
-          ctx.strokeStyle = `rgba(${d.hue}, ${d.alpha})`;
-          ctx.lineWidth = d.width;
-          ctx.lineCap = "round";
-          ctx.stroke();
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 0 || s.x > w) s.vx *= -1;
+          if (s.y < 0 || s.y > h) s.vy *= -1;
 
-          d.x += d.wind;
-          d.y += d.speed;
-
-          if (d.y > h) {
-            if (Math.random() < 0.35 && splashes.length < 70) {
-              splashes.push({ x: d.x, y: h - 2, r: 1.5, alpha: 0.45 });
+          for (let j = i + 1; j < stars.length; j++) {
+            const o = stars[j];
+            const dx = s.x - o.x;
+            const dy = s.y - o.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(o.x, o.y);
+              ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 120) * 0.16})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
             }
-            drops[i] = makeDrop(false);
           }
+
+          const md = Math.hypot(s.x - pointer.x, s.y - pointer.y);
+          if (md < 165) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - md / 165) * 0.35})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.hue}, 0.78)`;
+          ctx.fill();
         }
 
-        for (let i = splashes.length - 1; i >= 0; i--) {
-          const s = splashes[i];
+        if (Math.random() < 0.008 && meteors.length < 3) spawnMeteor();
+
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 11, m.y - m.vy * 11);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.life * 0.9})`);
+          grad.addColorStop(0.35, `rgba(34, 211, 238, ${m.life * 0.55})`);
+          grad.addColorStop(1, "rgba(168, 85, 247, 0)");
+
           ctx.beginPath();
-          ctx.ellipse(s.x, s.y, s.r * 2.2, s.r * 0.55, 0, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(34, 211, 238, ${s.alpha})`;
-          ctx.lineWidth = 1;
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 11, m.y - m.vy * 11);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
           ctx.stroke();
-          s.r += 0.9;
-          s.alpha -= 0.03;
-          if (s.alpha <= 0) splashes.splice(i, 1);
+
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life -= 0.015;
+          if (m.life <= 0 || m.y > h + 60) meteors.splice(i, 1);
         }
 
         requestAnimationFrame(tick);
       }
 
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
       window.addEventListener("resize", resize);
       resize();
       tick();
