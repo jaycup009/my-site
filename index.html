@@ -35,7 +35,6 @@
       position: relative;
     }
 
-    /* Subtle cyber mesh overlay */
     body::before {
       content: "";
       position: fixed;
@@ -226,7 +225,6 @@
     .stock-ok { font-size: 0.8rem; color: #4ade80; font-weight: 700; }
     .add-btn { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: none; }
 
-    /* Variant box (ROB RUN SPOOFER) */
     .variant-box {
       background: rgba(5, 8, 20, 0.82);
       border: 1px solid rgba(125, 211, 252, 0.2);
@@ -359,7 +357,7 @@
         <strong id="totalLabel">کۆی گشتی:</strong>
         <strong id="cartTotal">$0.00</strong>
       </div>
-      <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری لە دیسکۆرد</button>
+      <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری لە Ticket</button>
     </aside>
   </div>
 
@@ -369,7 +367,8 @@
   </footer>
 
   <script>
-    const DISCORD_USER_ID = "1216346530638991382";
+    const TICKET_CHANNEL_ID = "1584282197630914732";
+    const DISCORD_SERVER_ID = "ID_ی_سێرڤەرەکەت_لێرە_دابنێ";
     const ADMIN_PASS = "ayman@2009";
     const STORAGE_KEY = "azmar_products_v4";
 
@@ -410,7 +409,7 @@
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
         searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...", allCats: "هەموو بەشەکان",
         drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن", totalLabel: "کۆی گشتی:",
-        checkoutBtn: "تەواوکردنی داواکاری لە دیسکۆرد", addBtn: "Add to cart",
+        checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "Add to cart",
         removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە."
       },
       en: {
@@ -420,7 +419,7 @@
         seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
         searchPlaceholder: "Search services...", allCats: "All Categories",
         drawerTitle: "Azmar shop Cart", closeCartBtn: "Close", totalLabel: "Total:",
-        checkoutBtn: "Checkout on Discord", addBtn: "Add to cart",
+        checkoutBtn: "Checkout in Ticket", addBtn: "Add to cart",
         removeBtn: "Remove", emptyCart: "Your cart is empty."
       }
     };
@@ -691,10 +690,11 @@
         total += unitPrice * item.qty;
         return `- ${label} x${item.qty} ($${(unitPrice * item.qty).toFixed(2)})`;
       }).filter(Boolean);
+
       const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total.toFixed(2)}`;
       navigator.clipboard.writeText(message).catch(() => {});
-      alert("داواکارییەکەت کۆپی کرا! ئێستا چاتی دیسکۆرد دەکرێتەوە، تەنیا Paste بکە و بینێرە.");
-      window.open(`https://discord.com/users/${DISCORD_USER_ID}`, "_blank");
+      alert("داواکارییەکەت کۆپی کرا! ئێستا چەناڵی Ticket دەکرێتەوە، لەوێ کلیک لە Create ticket بکە و Pasteـی بکە.");
+      window.open(`https://discord.com/channels/${DISCORD_SERVER_ID}/${TICKET_CHANNEL_ID}`, "_blank");
     });
 
     applyLang();
