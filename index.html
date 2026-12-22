@@ -6,9 +6,9 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg-0: #050712;
-      --bg-1: #0b1026;
-      --card: rgba(14, 19, 44, 0.82);
+      --bg-0: #040611;
+      --bg-1: #090e24;
+      --card: rgba(12, 17, 40, 0.78);
       --card-2: #19224d;
       --text: #f8fafc;
       --muted: #b6c2e8;
@@ -28,24 +28,26 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse 75% 55% at 50% 8%, rgba(34, 211, 238, 0.20), transparent 60%),
-        radial-gradient(ellipse 65% 50% at 15% 75%, rgba(168, 85, 247, 0.26), transparent 58%),
-        radial-gradient(ellipse 60% 45% at 88% 82%, rgba(236, 72, 153, 0.18), transparent 55%),
-        linear-gradient(175deg, var(--bg-1) 0%, var(--bg-0) 68%, #03040a 100%);
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(34, 211, 238, 0.16), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 12% 85%, rgba(168, 85, 247, 0.22), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 80%, rgba(56, 189, 248, 0.14), transparent 58%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 70%, #020309 100%);
       position: relative;
     }
 
-    body::before {
-      content: "";
+    #rainCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: -1;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 35%, #000 18%, transparent 82%);
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    header, section, footer, .drawer-backdrop {
+      position: relative;
+      z-index: 1;
     }
 
     header {
@@ -53,8 +55,8 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(6, 9, 22, 0.76);
-      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+      background: rgba(5, 8, 20, 0.78);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
       padding: 0.9rem 1.4rem;
       display: flex;
       align-items: center;
@@ -169,7 +171,7 @@
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.15rem;
@@ -179,7 +181,7 @@
       gap: 0.9rem;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.16); }
+    .card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 211, 238, 0.18); }
 
     .thumb {
       height: 135px;
@@ -212,7 +214,7 @@
     .add-btn { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: none; }
 
     .variant-box {
-      background: rgba(5, 8, 20, 0.82);
+      background: rgba(5, 8, 20, 0.85);
       border: 1px solid rgba(125, 211, 252, 0.2);
       border-radius: 14px;
       padding: 0.75rem;
@@ -283,6 +285,8 @@
   </style>
 </head>
 <body>
+  <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
   <header>
     <button class="pill-btn" id="langBtn">🌐 <span id="langLabel">کوردی</span></button>
     <div class="logo-az" aria-label="Azmar shop">AZ <span>SHOP</span></div>
@@ -354,6 +358,82 @@
   </footer>
 
   <script>
+    // Rain background
+    (() => {
+      const canvas = document.getElementById("rainCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, drops = [], splashes = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(180, Math.max(70, Math.floor(w / 8)));
+        drops = Array.from({ length: count }, () => makeDrop(true));
+      }
+
+      function makeDrop(randomY = false) {
+        const depth = Math.random();
+        return {
+          x: Math.random() * (w + 160) - 80,
+          y: randomY ? Math.random() * h : -Math.random() * 140,
+          len: 10 + depth * 22,
+          speed: 7 + depth * 12,
+          wind: -1.1 - depth * 0.9,
+          width: 0.7 + depth * 1.1,
+          alpha: 0.14 + depth * 0.36,
+          hue: Math.random() < 0.78 ? "34, 211, 238" : "168, 85, 247"
+        };
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + d.wind * 2.4, d.y + d.len);
+          ctx.strokeStyle = `rgba(${d.hue}, ${d.alpha})`;
+          ctx.lineWidth = d.width;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          d.x += d.wind;
+          d.y += d.speed;
+
+          if (d.y > h) {
+            if (Math.random() < 0.35 && splashes.length < 70) {
+              splashes.push({ x: d.x, y: h - 2, r: 1.5, alpha: 0.45 });
+            }
+            drops[i] = makeDrop(false);
+          }
+        }
+
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y, s.r * 2.2, s.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(34, 211, 238, ${s.alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          s.r += 0.9;
+          s.alpha -= 0.03;
+          if (s.alpha <= 0) splashes.splice(i, 1);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      tick();
+    })();
+
     const TICKET_CHANNEL_ID = "1584282197630914732";
     const DISCORD_SERVER_ID = "ID_ی_سێرڤەرەکەت_لێرە_دابنێ";
     const ADMIN_PASS = "ayman@2009";
