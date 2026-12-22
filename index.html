@@ -31,7 +31,6 @@
         radial-gradient(ellipse 80% 55% at 50% 0%, rgba(124, 58, 237, 0.34), transparent 62%),
         radial-gradient(ellipse 65% 55% at 88% 68%, rgba(192, 38, 211, 0.2), transparent 60%),
         linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 70%, #010105 100%);
-      position: relative;
     }
 
     /* Login Gate Screen */
@@ -227,9 +226,13 @@
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(3, 2, 10, 0.82); backdrop-filter: blur(6px); display: none; justify-content: flex-end; z-index: 40; }
     .drawer-backdrop.open { display: flex; }
-    .drawer { width: min(410px, 100vw); height: 100%; background: #0b0820; border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem; }
-    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
+    .drawer { width: min(420px, 100vw); height: 100%; background: #0b0820; border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 0.85rem; overflow-y: auto; }
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; min-height: 90px; }
     .cart-item { background: var(--card-2); border-radius: 12px; padding: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .promo-row { display: flex; gap: 0.5rem; }
+    .promo-row input { flex: 1; text-transform: uppercase; }
+    .promo-msg { font-size: 0.84rem; color: #4ade80; min-height: 1.1rem; }
+    .summary-box { display: flex; flex-direction: column; gap: 0.35rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.75rem; }
     .checkout-btn { width: 100%; background: linear-gradient(135deg, var(--accent-2), #10b981); color: #052e16; border: none; padding: 0.88rem; }
 
     .admin-panel { max-width: 1140px; margin: 0 auto 3.5rem; padding: 1.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: none; }
@@ -272,19 +275,13 @@
 
       <div class="lang-list">
         <button class="lang-row-btn" type="button" onclick="enterShop('ku')">
-          <span class="lang-tag">KU</span>
-          <span>کوردی</span>
-          <span>›</span>
+          <span class="lang-tag">KU</span><span>کوردی</span><span>›</span>
         </button>
         <button class="lang-row-btn" type="button" onclick="enterShop('ar')">
-          <span class="lang-tag">AR</span>
-          <span>العربية</span>
-          <span>›</span>
+          <span class="lang-tag">AR</span><span>العربية</span><span>›</span>
         </button>
         <button class="lang-row-btn" type="button" onclick="enterShop('en')">
-          <span class="lang-tag">EN</span>
-          <span>English</span>
-          <span>›</span>
+          <span class="lang-tag">EN</span><span>English</span><span>›</span>
         </button>
       </div>
     </div>
@@ -325,6 +322,9 @@
           <option value="accounts">Old Accounts</option>
           <option value="cheat">Rob bun cheat</option>
         </select>
+        <select id="statusSelect">
+          <option value="all">UNDETECTED</option>
+        </select>
       </div>
     </div>
     <main class="grid" id="productsGrid"></main>
@@ -337,15 +337,15 @@
     <div class="info-grid">
       <div class="info-card">
         <h3 id="faq1Q">چۆن داواکاری تەواو بکەم؟</h3>
-        <p id="faq1A">پاکێجەکە بخەرە سەبەتە، کلیک لە Checkout بکە، دەقی داواکاری کۆپی دەبێت و لە Ticketـی دیسکۆرد Pasteـی بکە.</p>
+        <p id="faq1A">پاکێجەکە بخەرە سەبەتە، کۆدی HEWRRTX ئەگەر هەبێت دابنێ، کلیک لە Checkout بکە و لە Ticketـی دیسکۆرد Pasteـی بکە.</p>
       </div>
       <div class="info-card">
         <h3 id="faq2Q">شێوازەکانی پارەدان چین؟</h3>
-        <p id="faq2A">لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت (Crypto، بووست/نترۆ، یان شێوازی بەردەستی سێرڤەر).</p>
+        <p id="faq2A">لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت.</p>
       </div>
       <div class="info-card">
         <h3 id="faq3Q">مەرجی گەڕانەوەی پارە (Refund)</h3>
-        <p id="faq3A">بەهۆی ئەوەی بەرهەمەکان دیجیتاڵی و خێران، دوای وەرگرتن یان چالاککردن گەڕانەوەی پارە نییە.</p>
+        <p id="faq3A">بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە.</p>
       </div>
     </div>
   </section>
@@ -370,10 +370,30 @@
         <button id="closeCartBtn">داخستن</button>
       </div>
       <div class="cart-items" id="cartItems"></div>
-      <div class="row">
-        <strong id="totalLabel">کۆی گشتی:</strong>
-        <strong id="cartTotal">$0.00</strong>
+
+      <input id="discordUserInput" type="text" placeholder="Discord Username (بۆ نموونە: ayman)" />
+
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="کۆدی داشکاندن (HEWRRTX)" />
+        <button type="button" id="applyPromoBtn">Apply</button>
       </div>
+      <div class="promo-msg" id="promoMsg"></div>
+
+      <div class="summary-box">
+        <div class="row">
+          <span id="subtotalLabel">کۆی سەرەتایی:</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="row" id="discountRow" style="display:none;color:#4ade80;">
+          <span id="discountLabel">داشکاندن (20%):</span>
+          <span id="cartDiscount">-$0.00</span>
+        </div>
+        <div class="row">
+          <strong id="totalLabel">کۆی گشتی:</strong>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+      </div>
+
       <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری لە Ticket</button>
     </aside>
   </div>
@@ -393,15 +413,17 @@
     const ADMIN_PASS = "ayman@2009";
     const PRICES_API_URL = "/api/prices";
     const PUBLIC_PRICES_URL = "./prices.json";
+    const PROMO_CODE = "HEWRRTX";
+    const DISCOUNT_RATE = 0.20;
 
     const defaultProducts = [
-      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "ONLINE", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
+      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "UNDETECTED", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
       { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
       { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "INSTANT", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
-      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "INSTANT", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "UNDETECTED", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "UNDETECTED", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
-        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "ONLINE", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
+        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "UNDETECTED", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
         desc: "هەڵبژاردنی ماوەی سپووفەر.",
         variants: [
           { key: "3d", label: "3 Days", days: 3, price: 6, popular: false },
@@ -410,9 +432,9 @@
           { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
         ]
       },
-      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "INSTANT", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
-      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "INSTANT", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
-      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "INSTANT", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "UNDETECTED", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "UNDETECTED", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "UNDETECTED", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
       { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
@@ -429,7 +451,9 @@
       7: { ku: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری.", ar: "حزمة Rob bun cheat الخاصة للسيرفر والألعاب.", en: "Special Rob bun cheat package." }
     };
 
-    function cloneProducts() { return JSON.parse(JSON.stringify(defaultProducts)); }
+    function cloneProducts() {
+      return JSON.parse(JSON.stringify(defaultProducts)).map(p => ({ ...p, status: "UNDETECTED" }));
+    }
 
     function mergePrices(remoteData) {
       const base = cloneProducts();
@@ -445,7 +469,7 @@
         } else if (typeof match.price === "number") {
           p.price = match.price;
         }
-        return p;
+        return { ...p, status: "UNDETECTED" };
       });
     }
 
@@ -455,6 +479,7 @@
     let selectedQtys = {};
     let adminUnlocked = false;
     let lang = "ku";
+    let promoApplied = false;
 
     const i18n = {
       ku: {
@@ -464,16 +489,18 @@
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر، خێرا و ئاسان.",
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
         searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...", allCats: "هەموو بەشەکان",
-        drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن", totalLabel: "کۆی گشتی:",
+        drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن",
+        subtotalLabel: "کۆی سەرەتایی:", discountLabel: "داشکاندن (20%):", totalLabel: "کۆی گشتی:",
         checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "زیادکردن بۆ سەبەتە",
         removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە.",
         qtyLabel: "بڕ", chooseVariant: "ماوەی پاکێج هەڵبژێرە", inStock: "بەردەستە",
         eachLabel: "بۆ هەر یەکێک", mostPopular: "★ زۆرترین داواکاری",
         todayVisitorsLabel: "سەردانی ئەمڕۆ", totalVisitorsLabel: "کۆی سەردانیکەران",
         faqHeading: "پرسیارە باوەکان و مەرجەکان",
-        faq1Q: "چۆن داواکاری تەواو بکەم؟", faq1A: "پاکێجەکە بخەرە سەبەتە، کلیک لە Checkout بکە و لە Ticketـی دیسکۆرد Pasteـی بکە.",
+        faq1Q: "چۆن داواکاری تەواو بکەم؟", faq1A: "پاکێجەکە بخەرە سەبەتە، کۆدی HEWRRTX ئەگەر هەبێت دابنێ، کلیک لە Checkout بکە و لە Ticketـی دیسکۆرد Pasteـی بکە.",
         faq2Q: "شێوازەکانی پارەدان چین؟", faq2A: "لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت.",
-        faq3Q: "مەرجی گەڕانەوەی پارە (Refund)", faq3A: "بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە."
+        faq3Q: "مەرجی گەڕانەوەی پارە (Refund)", faq3A: "بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە.",
+        promoOk: "کۆدی HEWRRTX چالاک کرا (20% داشکاندن).", promoBad: "کۆدی داشکاندن هەڵەیە."
       },
       ar: {
         dir: "rtl", gateTitle: "أهلاً بك", gateSub: "اختر لغتك للدخول إلى السيرفر",
@@ -482,16 +509,18 @@
         heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد بسرعة وسهولة.",
         seeProductsBtn: "عرض المنتجات", sectionHeading: "Azmar shop — الباقات",
         searchPlaceholder: "ابحث في الخدمات...", allCats: "جميع الأقسام",
-        drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق", totalLabel: "المجموع:",
+        drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق",
+        subtotalLabel: "المجموع الفرعي:", discountLabel: "خصم (20%):", totalLabel: "المجموع:",
         checkoutBtn: "إتمام الطلب في Ticket", addBtn: "أضف إلى السلة",
         removeBtn: "حذف", emptyCart: "سلتك فارغة.",
         qtyLabel: "الكمية", chooseVariant: "اختر المدة", inStock: "متوفر",
         eachLabel: "لكل قطعة", mostPopular: "★ الأكثر طلباً",
         todayVisitorsLabel: "زوار اليوم", totalVisitorsLabel: "إجمالي الزوار",
         faqHeading: "الأسئلة الشائعة والسياسات",
-        faq1Q: "كيف أتمم الطلب؟", faq1A: "أضف الباقة إلى السلة واضغط Checkout ثم الصق الطلب داخل التذكرة في ديسكورد.",
+        faq1Q: "كيف أتمم الطلب؟", faq1A: "أضف الباقة إلى السلة وأدخل كود HEWRRTX ثم اضغط Checkout والصقه داخل التذكرة.",
         faq2Q: "ما طرق الدفع؟", faq2A: "يتم الاتفاق على طريقة الدفع داخل التذكرة مع فريق Azmar shop.",
-        faq3Q: "سياسة الاسترجاع", faq3A: "المنتجات الرقمية غير قابلة للاسترجاع بعد التسليم أو التفعيل."
+        faq3Q: "سياسة الاسترجاع", faq3A: "المنتجات الرقمية غير قابلة للاسترجاع بعد التسليم أو التفعيل.",
+        promoOk: "تم تفعيل كود HEWRRTX (خصم 20%).", promoBad: "كود الخصم غير صحيح."
       },
       en: {
         dir: "ltr", gateTitle: "Welcome", gateSub: "Choose your language to enter the server",
@@ -500,16 +529,18 @@
         heroDesc: "Memberships, server boosts, spoofers and more — fast and easy.",
         seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
         searchPlaceholder: "Search services...", allCats: "All Categories",
-        drawerTitle: "Azmar shop Cart", closeCartBtn: "Close", totalLabel: "Total:",
+        drawerTitle: "Azmar shop Cart", closeCartBtn: "Close",
+        subtotalLabel: "Subtotal:", discountLabel: "Discount (20%):", totalLabel: "Total:",
         checkoutBtn: "Checkout in Ticket", addBtn: "Add to cart",
         removeBtn: "Remove", emptyCart: "Your cart is empty.",
         qtyLabel: "Quantity", chooseVariant: "CHOOSE A VARIANT", inStock: "In stock",
         eachLabel: "each", mostPopular: "★ MOST PURCHASED",
         todayVisitorsLabel: "Today's visits", totalVisitorsLabel: "Total visitors",
         faqHeading: "FAQ & Policy",
-        faq1Q: "How do I order?", faq1A: "Add a package to cart, click Checkout, and paste the copied order inside a Discord ticket.",
+        faq1Q: "How do I order?", faq1A: "Add a package to cart, apply HEWRRTX if you have it, click Checkout, and paste in Discord.",
         faq2Q: "Payment methods?", faq2A: "Confirmed with Azmar shop staff inside your ticket.",
-        faq3Q: "Refund policy", faq3A: "Digital goods are non-refundable once delivered or activated."
+        faq3Q: "Refund policy", faq3A: "Digital goods are non-refundable once delivered or activated.",
+        promoOk: "Code HEWRRTX applied (20% off).", promoBad: "Invalid promo code."
       }
     };
 
@@ -518,15 +549,10 @@
     const categorySelect = document.getElementById("categorySelect");
     const cartCount = document.getElementById("cartCount");
     const cartItems = document.getElementById("cartItems");
-    const cartTotal = document.getElementById("cartTotal");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const adminPanel = document.getElementById("adminPanel");
     const adminList = document.getElementById("adminList");
     const gateScreen = document.getElementById("gateScreen");
-
-    function getTicketUrl() {
-      return DISCORD_INVITE_URL;
-    }
 
     function trackVisitor() {
       const todayKey = new Date().toISOString().slice(0, 10);
@@ -563,7 +589,7 @@
       document.getElementById("gateSub").textContent = t.gateSub;
       document.getElementById("gateBtnLabel").textContent = t.gateBtnLabel;
       document.getElementById("supportLabel").textContent = t.supportLabel;
-      document.getElementById("supportLink").href = getTicketUrl();
+      document.getElementById("supportLink").href = DISCORD_INVITE_URL;
       document.getElementById("cartText").textContent = t.cartText;
       document.getElementById("backLabel").textContent = t.backLabel;
       document.getElementById("heroTitle").textContent = t.heroTitle;
@@ -574,6 +600,8 @@
       categorySelect.options[0].textContent = t.allCats;
       document.getElementById("drawerTitle").textContent = t.drawerTitle;
       document.getElementById("closeCartBtn").textContent = t.closeCartBtn;
+      document.getElementById("subtotalLabel").textContent = t.subtotalLabel;
+      document.getElementById("discountLabel").textContent = t.discountLabel;
       document.getElementById("totalLabel").textContent = t.totalLabel;
       document.getElementById("checkoutBtn").textContent = t.checkoutBtn;
       document.getElementById("todayVisitorsLabel").textContent = t.todayVisitorsLabel;
@@ -655,7 +683,7 @@
               <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
               <div class="meta-row">
                 <span class="tag">${p.cat.toUpperCase()}</span>
-                <span class="status-badge">● ${p.status || "ONLINE"}</span>
+                <span class="status-badge">● UNDETECTED</span>
               </div>
               <h3 class="title">${p.name}</h3>
               <p class="desc">${descText}</p>
@@ -693,22 +721,37 @@
 
     function removeFromCart(index) { cart.splice(index, 1); saveCart(); }
 
+    function calcCartTotals() {
+      let subtotal = 0;
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return;
+        const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
+        const unitPrice = v ? Number(v.price) : Number(p.price);
+        subtotal += unitPrice * item.qty;
+      });
+      const discount = promoApplied ? subtotal * DISCOUNT_RATE : 0;
+      const total = Math.max(0, subtotal - discount);
+      return { subtotal, discount, total };
+    }
+
     function renderCart() {
       const t = i18n[lang];
       cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
       if (!cart.length) {
         cartItems.innerHTML = `<p style="color:var(--muted)">${t.emptyCart}</p>`;
-        cartTotal.textContent = "$0.00";
+        document.getElementById("cartSubtotal").textContent = "$0.00";
+        document.getElementById("discountRow").style.display = "none";
+        document.getElementById("cartTotal").textContent = "$0.00";
         return;
       }
-      let sum = 0;
+
       cartItems.innerHTML = cart.map((item, idx) => {
         const p = products.find(x => x.id === item.id);
         if (!p) return "";
         const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
         const unitPrice = v ? Number(v.price) : Number(p.price);
         const label = v ? `${p.name} (${v.label})` : p.name;
-        sum += unitPrice * item.qty;
         return `
           <div class="cart-item">
             <div>
@@ -719,8 +762,34 @@
           </div>
         `;
       }).join("");
-      cartTotal.textContent = `$${sum.toFixed(2)}`;
+
+      const { subtotal, discount, total } = calcCartTotals();
+      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+      const discountRow = document.getElementById("discountRow");
+      if (promoApplied && discount > 0) {
+        discountRow.style.display = "flex";
+        document.getElementById("cartDiscount").textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        discountRow.style.display = "none";
+      }
+      document.getElementById("cartTotal").textContent = `$${total.toFixed(2)}`;
     }
+
+    document.getElementById("applyPromoBtn").addEventListener("click", () => {
+      const t = i18n[lang];
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (code === PROMO_CODE) {
+        promoApplied = true;
+        msg.style.color = "#4ade80";
+        msg.textContent = t.promoOk;
+      } else {
+        promoApplied = false;
+        msg.style.color = "#f87171";
+        msg.textContent = t.promoBad;
+      }
+      renderCart();
+    });
 
     function renderAdminList() {
       const rows = [];
@@ -836,21 +905,24 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (!cart.length) return alert("سەرەتا پاکێجێک زیاد بکە.");
-      let total = 0;
+      const username = document.getElementById("discordUserInput").value.trim();
       const lines = cart.map(item => {
         const p = products.find(x => x.id === item.id);
         if (!p) return "";
         const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
         const unitPrice = v ? Number(v.price) : Number(p.price);
         const label = v ? `${p.name} (${v.label})` : p.name;
-        total += unitPrice * item.qty;
         return `- ${label} x${item.qty} ($${(unitPrice * item.qty).toFixed(2)})`;
       }).filter(Boolean);
 
-      const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total.toFixed(2)}`;
+      const { subtotal, discount, total } = calcCartTotals();
+      const promoLine = promoApplied ? `Promo: ${PROMO_CODE} (-20%: -$${discount.toFixed(2)})\n` : "";
+      const userLine = username ? `Discord: ${username}\n` : "";
+      const message = `داواکاریی Azmar shop:\n${userLine}${lines.join("\n")}\nSubtotal: $${subtotal.toFixed(2)}\n${promoLine}کۆی گشتی: $${total.toFixed(2)}`;
+
       navigator.clipboard.writeText(message).catch(() => {});
       alert("داواکارییەکەت کۆپی کرا! ئێستا سێرڤەری دیسکۆرد دەکرێتەوە، لەوێ Ticket بکەرەوە و Pasteـی بکە.");
-      window.open(getTicketUrl(), "_blank");
+      window.open(DISCORD_INVITE_URL, "_blank");
     });
 
     trackVisitor();
