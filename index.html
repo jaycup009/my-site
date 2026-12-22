@@ -309,7 +309,7 @@
         <input id="loginEmail" type="email" required placeholder="name@example.com" />
 
         <div class="login-err" id="loginErr"></div>
-        <button class="login-submit" type="submit" id="loginSubmitBtn">Login & Enter Shop</button>
+        <button class="login-submit" type="submit" id="loginSubmitBtn">Login و چوونە ناو شۆپ</button>
       </form>
     </div>
   </div>
@@ -507,13 +507,20 @@
     const i18n = {
       ku: {
         dir: "rtl", gateTitle: "چوونە ژوورەوە", gateSub: "بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت",
-        labelUsername: "Username (ناوی بەکارهێنەر)", labelDiscord: "Discord Tag / ID", labelEmail: "Email",
+        labelUsername: "Username (ناوی بەکارهێنەر)",
+        phUsername: "بۆ نموونە: ayman_k",
+        labelDiscord: "Discord Tag / ID",
+        phDiscord: "بۆ نموونە: ayman#0001 یان @ayman",
+        labelEmail: "Email (بۆ پشتڕاستکردنەوەی ئەکاونت)",
+        phEmail: "name@example.com",
+        loginErr: "تکایە Username، Discord و Emailـی دروست بنووسە.",
         loginSubmitBtn: "Login و چوونە ناو شۆپ", logoutLabel: "چوونە دەرەوە",
         supportLabel: "پشتگیری دیسکۆرد", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر، خێرا و ئاسان.",
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
         searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...", allCats: "هەموو بەشەکان",
+        promoPlaceholder: "کۆدی داشکاندن (HEWRRTX)",
         drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن",
         subtotalLabel: "کۆی سەرەتایی:", discountLabel: "داشکاندن (20%):", totalLabel: "کۆی گشتی:",
         checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "زیادکردن بۆ سەبەتە",
@@ -530,13 +537,20 @@
       },
       ar: {
         dir: "rtl", gateTitle: "تسجيل الدخول", gateSub: "يجب إنشاء حساب وتسجيل الدخول لطلب المنتجات",
-        labelUsername: "Username (اسم المستخدم)", labelDiscord: "Discord Tag / ID", labelEmail: "Email",
+        labelUsername: "Username (اسم المستخدم)",
+        phUsername: "مثال: ayman_k",
+        labelDiscord: "Discord Tag / ID",
+        phDiscord: "مثال: ayman#0001 أو @ayman",
+        labelEmail: "Email (لتأكيد الحساب)",
+        phEmail: "name@example.com",
+        loginErr: "يرجى إدخال Username وDiscord وEmail بشكل صحيح.",
         loginSubmitBtn: "Login والدخول للمتجر", logoutLabel: "خروج",
         supportLabel: "دعم ديسكورد", cartText: "السلة", backLabel: "المنتجات",
         heroTitle: "جميع خدماتك الرقمية في مكان واحد",
         heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد بسرعة وسهولة.",
         seeProductsBtn: "عرض المنتجات", sectionHeading: "Azmar shop — الباقات",
         searchPlaceholder: "ابحث في الخدمات...", allCats: "جميع الأقسام",
+        promoPlaceholder: "كود الخصم (HEWRRTX)",
         drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق",
         subtotalLabel: "المجموع الفرعي:", discountLabel: "خصم (20%):", totalLabel: "المجموع:",
         checkoutBtn: "إتمام الطلب في Ticket", addBtn: "أضف إلى السلة",
@@ -553,13 +567,20 @@
       },
       en: {
         dir: "ltr", gateTitle: "Account Login", gateSub: "An account & login are required to place orders",
-        labelUsername: "Username", labelDiscord: "Discord Tag / ID", labelEmail: "Email",
+        labelUsername: "Username",
+        phUsername: "e.g. ayman_k",
+        labelDiscord: "Discord Tag / ID",
+        phDiscord: "e.g. ayman#0001 or @ayman",
+        labelEmail: "Email",
+        phEmail: "name@example.com",
+        loginErr: "Please enter a valid Username, Discord tag, and Email.",
         loginSubmitBtn: "Login & Enter Shop", logoutLabel: "Logout",
         supportLabel: "Discord Support", cartText: "Cart", backLabel: "Products",
         heroTitle: "All Your Digital Services in One Place",
         heroDesc: "Memberships, server boosts, spoofers and more — fast and easy.",
         seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
         searchPlaceholder: "Search services...", allCats: "All Categories",
+        promoPlaceholder: "Promo code (HEWRRTX)",
         drawerTitle: "Azmar shop Cart", closeCartBtn: "Close",
         subtotalLabel: "Subtotal:", discountLabel: "Discount (20%):", totalLabel: "Total:",
         checkoutBtn: "Checkout in Ticket", addBtn: "Add to cart",
@@ -591,6 +612,7 @@
       document.getElementById("langKuBtn").classList.toggle("active", lang === "ku");
       document.getElementById("langArBtn").classList.toggle("active", lang === "ar");
       document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+      document.getElementById("loginErr").textContent = "";
       applyLang();
     }
 
@@ -622,7 +644,7 @@
       const email = document.getElementById("loginEmail").value.trim();
       const err = document.getElementById("loginErr");
       if (username.length < 2 || discord.length < 2 || !email.includes("@")) {
-        err.textContent = "تکایە Username، Discord و Emailـی دروست بنووسە.";
+        err.textContent = i18n[lang].loginErr;
         return;
       }
       err.textContent = "";
@@ -676,8 +698,11 @@
       document.getElementById("gateTitle").textContent = t.gateTitle;
       document.getElementById("gateSub").textContent = t.gateSub;
       document.getElementById("labelUsername").textContent = t.labelUsername;
+      document.getElementById("loginUsername").placeholder = t.phUsername;
       document.getElementById("labelDiscord").textContent = t.labelDiscord;
+      document.getElementById("loginDiscord").placeholder = t.phDiscord;
       document.getElementById("labelEmail").textContent = t.labelEmail;
+      document.getElementById("loginEmail").placeholder = t.phEmail;
       document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
       document.getElementById("logoutLabel").textContent = t.logoutLabel;
       document.getElementById("supportLabel").textContent = t.supportLabel;
@@ -690,6 +715,7 @@
       document.getElementById("sectionHeading").textContent = t.sectionHeading;
       searchInput.placeholder = t.searchPlaceholder;
       categorySelect.options[0].textContent = t.allCats;
+      document.getElementById("promoInput").placeholder = t.promoPlaceholder;
       document.getElementById("drawerTitle").textContent = t.drawerTitle;
       document.getElementById("closeCartBtn").textContent = t.closeCartBtn;
       document.getElementById("subtotalLabel").textContent = t.subtotalLabel;
