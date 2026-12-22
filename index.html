@@ -8,7 +8,7 @@
     :root {
       --bg-0: #03020a;
       --bg-1: #09051c;
-      --card: rgba(12, 10, 34, 0.86);
+      --card: rgba(12, 10, 34, 0.88);
       --card-2: #191544;
       --text: #f8fafc;
       --muted: #b8b2df;
@@ -93,11 +93,7 @@
       animation: spinSlow 6s linear infinite;
     }
 
-    .orbit-spinner {
-      position: absolute;
-      inset: 0;
-      animation: spinSlow 18s linear infinite;
-    }
+    .orbit-spinner { position: absolute; inset: 0; animation: spinSlow 18s linear infinite; }
 
     .orbit-node {
       position: absolute;
@@ -115,10 +111,7 @@
       font-size: 1rem;
       transform: rotate(var(--angle)) translateY(-106px) rotate(calc(-1 * var(--angle)));
     }
-    .orbit-node span {
-      display: inline-block;
-      animation: counterSpin 18s linear infinite;
-    }
+    .orbit-node span { display: inline-block; animation: counterSpin 18s linear infinite; }
 
     .center-emblem {
       position: relative;
@@ -142,10 +135,7 @@
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes counterSpin { to { transform: rotate(-360deg); } }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 
     .gate-badge { font-size: 0.85rem; letter-spacing: 5px; font-weight: 800; color: #e9d5ff; }
     .gate-title { margin: 0; font-size: 2.25rem; font-weight: 900; text-shadow: 0 0 24px rgba(168, 85, 247, 0.55); }
@@ -154,25 +144,14 @@
 
     .lang-list { width: 100%; display: flex; flex-direction: column; gap: 0.72rem; margin-top: 0.25rem; }
     .lang-row-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.78rem 1rem;
-      border-radius: 16px;
-      background: rgba(16, 12, 42, 0.82);
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 0.78rem 1rem; border-radius: 16px; background: rgba(16, 12, 42, 0.82);
+      border: 1px solid rgba(167, 139, 250, 0.28); color: #fff; font-size: 1.05rem; font-weight: 800; cursor: pointer;
     }
     .lang-row-btn:hover { transform: translateY(-2px); border-color: #c084fc; background: rgba(109, 40, 217, 0.26); }
     .lang-tag {
       width: 44px; height: 36px; border-radius: 11px; display: grid; place-items: center;
       background: linear-gradient(135deg, #8b5cf6, #6d28d9); font-size: 0.85rem; font-weight: 900;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
     }
 
     header {
@@ -196,12 +175,12 @@
 
     .hero { min-height: calc(100vh - 74px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 1.25rem; gap: 1.15rem; }
     .hero-sub-badge { font-size: 0.82rem; font-weight: 800; letter-spacing: 1.2px; color: #ede9fe; background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(167, 139, 250, 0.45); padding: 0.34rem 0.95rem; border-radius: 999px; }
-    .hero h1 { margin: 0; max-width: 790px; font-size: clamp(2.1rem, 5.2vw, 4.1rem); line-height: 1.18; font-weight: 900; text-shadow: 0 0 26px rgba(139, 92, 246, 0.45); }
+    .hero h1 { margin: 0; max-width: 790px; font-size: clamp(2.1rem, 5.2vw, 4.1rem); line-height: 1.18; font-weight: 900; }
     .hero p { margin: 0; max-width: 620px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7; }
     .cta-ring { margin-top: 0.75rem; padding: 0.42rem; border-radius: 22px; border: 1.5px solid rgba(167, 139, 250, 0.45); background: rgba(14, 10, 36, 0.78); }
     .cta-btn { background: linear-gradient(135deg, #ffffff, #ede9fe); color: #08051a; border: none; border-radius: 16px; padding: 0.95rem 2.3rem; font-size: 1.1rem; font-weight: 900; cursor: pointer; }
 
-    .shop-section { max-width: 1140px; margin: 0 auto 4rem; padding: 0 1.25rem; }
+    .shop-section, .info-section { max-width: 1140px; margin: 0 auto 3.5rem; padding: 0 1.25rem; }
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
     .toolbar h2 { margin: 0; font-size: 1.5rem; }
     .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -210,12 +189,16 @@
     input, select { background: rgba(12, 10, 34, 0.95); color: var(--text); outline: none; }
     button { cursor: pointer; font-weight: 700; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; transition: transform 0.22s ease, border-color 0.22s ease; }
-    .card:hover { transform: translateY(-5px); border-color: var(--cyan); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.25rem; align-items: stretch; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; height: 100%;
+    }
     .thumb { height: 135px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; font-size: 2.2rem; background: linear-gradient(135deg, var(--card-2), #070515); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .tag { display: inline-block; margin-top: 0.7rem; font-size: 0.74rem; font-weight: 800; color: #ede9fe; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.4); padding: 0.2rem 0.58rem; border-radius: 999px; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
+    .tag { font-size: 0.74rem; font-weight: 800; color: #ede9fe; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.4); padding: 0.2rem 0.58rem; border-radius: 999px; }
+    .status-badge { font-size: 0.72rem; font-weight: 800; color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(74, 222, 128, 0.35); padding: 0.18rem 0.55rem; border-radius: 999px; }
     .title { margin: 0.45rem 0 0.25rem; font-size: 1.12rem; }
     .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
@@ -236,6 +219,11 @@
     .qty-box { display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 0.35rem 0.6rem; background: rgba(12, 10, 34, 0.9); font-size: 0.86rem; }
     .qty-controls { display: flex; align-items: center; gap: 0.5rem; direction: ltr; }
     .qty-btn { padding: 0.2rem 0.55rem; border-radius: 8px; background: var(--card-2); color: #fff; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.15rem; }
+    .info-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #ede9fe; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(3, 2, 10, 0.82); backdrop-filter: blur(6px); display: none; justify-content: flex-end; z-index: 40; }
     .drawer-backdrop.open { display: flex; }
@@ -306,6 +294,7 @@
     <button class="pill-btn" id="openGateBtn">🔐 <span id="gateBtnLabel">شاشەی چوونەوە</span></button>
     <div class="logo-az" aria-label="Azmar shop">AZ <span>SHOP</span></div>
     <div class="header-actions">
+      <a class="pill-btn" id="supportLink" href="#" target="_blank" rel="noopener">💬 <span id="supportLabel">Discord Support</span></a>
       <button class="pill-btn cart-pill" id="openCartBtn">
         <span id="cartText">سەبەتە</span> (<span id="cartCount">0</span>)
       </button>
@@ -339,6 +328,26 @@
       </div>
     </div>
     <main class="grid" id="productsGrid"></main>
+  </section>
+
+  <section class="info-section" id="faqSection">
+    <div class="toolbar">
+      <h2 id="faqHeading">FAQ & Policy</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3 id="faq1Q">چۆن داواکاری تەواو بکەم؟</h3>
+        <p id="faq1A">پاکێجەکە بخەرە سەبەتە، کلیک لە Checkout بکە، دەقی داواکاری کۆپی دەبێت و لە Ticketـی دیسکۆرد Pasteـی بکە.</p>
+      </div>
+      <div class="info-card">
+        <h3 id="faq2Q">شێوازەکانی پارەدان چین؟</h3>
+        <p id="faq2A">لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت (Crypto، بووست/نترۆ، یان شێوازی بەردەستی سێرڤەر).</p>
+      </div>
+      <div class="info-card">
+        <h3 id="faq3Q">مەرجی گەڕانەوەی پارە (Refund)</h3>
+        <p id="faq3A">بەهۆی ئەوەی بەرهەمەکان دیجیتاڵی و خێران، دوای وەرگرتن یان چالاککردن گەڕانەوەی پارە نییە.</p>
+      </div>
+    </div>
   </section>
 
   <section class="admin-panel" id="adminPanel">
@@ -387,17 +396,13 @@
     const PUBLIC_PRICES_URL = "./prices.json";
 
     const defaultProducts = [
-      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
-      { id: 15, name: "Dstn Aim", cat: "aim", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
-      { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
-      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 6, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "ONLINE", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
+      { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
+      { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "INSTANT", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "INSTANT", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
-        id: 10,
-        name: "ROB RUN SPOOFER",
-        cat: "spoofer",
-        img: "./Good%20Morning_.jpg?v=4",
-        icon: "🛡️",
+        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "ONLINE", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
         desc: "هەڵبژاردنی ماوەی سپووفەر.",
         variants: [
           { key: "3d", label: "3 Days", days: 3, price: 6, popular: false },
@@ -406,63 +411,23 @@
           { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
         ]
       },
-      { id: 11, name: "Old Account discord 2016", cat: "accounts", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
-      { id: 12, name: "Old Account discord 2017", cat: "accounts", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
-      { id: 13, name: "Old Account discord 2018", cat: "accounts", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
-      { id: 7, name: "Rob bun cheat", cat: "cheat", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "INSTANT", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "INSTANT", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "INSTANT", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
+      { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
     const descI18n = {
-      14: {
-        ku: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان.",
-        ar: "تحسين سرعة ويندوز وتقليل التأخير وزيادة FPS للألعاب.",
-        en: "Windows speed optimization, lower latency and higher FPS."
-      },
-      15: {
-        ku: "پاکێجی تایبەتی Dstn Aim بۆ یاری.",
-        ar: "حزمة Dstn Aim الخاصة للألعاب.",
-        en: "Special Dstn Aim package for gaming."
-      },
-      16: {
-        ku: "وەشانی تایبەتی Vionex cheat External custom build.",
-        ar: "نسخة مخصصة Vionex cheat External custom build.",
-        en: "Vionex cheat External custom build."
-      },
-      1: {
-        ku: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ.",
-        ar: "بوست سيرفر ومزايا ديسكورد لمدة شهر واحد.",
-        en: "Server boosts and Discord perks for 1 month."
-      },
-      2: {
-        ku: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو.",
-        ar: "رفع مستوى السيرفر للمدة المحددة.",
-        en: "Boost your server level for the selected period."
-      },
-      10: {
-        ku: "هەڵبژاردنی ماوەی سپووفەر.",
-        ar: "اختر مدة السبوفر المناسبة لك.",
-        en: "Choose your spoofer duration."
-      },
-      11: {
-        ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦).",
-        ar: "حساب ديسكورد قديم (2016).",
-        en: "Old Discord account (2016)."
-      },
-      12: {
-        ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧).",
-        ar: "حساب ديسكورد قديم (2017).",
-        en: "Old Discord account (2017)."
-      },
-      13: {
-        ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨).",
-        ar: "حساب ديسكورد قديم (2018).",
-        en: "Old Discord account (2018)."
-      },
-      7: {
-        ku: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری.",
-        ar: "حزمة Rob bun cheat الخاصة للسيرفر والألعاب.",
-        en: "Special Rob bun cheat package."
-      }
+      14: { ku: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان.", ar: "تحسين سرعة ويندوز وتقليل التأخير وزيادة FPS للألعاب.", en: "Windows speed optimization, lower latency and higher FPS." },
+      15: { ku: "پاکێجی تایبەتی Dstn Aim بۆ یاری.", ar: "حزمة Dstn Aim الخاصة للألعاب.", en: "Special Dstn Aim package for gaming." },
+      16: { ku: "وەشانی تایبەتی Vionex cheat External custom build.", ar: "نسخة مخصصة Vionex cheat External custom build.", en: "Vionex cheat External custom build." },
+      1: { ku: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ.", ar: "بوست سيرفر ومزايا ديسكورد لمدة شهر واحد.", en: "Server boosts and Discord perks for 1 month." },
+      2: { ku: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو.", ar: "رفع مستوى السيرفر للمدة المحددة.", en: "Boost your server level for the selected period." },
+      10: { ku: "هەڵبژاردنی ماوەی سپووفەر.", ar: "اختر مدة السبوفر المناسبة لك.", en: "Choose your spoofer duration." },
+      11: { ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦).", ar: "حساب ديسكورد قديم (2016).", en: "Old Discord account (2016)." },
+      12: { ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧).", ar: "حساب ديسكورد قديم (2017).", en: "Old Discord account (2017)." },
+      13: { ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨).", ar: "حساب ديسكورد قديم (2018).", en: "Old Discord account (2018)." },
+      7: { ku: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری.", ar: "حزمة Rob bun cheat الخاصة للسيرفر والألعاب.", en: "Special Rob bun cheat package." }
     };
 
     function cloneProducts() { return JSON.parse(JSON.stringify(defaultProducts)); }
@@ -495,7 +460,7 @@
     const i18n = {
       ku: {
         dir: "rtl", gateTitle: "بەخێربێیت", gateSub: "زمانەکەت هەڵبژێرە بۆ چوونە ناو سێرڤەر",
-        gateBtnLabel: "شاشەی چوونەوە", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
+        gateBtnLabel: "شاشەی چوونەوە", supportLabel: "پشتگیری دیسکۆرد", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر، خێرا و ئاسان.",
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
@@ -505,11 +470,15 @@
         removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە.",
         qtyLabel: "بڕ", chooseVariant: "ماوەی پاکێج هەڵبژێرە", inStock: "بەردەستە",
         eachLabel: "بۆ هەر یەکێک", mostPopular: "★ زۆرترین داواکاری",
-        todayVisitorsLabel: "سەردانی ئەمڕۆ", totalVisitorsLabel: "کۆی سەردانیکەران"
+        todayVisitorsLabel: "سەردانی ئەمڕۆ", totalVisitorsLabel: "کۆی سەردانیکەران",
+        faqHeading: "پرسیارە باوەکان و مەرجەکان",
+        faq1Q: "چۆن داواکاری تەواو بکەم؟", faq1A: "پاکێجەکە بخەرە سەبەتە، کلیک لە Checkout بکە و لە Ticketـی دیسکۆرد Pasteـی بکە.",
+        faq2Q: "شێوازەکانی پارەدان چین؟", faq2A: "لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت.",
+        faq3Q: "مەرجی گەڕانەوەی پارە (Refund)", faq3A: "بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە."
       },
       ar: {
         dir: "rtl", gateTitle: "أهلاً بك", gateSub: "اختر لغتك للدخول إلى السيرفر",
-        gateBtnLabel: "شاشة الدخول", cartText: "السلة", backLabel: "المنتجات",
+        gateBtnLabel: "شاشة الدخول", supportLabel: "دعم ديسكورد", cartText: "السلة", backLabel: "المنتجات",
         heroTitle: "جميع خدماتك الرقمية في مكان واحد",
         heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد بسرعة وسهولة.",
         seeProductsBtn: "عرض المنتجات", sectionHeading: "Azmar shop — الباقات",
@@ -519,11 +488,15 @@
         removeBtn: "حذف", emptyCart: "سلتك فارغة.",
         qtyLabel: "الكمية", chooseVariant: "اختر المدة", inStock: "متوفر",
         eachLabel: "لكل قطعة", mostPopular: "★ الأكثر طلباً",
-        todayVisitorsLabel: "زوار اليوم", totalVisitorsLabel: "إجمالي الزوار"
+        todayVisitorsLabel: "زوار اليوم", totalVisitorsLabel: "إجمالي الزوار",
+        faqHeading: "الأسئلة الشائعة والسياسات",
+        faq1Q: "كيف أتمم الطلب؟", faq1A: "أضف الباقة إلى السلة واضغط Checkout ثم الصق الطلب داخل التذكرة في ديسكورد.",
+        faq2Q: "ما طرق الدفع؟", faq2A: "يتم الاتفاق على طريقة الدفع داخل التذكرة مع فريق Azmar shop.",
+        faq3Q: "سياسة الاسترجاع", faq3A: "المنتجات الرقمية غير قابلة للاسترجاع بعد التسليم أو التفعيل."
       },
       en: {
         dir: "ltr", gateTitle: "Welcome", gateSub: "Choose your language to enter the server",
-        gateBtnLabel: "Login Gate", cartText: "Cart", backLabel: "Products",
+        gateBtnLabel: "Login Gate", supportLabel: "Discord Support", cartText: "Cart", backLabel: "Products",
         heroTitle: "All Your Digital Services in One Place",
         heroDesc: "Memberships, server boosts, spoofers and more — fast and easy.",
         seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
@@ -533,7 +506,11 @@
         removeBtn: "Remove", emptyCart: "Your cart is empty.",
         qtyLabel: "Quantity", chooseVariant: "CHOOSE A VARIANT", inStock: "In stock",
         eachLabel: "each", mostPopular: "★ MOST PURCHASED",
-        todayVisitorsLabel: "Today's visits", totalVisitorsLabel: "Total visitors"
+        todayVisitorsLabel: "Today's visits", totalVisitorsLabel: "Total visitors",
+        faqHeading: "FAQ & Policy",
+        faq1Q: "How do I order?", faq1A: "Add a package to cart, click Checkout, and paste the copied order inside a Discord ticket.",
+        faq2Q: "Payment methods?", faq2A: "Confirmed with Azmar shop staff inside your ticket.",
+        faq3Q: "Refund policy", faq3A: "Digital goods are non-refundable once delivered or activated."
       }
     };
 
@@ -547,6 +524,10 @@
     const adminPanel = document.getElementById("adminPanel");
     const adminList = document.getElementById("adminList");
     const gateScreen = document.getElementById("gateScreen");
+
+    function getTicketUrl() {
+      return `https://discord.com/channels/${DISCORD_SERVER_ID}/${TICKET_CHANNEL_ID}`;
+    }
 
     function trackVisitor() {
       const todayKey = new Date().toISOString().slice(0, 10);
@@ -582,6 +563,8 @@
       document.getElementById("gateTitle").textContent = t.gateTitle;
       document.getElementById("gateSub").textContent = t.gateSub;
       document.getElementById("gateBtnLabel").textContent = t.gateBtnLabel;
+      document.getElementById("supportLabel").textContent = t.supportLabel;
+      document.getElementById("supportLink").href = getTicketUrl();
       document.getElementById("cartText").textContent = t.cartText;
       document.getElementById("backLabel").textContent = t.backLabel;
       document.getElementById("heroTitle").textContent = t.heroTitle;
@@ -596,6 +579,13 @@
       document.getElementById("checkoutBtn").textContent = t.checkoutBtn;
       document.getElementById("todayVisitorsLabel").textContent = t.todayVisitorsLabel;
       document.getElementById("totalVisitorsLabel").textContent = t.totalVisitorsLabel;
+      document.getElementById("faqHeading").textContent = t.faqHeading;
+      document.getElementById("faq1Q").textContent = t.faq1Q;
+      document.getElementById("faq1A").textContent = t.faq1A;
+      document.getElementById("faq2Q").textContent = t.faq2Q;
+      document.getElementById("faq2A").textContent = t.faq2A;
+      document.getElementById("faq3Q").textContent = t.faq3Q;
+      document.getElementById("faq3A").textContent = t.faq3A;
       renderProducts();
       renderCart();
     }
@@ -664,7 +654,10 @@
           <article class="card">
             <div>
               <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
-              <div class="tag">${p.cat.toUpperCase()}</div>
+              <div class="meta-row">
+                <span class="tag">${p.cat.toUpperCase()}</span>
+                <span class="status-badge">● ${p.status || "ONLINE"}</span>
+              </div>
               <h3 class="title">${p.name}</h3>
               <p class="desc">${descText}</p>
               ${variantHtml ? `<div style="margin-top:0.75rem;">${variantHtml}</div>` : ""}
@@ -858,7 +851,7 @@
       const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total.toFixed(2)}`;
       navigator.clipboard.writeText(message).catch(() => {});
       alert("داواکارییەکەت کۆپی کرا! ئێستا چەناڵی Ticket دەکرێتەوە، لەوێ کلیک لە Create ticket بکە و Pasteـی بکە.");
-      window.open(`https://discord.com/channels/${DISCORD_SERVER_ID}/${TICKET_CHANNEL_ID}`, "_blank");
+      window.open(getTicketUrl(), "_blank");
     });
 
     trackVisitor();
