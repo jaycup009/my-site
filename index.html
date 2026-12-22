@@ -305,9 +305,6 @@
         <label for="loginDiscord" id="labelDiscord">Discord Tag / ID</label>
         <input id="loginDiscord" type="text" required placeholder="بۆ نموونە: ayman#0001 یان @ayman" />
 
-        <label for="loginEmail" id="labelEmail">Email (بۆ پشتڕاستکردنەوەی ئەکاونت)</label>
-        <input id="loginEmail" type="email" required placeholder="name@example.com" />
-
         <div class="login-err" id="loginErr"></div>
         <button class="login-submit" type="submit" id="loginSubmitBtn">Login و چوونە ناو شۆپ</button>
       </form>
@@ -511,9 +508,7 @@
         phUsername: "بۆ نموونە: ayman_k",
         labelDiscord: "Discord Tag / ID",
         phDiscord: "بۆ نموونە: ayman#0001 یان @ayman",
-        labelEmail: "Email (بۆ پشتڕاستکردنەوەی ئەکاونت)",
-        phEmail: "name@example.com",
-        loginErr: "تکایە Username، Discord و Emailـی دروست بنووسە.",
+        loginErr: "تکایە Username و Discord IDـی دروست بنووسە.",
         loginSubmitBtn: "Login و چوونە ناو شۆپ", logoutLabel: "چوونە دەرەوە",
         supportLabel: "پشتگیری دیسکۆرد", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
@@ -541,9 +536,7 @@
         phUsername: "مثال: ayman_k",
         labelDiscord: "Discord Tag / ID",
         phDiscord: "مثال: ayman#0001 أو @ayman",
-        labelEmail: "Email (لتأكيد الحساب)",
-        phEmail: "name@example.com",
-        loginErr: "يرجى إدخال Username وDiscord وEmail بشكل صحيح.",
+        loginErr: "يرجى إدخال Username وDiscord ID بشكل صحيح.",
         loginSubmitBtn: "Login والدخول للمتجر", logoutLabel: "خروج",
         supportLabel: "دعم ديسكورد", cartText: "السلة", backLabel: "المنتجات",
         heroTitle: "جميع خدماتك الرقمية في مكان واحد",
@@ -571,9 +564,7 @@
         phUsername: "e.g. ayman_k",
         labelDiscord: "Discord Tag / ID",
         phDiscord: "e.g. ayman#0001 or @ayman",
-        labelEmail: "Email",
-        phEmail: "name@example.com",
-        loginErr: "Please enter a valid Username, Discord tag, and Email.",
+        loginErr: "Please enter a valid Username and Discord ID.",
         loginSubmitBtn: "Login & Enter Shop", logoutLabel: "Logout",
         supportLabel: "Discord Support", cartText: "Cart", backLabel: "Products",
         heroTitle: "All Your Digital Services in One Place",
@@ -641,14 +632,13 @@
       e.preventDefault();
       const username = document.getElementById("loginUsername").value.trim();
       const discord = document.getElementById("loginDiscord").value.trim();
-      const email = document.getElementById("loginEmail").value.trim();
       const err = document.getElementById("loginErr");
-      if (username.length < 2 || discord.length < 2 || !email.includes("@")) {
+      if (username.length < 2 || discord.length < 2) {
         err.textContent = i18n[lang].loginErr;
         return;
       }
       err.textContent = "";
-      currentUser = { username, discord, email };
+      currentUser = { username, discord };
       localStorage.setItem(ACCOUNT_KEY, JSON.stringify(currentUser));
       syncAccountUI();
     });
@@ -657,7 +647,6 @@
       if (currentUser) {
         document.getElementById("loginUsername").value = currentUser.username || "";
         document.getElementById("loginDiscord").value = currentUser.discord || "";
-        document.getElementById("loginEmail").value = currentUser.email || "";
       }
       gateScreen.classList.remove("hidden");
     });
@@ -701,8 +690,6 @@
       document.getElementById("loginUsername").placeholder = t.phUsername;
       document.getElementById("labelDiscord").textContent = t.labelDiscord;
       document.getElementById("loginDiscord").placeholder = t.phDiscord;
-      document.getElementById("labelEmail").textContent = t.labelEmail;
-      document.getElementById("loginEmail").placeholder = t.phEmail;
       document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
       document.getElementById("logoutLabel").textContent = t.logoutLabel;
       document.getElementById("supportLabel").textContent = t.supportLabel;
@@ -1040,7 +1027,7 @@
 
       const { subtotal, discount, total } = calcCartTotals();
       const promoLine = promoApplied ? `Promo: ${PROMO_CODE} (-20%: -$${discount.toFixed(2)})\n` : "";
-      const accountLines = `User: ${currentUser.username}\nDiscord: ${currentUser.discord}\nEmail: ${currentUser.email}\n`;
+      const accountLines = `User: ${currentUser.username}\nDiscord: ${currentUser.discord}\n`;
       const message = `داواکاریی Azmar shop:\n${accountLines}${lines.join("\n")}\nSubtotal: $${subtotal.toFixed(2)}\n${promoLine}کۆی گشتی: $${total.toFixed(2)}`;
 
       navigator.clipboard.writeText(message).catch(() => {});
