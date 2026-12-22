@@ -251,6 +251,8 @@
     .save-btn { background: var(--accent-2); color: #052e16; border: none; }
     .reset-btn { background: var(--card-2); color: var(--text); }
 
+    .stats-bar { display: inline-flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 0.86rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(167, 139, 250, 0.3); }
+
     footer { text-align: center; color: var(--muted); padding: 2rem 1rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .admin-link { background: rgba(139, 92, 246, 0.2); color: #ede9fe; }
   </style>
@@ -369,6 +371,11 @@
 
   <footer>
     <span>Azmar shop — POWER BY AYMAN</span>
+    <div class="stats-bar" id="visitorStats">
+      <span>👁️ <span id="todayVisitorsLabel">سەردانی ئەمڕۆ</span>: <strong id="todayVisitorsCount">0</strong></span>
+      <span>•</span>
+      <span>📊 <span id="totalVisitorsLabel">کۆی سەردانیکەران</span>: <strong id="totalVisitorsCount">0</strong></span>
+    </div>
     <button class="admin-link" id="toggleAdminBtn">Admin Panel</button>
   </footer>
 
@@ -383,7 +390,7 @@
       { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
       { id: 15, name: "Dstn Aim", cat: "aim", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
       { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 6, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 6, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
         id: 10,
@@ -497,7 +504,8 @@
         checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "زیادکردن بۆ سەبەتە",
         removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە.",
         qtyLabel: "بڕ", chooseVariant: "ماوەی پاکێج هەڵبژێرە", inStock: "بەردەستە",
-        eachLabel: "بۆ هەر یەکێک", mostPopular: "★ زۆرترین داواکاری"
+        eachLabel: "بۆ هەر یەکێک", mostPopular: "★ زۆرترین داواکاری",
+        todayVisitorsLabel: "سەردانی ئەمڕۆ", totalVisitorsLabel: "کۆی سەردانیکەران"
       },
       ar: {
         dir: "rtl", gateTitle: "أهلاً بك", gateSub: "اختر لغتك للدخول إلى السيرفر",
@@ -510,7 +518,8 @@
         checkoutBtn: "إتمام الطلب في Ticket", addBtn: "أضف إلى السلة",
         removeBtn: "حذف", emptyCart: "سلتك فارغة.",
         qtyLabel: "الكمية", chooseVariant: "اختر المدة", inStock: "متوفر",
-        eachLabel: "لكل قطعة", mostPopular: "★ الأكثر طلباً"
+        eachLabel: "لكل قطعة", mostPopular: "★ الأكثر طلباً",
+        todayVisitorsLabel: "زوار اليوم", totalVisitorsLabel: "إجمالي الزوار"
       },
       en: {
         dir: "ltr", gateTitle: "Welcome", gateSub: "Choose your language to enter the server",
@@ -523,7 +532,8 @@
         checkoutBtn: "Checkout in Ticket", addBtn: "Add to cart",
         removeBtn: "Remove", emptyCart: "Your cart is empty.",
         qtyLabel: "Quantity", chooseVariant: "CHOOSE A VARIANT", inStock: "In stock",
-        eachLabel: "each", mostPopular: "★ MOST PURCHASED"
+        eachLabel: "each", mostPopular: "★ MOST PURCHASED",
+        todayVisitorsLabel: "Today's visits", totalVisitorsLabel: "Total visitors"
       }
     };
 
@@ -537,6 +547,20 @@
     const adminPanel = document.getElementById("adminPanel");
     const adminList = document.getElementById("adminList");
     const gateScreen = document.getElementById("gateScreen");
+
+    function trackVisitor() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const total = (Number(localStorage.getItem("azmar_total_visits") || "0") || 0) + 1;
+      const savedDay = localStorage.getItem("azmar_visit_day");
+      const today = (savedDay === todayKey ? Number(localStorage.getItem("azmar_today_visits") || "0") : 0) + 1;
+
+      localStorage.setItem("azmar_total_visits", String(total));
+      localStorage.setItem("azmar_visit_day", todayKey);
+      localStorage.setItem("azmar_today_visits", String(today));
+
+      document.getElementById("todayVisitorsCount").textContent = String(today);
+      document.getElementById("totalVisitorsCount").textContent = String(total);
+    }
 
     function enterShop(chosenLang) {
       lang = chosenLang;
@@ -570,6 +594,8 @@
       document.getElementById("closeCartBtn").textContent = t.closeCartBtn;
       document.getElementById("totalLabel").textContent = t.totalLabel;
       document.getElementById("checkoutBtn").textContent = t.checkoutBtn;
+      document.getElementById("todayVisitorsLabel").textContent = t.todayVisitorsLabel;
+      document.getElementById("totalVisitorsLabel").textContent = t.totalVisitorsLabel;
       renderProducts();
       renderCart();
     }
@@ -835,6 +861,7 @@
       window.open(`https://discord.com/channels/${DISCORD_SERVER_ID}/${TICKET_CHANNEL_ID}`, "_blank");
     });
 
+    trackVisitor();
     applyLang();
     loadGlobalPrices();
   </script>
