@@ -6,16 +6,17 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg-1: #120428;
-      --bg-2: #24074d;
-      --card: rgba(25, 9, 54, 0.86);
-      --card-2: #311269;
+      --bg-0: #050712;
+      --bg-1: #0b1026;
+      --card: rgba(14, 19, 44, 0.82);
+      --card-2: #19224d;
       --text: #f8fafc;
-      --muted: #d4c4f5;
-      --neon: #c084fc;
-      --neon-pink: #e879f9;
+      --muted: #b6c2e8;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --pink: #ec4899;
       --accent-2: #22c55e;
-      --border: rgba(216, 180, 254, 0.24);
+      --border: rgba(125, 211, 252, 0.22);
     }
 
     * { box-sizing: border-box; scroll-behavior: smooth; }
@@ -27,18 +28,34 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 50% 18%, rgba(168, 85, 247, 0.34), transparent 52%),
-        radial-gradient(circle at 15% 80%, rgba(126, 34, 206, 0.28), transparent 45%),
-        linear-gradient(160deg, var(--bg-2) 0%, var(--bg-1) 65%, #090214 100%);
+        radial-gradient(ellipse 75% 55% at 50% 8%, rgba(34, 211, 238, 0.20), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 15% 75%, rgba(168, 85, 247, 0.26), transparent 58%),
+        radial-gradient(ellipse 60% 45% at 88% 82%, rgba(236, 72, 153, 0.18), transparent 55%),
+        linear-gradient(175deg, var(--bg-1) 0%, var(--bg-0) 68%, #03040a 100%);
+      position: relative;
+    }
+
+    /* Subtle cyber mesh overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 18%, transparent 82%);
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(18, 4, 40, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 22, 0.76);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
       padding: 0.9rem 1.4rem;
       display: flex;
       align-items: center;
@@ -48,9 +65,9 @@
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 999px;
       padding: 0.5rem 1rem;
       font-size: 0.92rem;
@@ -59,11 +76,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+      text-decoration: none;
       transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: var(--neon);
+      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--cyan);
     }
 
     .logo-az {
@@ -73,28 +91,23 @@
       font-weight: 900;
       font-size: 1.35rem;
       letter-spacing: 0.6px;
-      text-shadow: 0 0 18px rgba(216, 180, 254, 0.75);
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
     }
     .logo-az span {
       font-size: 0.82rem;
       padding: 0.14rem 0.45rem;
       border-radius: 8px;
-      border: 1.5px solid #e9d5ff;
-      color: #f3e8ff;
-      box-shadow: 0 0 14px rgba(192, 132, 252, 0.65);
+      border: 1.5px solid rgba(34, 211, 238, 0.8);
+      color: #cffafe;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .cart-pill {
-      background: linear-gradient(135deg, #c084fc, #9333ea);
-      color: #fff;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #050712;
       border: none;
+      font-weight: 900;
     }
 
     .hero {
@@ -111,105 +124,63 @@
     .hero-sub-badge {
       font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 1px;
-      color: #f3e8ff;
-      background: rgba(192, 132, 252, 0.14);
-      border: 1px solid rgba(216, 180, 254, 0.35);
-      padding: 0.32rem 0.9rem;
+      letter-spacing: 1.2px;
+      color: #cffafe;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      padding: 0.34rem 0.95rem;
       border-radius: 999px;
-      box-shadow: 0 0 22px rgba(168, 85, 247, 0.3);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
     }
 
     .hero h1 {
       margin: 0;
-      max-width: 780px;
+      max-width: 790px;
       font-size: clamp(2.1rem, 5.2vw, 4.1rem);
       line-height: 1.18;
       font-weight: 900;
       color: #ffffff;
       text-shadow:
-        0 0 14px rgba(232, 121, 249, 0.72),
-        0 0 38px rgba(168, 85, 247, 0.65);
+        0 0 18px rgba(34, 211, 238, 0.42),
+        0 0 42px rgba(168, 85, 247, 0.45);
     }
 
-    .hero p {
-      margin: 0;
-      max-width: 620px;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.8vw, 1.2rem);
-      line-height: 1.7;
-    }
+    .hero p { margin: 0; max-width: 620px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7; }
 
     .cta-ring {
       margin-top: 0.75rem;
       padding: 0.42rem;
       border-radius: 22px;
-      border: 1.5px solid rgba(216, 180, 254, 0.38);
-      background: rgba(25, 9, 54, 0.55);
-      box-shadow: 0 0 34px rgba(168, 85, 247, 0.3);
+      border: 1.5px solid rgba(34, 211, 238, 0.38);
+      background: rgba(11, 16, 38, 0.65);
+      box-shadow: 0 0 34px rgba(34, 211, 238, 0.24);
     }
 
     .cta-btn {
-      background: #ffffff;
-      color: #190536;
+      background: linear-gradient(135deg, #ffffff, #e0f2fe);
+      color: #060b1f;
       border: none;
       border-radius: 16px;
       padding: 0.95rem 2.3rem;
       font-size: 1.1rem;
       font-weight: 900;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.22);
     }
 
-    .shop-section {
-      max-width: 1140px;
-      margin: 0 auto 4rem;
-      padding: 0 1.25rem;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.4rem;
-    }
-
-    .toolbar h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      text-shadow: 0 0 16px rgba(192, 132, 252, 0.45);
-    }
-
+    .shop-section { max-width: 1140px; margin: 0 auto 4rem; padding: 0 1.25rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .toolbar h2 { margin: 0; font-size: 1.5rem; text-shadow: 0 0 16px rgba(34, 211, 238, 0.35); }
     .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
-    input, select, button {
-      font-family: inherit;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 0.62rem 0.95rem;
-      font-size: 0.95rem;
-    }
-    input, select {
-      background: rgba(23, 8, 50, 0.92);
-      color: var(--text);
-      outline: none;
-    }
+    input, select, button { font-family: inherit; border-radius: 12px; border: 1px solid var(--border); padding: 0.62rem 0.95rem; font-size: 0.95rem; }
+    input, select { background: rgba(11, 16, 38, 0.94); color: var(--text); outline: none; }
     button { cursor: pointer; font-weight: 700; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1.25rem;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.25rem; }
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.15rem;
@@ -221,8 +192,8 @@
     }
     .card:hover {
       transform: translateY(-5px);
-      border-color: var(--neon-pink);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(192, 132, 252, 0.22);
+      border-color: var(--cyan);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.16);
     }
 
     .thumb {
@@ -232,7 +203,7 @@
       display: grid;
       place-items: center;
       font-size: 2.2rem;
-      background: linear-gradient(135deg, var(--card-2), #120428);
+      background: linear-gradient(135deg, var(--card-2), #070a18);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -242,107 +213,95 @@
       margin-top: 0.7rem;
       font-size: 0.74rem;
       font-weight: 800;
-      color: #f3e8ff;
-      background: rgba(192, 132, 252, 0.16);
-      border: 1px solid rgba(216, 180, 254, 0.3);
+      color: #cffafe;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.34);
       padding: 0.2rem 0.58rem;
       border-radius: 999px;
     }
     .title { margin: 0.45rem 0 0.25rem; font-size: 1.12rem; }
     .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
-    .price { font-weight: 800; font-size: 1.12rem; color: var(--accent-2); }
-    .add-btn {
-      background: linear-gradient(135deg, #9333ea, #c026d3);
-      color: #fff;
-      border: none;
-    }
+    .price { font-weight: 800; font-size: 1.15rem; color: var(--accent-2); }
+    .stock-ok { font-size: 0.8rem; color: #4ade80; font-weight: 700; }
+    .add-btn { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: none; }
 
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 1, 16, 0.74);
-      backdrop-filter: blur(6px);
-      display: none;
-      justify-content: flex-end;
-      z-index: 40;
-    }
-    .drawer-backdrop.open { display: flex; }
-
-    .drawer {
-      width: min(410px, 100vw);
-      height: 100%;
-      background: #170633;
-      border-left: 1px solid var(--border);
-      padding: 1.3rem;
+    /* Variant box (ROB RUN SPOOFER) */
+    .variant-box {
+      background: rgba(5, 8, 20, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 14px;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.5rem;
     }
-
-    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
-    .cart-item {
-      background: var(--card-2);
-      border-radius: 12px;
-      padding: 0.85rem;
+    .variant-label { font-size: 0.72rem; letter-spacing: 0.8px; color: var(--muted); font-weight: 800; }
+    .variant-opt {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(20, 29, 66, 0.65);
+      cursor: pointer;
     }
+    .variant-opt.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); }
+    .variant-left { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 700; }
+    .badge-popular { font-size: 0.66rem; background: #eab308; color: #1a1100; padding: 0.1rem 0.4rem; border-radius: 6px; font-weight: 900; }
+    .variant-right { text-align: left; }
+    .variant-price { font-weight: 800; font-size: 0.92rem; color: #fff; }
+    .variant-day { font-size: 0.72rem; color: var(--muted); }
 
-    .checkout-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent-2), #10b981);
-      color: #052e16;
-      border: none;
-      padding: 0.88rem;
+    .qty-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 0.35rem 0.6rem;
+      background: rgba(11, 16, 38, 0.85);
+      font-size: 0.86rem;
     }
+    .qty-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .qty-btn { padding: 0.2rem 0.55rem; border-radius: 8px; background: var(--card-2); color: #fff; }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 5, 14, 0.78); backdrop-filter: blur(6px);
+      display: none; justify-content: flex-end; z-index: 40;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(410px, 100vw); height: 100%; background: #0a0f24;
+      border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem;
+    }
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
+    .cart-item { background: var(--card-2); border-radius: 12px; padding: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .checkout-btn { width: 100%; background: linear-gradient(135deg, var(--accent-2), #10b981); color: #052e16; border: none; padding: 0.88rem; }
 
     .admin-panel {
-      max-width: 1140px;
-      margin: 0 auto 3.5rem;
-      padding: 1.35rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      display: none;
+      max-width: 1140px; margin: 0 auto 3.5rem; padding: 1.35rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: none;
     }
     .admin-panel.open { display: block; }
-    .admin-row {
-      display: grid;
-      grid-template-columns: 1fr 120px auto;
-      gap: 0.6rem;
-      align-items: center;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .admin-row { display: grid; grid-template-columns: 1fr 120px auto; gap: 0.6rem; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .admin-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
     .save-btn { background: var(--accent-2); color: #052e16; border: none; }
     .reset-btn { background: var(--card-2); color: var(--text); }
 
     footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 2rem 1rem 3rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
+      text-align: center; color: var(--muted); padding: 2rem 1rem 3rem;
+      border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center;
     }
-    .admin-link { background: rgba(192, 132, 252, 0.14); color: #f3e8ff; }
+    .admin-link { background: rgba(34, 211, 238, 0.14); color: #cffafe; }
   </style>
 </head>
 <body>
   <header>
     <button class="pill-btn" id="langBtn">🌐 <span id="langLabel">کوردی</span></button>
-
-    <div class="logo-az" aria-label="Azmar shop">
-      AZ <span>SHOP</span>
-    </div>
-
+    <div class="logo-az" aria-label="Azmar shop">AZ <span>SHOP</span></div>
     <div class="header-actions">
       <button class="pill-btn cart-pill" id="openCartBtn">
         <span id="cartText">سەبەتە</span> (<span id="cartCount">0</span>)
@@ -369,7 +328,6 @@
           <option value="all">هەموو بەشەکان</option>
           <option value="nitro">Discord Nitro</option>
           <option value="spoofer">HWID Spoofer</option>
-          <option value="rob-run-spoofer">ROB RUN SPOOFER</option>
           <option value="cheat">Rob bun cheat</option>
         </select>
       </div>
@@ -380,7 +338,7 @@
   <section class="admin-panel" id="adminPanel">
     <h2 style="margin-top:0;">پەنێلی دەستکاری نرخەکان (Azmar shop)</h2>
     <p style="color:var(--muted);font-size:0.9rem;">
-      نرخەکان بگۆڕە و <strong>پاشەکەوت</strong> بکە. بۆ ئەوەی هەموو کڕیارەکان بیبینن، دواتر <strong>کۆپی JSON</strong> بکە و لە GitHub نوێی بکەرەوە.
+      نرخەکان بگۆڕە و <strong>پاشەکەوت</strong> بکە؛ یەکسەر لەسەر وێبسایت و Variantـەکانی <strong>ROB RUN SPOOFER</strong> نوێ دەبنەوە.
     </p>
     <div id="adminList"></div>
     <div class="admin-actions">
@@ -399,7 +357,7 @@
       <div class="cart-items" id="cartItems"></div>
       <div class="row">
         <strong id="totalLabel">کۆی گشتی:</strong>
-        <strong id="cartTotal">$0</strong>
+        <strong id="cartTotal">$0.00</strong>
       </div>
       <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری لە دیسکۆرد</button>
     </aside>
@@ -413,66 +371,57 @@
   <script>
     const DISCORD_USER_ID = "1216346530638991382";
     const ADMIN_PASS = "ayman@2009";
-    const STORAGE_KEY = "azmar_products_v2";
+    const STORAGE_KEY = "azmar_products_v4";
 
     const defaultProducts = [
       { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 11.99, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 5, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
-      { id: 3, name: "Fivem start spoofer", cat: "spoofer", price: 17, img: "./download%20(43).jpg", icon: "🛡️", desc: "پاکێجی دەستپێکی سپووفەری FiveM بۆ سێرڤەر و یاری." },
-      { id: 4, name: "ROB RUN SPOOFER — 3 Days", cat: "rob-run-spoofer", price: 6, img: "./Good%20Morning_.jpg", icon: "🛰️", desc: "In stock • پاکێجی ٣ ڕۆژەی ROB RUN SPOOFER." },
-      { id: 5, name: "ROB RUN SPOOFER — 1 Week", cat: "rob-run-spoofer", price: 19, img: "./Good%20Morning_.jpg", icon: "🛰️", desc: "In stock • پاکێجی ١ هەفتەیی ROB RUN SPOOFER." },
-      { id: 6, name: "ROB RUN SPOOFER — 1 Month", cat: "rob-run-spoofer", price: 36, img: "./Good%20Morning_.jpg", icon: "🛰️", desc: "In stock • پاکێجی ١ مانگەی ROB RUN SPOOFER." },
-      { id: 8, name: "ROB RUN SPOOFER — Lifetime", cat: "rob-run-spoofer", price: 81, img: "./Good%20Morning_.jpg", icon: "👑", desc: "Most purchased • In stock • پاکێجی هەتاهەتایی ROB RUN SPOOFER." },
-      { id: 7, name: "Rob bun cheat", cat: "cheat", price: 22, img: "./Good%20Morning_.jpg", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
+      {
+        id: 10,
+        name: "ROB RUN SPOOFER",
+        cat: "spoofer",
+        img: "./Good%20Morning_.jpg?v=4",
+        icon: "🛡️",
+        desc: "∞ In stock • هەڵبژاردنی ماوەی سپووفەر.",
+        variants: [
+          { key: "3d", label: "3 Days", days: 3, price: 6, popular: false },
+          { key: "1w", label: "1 Week", days: 7, price: 19, popular: false },
+          { key: "1m", label: "1 Month", days: 30, price: 36, popular: false },
+          { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
+        ]
+      },
+      { id: 7, name: "Rob bun cheat", cat: "cheat", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
-    function cloneProducts() {
-      return JSON.parse(JSON.stringify(defaultProducts));
-    }
+    function cloneProducts() { return JSON.parse(JSON.stringify(defaultProducts)); }
 
     let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || cloneProducts();
-    let cart = JSON.parse(localStorage.getItem("azmar_server_cart") || "[]");
+    let cart = JSON.parse(localStorage.getItem("azmar_server_cart_v4") || "[]");
+    let selectedVariants = { 10: "3d" };
+    let selectedQtys = { 10: 1 };
     let adminUnlocked = false;
     let lang = "ku";
 
     const i18n = {
       ku: {
-        dir: "rtl",
-        langLabel: "کوردی",
-        cartText: "سەبەتە",
-        backLabel: "بەرهەمەکان",
+        dir: "rtl", langLabel: "کوردی", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر، خێرا و ئاسان.",
-        seeProductsBtn: "بەرهەمەکان ببینە",
-        sectionHeading: "Azmar shop — پاکێجەکان",
-        searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...",
-        allCats: "هەموو بەشەکان",
-        drawerTitle: "سەبەتەی Azmar shop",
-        closeCartBtn: "داخستن",
-        totalLabel: "کۆی گشتی:",
-        checkoutBtn: "تەواوکردنی داواکاری لە دیسکۆرد",
-        addBtn: "زیادکردن",
-        removeBtn: "لابردن",
-        emptyCart: "سەبەتەکەت بەتاڵە."
+        seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
+        searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...", allCats: "هەموو بەشەکان",
+        drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن", totalLabel: "کۆی گشتی:",
+        checkoutBtn: "تەواوکردنی داواکاری لە دیسکۆرد", addBtn: "Add to cart",
+        removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە."
       },
       en: {
-        dir: "ltr",
-        langLabel: "English",
-        cartText: "Cart",
-        backLabel: "Products",
+        dir: "ltr", langLabel: "English", cartText: "Cart", backLabel: "Products",
         heroTitle: "All Your Digital Services in One Place",
         heroDesc: "Memberships, server boosts, spoofers and more — fast and easy.",
-        seeProductsBtn: "See Products",
-        sectionHeading: "Azmar shop — Packages",
-        searchPlaceholder: "Search services...",
-        allCats: "All Categories",
-        drawerTitle: "Azmar shop Cart",
-        closeCartBtn: "Close",
-        totalLabel: "Total:",
-        checkoutBtn: "Checkout on Discord",
-        addBtn: "Add",
-        removeBtn: "Remove",
-        emptyCart: "Your cart is empty."
+        seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
+        searchPlaceholder: "Search services...", allCats: "All Categories",
+        drawerTitle: "Azmar shop Cart", closeCartBtn: "Close", totalLabel: "Total:",
+        checkoutBtn: "Checkout on Discord", addBtn: "Add to cart",
+        removeBtn: "Remove", emptyCart: "Your cart is empty."
       }
     };
 
@@ -485,6 +434,13 @@
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const adminPanel = document.getElementById("adminPanel");
     const adminList = document.getElementById("adminList");
+
+    function getProductPrice(p) {
+      if (!p.variants) return Number(p.price) || 0;
+      const key = selectedVariants[p.id] || p.variants[0].key;
+      const v = p.variants.find(x => x.key === key) || p.variants[0];
+      return Number(v.price) || 0;
+    }
 
     function applyLang() {
       const t = i18n[lang];
@@ -508,7 +464,7 @@
     }
 
     function saveCart() {
-      localStorage.setItem("azmar_server_cart", JSON.stringify(cart));
+      localStorage.setItem("azmar_server_cart_v4", JSON.stringify(cart));
       renderCart();
     }
 
@@ -523,31 +479,87 @@
         return matchCat && matchText;
       });
 
-      grid.innerHTML = filtered.map(p => `
-        <article class="card">
-          <div>
-            <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
-            <div class="tag">${p.cat.replace(/-/g, " ").toUpperCase()}</div>
-            <h3 class="title">${p.name}</h3>
-            <p class="desc">${p.desc}</p>
+      grid.innerHTML = filtered.map(p => {
+        const activePrice = getProductPrice(p);
+        const qty = selectedQtys[p.id] || 1;
+        const activeKey = selectedVariants[p.id] || (p.variants && p.variants[0].key);
+
+        const variantHtml = p.variants ? `
+          <div class="variant-box">
+            <div class="variant-label">CHOOSE A VARIANT</div>
+            ${p.variants.map(v => {
+              const perDay = v.days ? `<div class="variant-day">$${(v.price / v.days).toFixed(2)}/day</div>` : "";
+              return `
+                <div class="variant-opt ${v.key === activeKey ? "active" : ""}" onclick="selectVariant(${p.id}, '${v.key}')">
+                  <div class="variant-left">
+                    <span>${v.key === activeKey ? "◉" : "○"}</span>
+                    <div>
+                      <div>${v.label} ${v.popular ? `<span class="badge-popular">★ MOST PURCHASED</span>` : ""}</div>
+                      <div class="stock-ok">∞ In stock</div>
+                    </div>
+                  </div>
+                  <div class="variant-right">
+                    <div class="variant-price">$${Number(v.price).toFixed(2)}</div>
+                    ${perDay}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+            <div class="qty-box">
+              <span>Quantity</span>
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
+                <strong>${qty}</strong>
+                <button class="qty-btn" type="button" onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
           </div>
-          <div class="row">
-            <span class="price">$${p.price}</span>
-            <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
-          </div>
-        </article>
-      `).join("") || `<p style="color:var(--muted)">هیچ پاکێجێک نەدۆزرایەوە.</p>`;
+        ` : "";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
+              <div class="tag">${p.cat.toUpperCase()}</div>
+              <h3 class="title">${p.name}</h3>
+              <p class="desc">${p.desc}</p>
+              ${variantHtml ? `<div style="margin-top:0.75rem;">${variantHtml}</div>` : ""}
+            </div>
+            <div class="row">
+              <div>
+                <span class="price">$${activePrice.toFixed(2)}</span>
+                ${p.variants ? `<div class="stock-ok">∞ In stock</div>` : ""}
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p style="color:var(--muted)">هیچ پاکێجێک نەدۆزرایەوە.</p>`;
+    }
+
+    function selectVariant(id, key) {
+      selectedVariants[id] = key;
+      renderProducts();
+    }
+
+    function changeQty(id, delta) {
+      selectedQtys[id] = Math.max(1, (selectedQtys[id] || 1) + delta);
+      renderProducts();
     }
 
     function addToCart(id) {
-      const item = cart.find(i => i.id === id);
-      if (item) item.qty += 1;
-      else cart.push({ id, qty: 1 });
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const variantKey = p.variants ? (selectedVariants[id] || p.variants[0].key) : null;
+      const qty = p.variants ? (selectedQtys[id] || 1) : 1;
+      const existing = cart.find(i => i.id === id && i.variantKey === variantKey);
+      if (existing) existing.qty += qty;
+      else cart.push({ id, variantKey, qty });
       saveCart();
     }
 
-    function removeFromCart(id) {
-      cart = cart.filter(i => i.id !== id);
+    function removeFromCart(index) {
+      cart.splice(index, 1);
       saveCart();
     }
 
@@ -556,35 +568,54 @@
       cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
       if (!cart.length) {
         cartItems.innerHTML = `<p style="color:var(--muted)">${t.emptyCart}</p>`;
-        cartTotal.textContent = "$0";
+        cartTotal.textContent = "$0.00";
         return;
       }
       let sum = 0;
-      cartItems.innerHTML = cart.map(item => {
+      cartItems.innerHTML = cart.map((item, idx) => {
         const p = products.find(x => x.id === item.id);
         if (!p) return "";
-        sum += p.price * item.qty;
+        const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
+        const unitPrice = v ? Number(v.price) : Number(p.price);
+        const label = v ? `${p.name} (${v.label})` : p.name;
+        sum += unitPrice * item.qty;
         return `
           <div class="cart-item">
             <div>
-              <div><strong>${p.name}</strong> × ${item.qty}</div>
-              <div style="color:var(--muted);font-size:0.85rem;">$${p.price * item.qty}</div>
+              <div><strong>${label}</strong> × ${item.qty}</div>
+              <div style="color:var(--muted);font-size:0.85rem;">$${(unitPrice * item.qty).toFixed(2)}</div>
             </div>
-            <button onclick="removeFromCart(${p.id})">${t.removeBtn}</button>
+            <button onclick="removeFromCart(${idx})">${t.removeBtn}</button>
           </div>
         `;
       }).join("");
-      cartTotal.textContent = `$${sum}`;
+      cartTotal.textContent = `$${sum.toFixed(2)}`;
     }
 
     function renderAdminList() {
-      adminList.innerHTML = products.map(p => `
-        <div class="admin-row">
-          <div><strong>${p.name}</strong></div>
-          <input type="number" min="0" step="0.5" data-id="${p.id}" value="${p.price}" />
-          <span style="color:var(--muted);">$</span>
-        </div>
-      `).join("");
+      const rows = [];
+      products.forEach(p => {
+        if (p.variants) {
+          p.variants.forEach(v => {
+            rows.push(`
+              <div class="admin-row">
+                <div><strong>${p.name} — ${v.label}</strong></div>
+                <input type="number" min="0" step="0.5" data-pid="${p.id}" data-vkey="${v.key}" value="${v.price}" />
+                <span style="color:var(--muted);">$</span>
+              </div>
+            `);
+          });
+        } else {
+          rows.push(`
+            <div class="admin-row">
+              <div><strong>${p.name}</strong></div>
+              <input type="number" min="0" step="0.5" data-pid="${p.id}" value="${p.price}" />
+              <span style="color:var(--muted);">$</span>
+            </div>
+          `);
+        }
+      });
+      adminList.innerHTML = rows.join("");
     }
 
     document.getElementById("langBtn").addEventListener("click", () => {
@@ -609,20 +640,27 @@
 
     document.getElementById("savePricesBtn").addEventListener("click", () => {
       adminList.querySelectorAll("input[type='number']").forEach(inp => {
-        const id = Number(inp.dataset.id);
+        const pid = Number(inp.dataset.pid);
+        const vkey = inp.dataset.vkey;
         const val = Number(inp.value);
-        const prod = products.find(p => p.id === id);
-        if (prod && !Number.isNaN(val) && val >= 0) prod.price = val;
+        if (Number.isNaN(val) || val < 0) return;
+        const prod = products.find(p => p.id === pid);
+        if (!prod) return;
+        if (vkey && prod.variants) {
+          const v = prod.variants.find(x => x.key === vkey);
+          if (v) v.price = val;
+        } else {
+          prod.price = val;
+        }
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
       renderProducts();
       renderCart();
-      alert("نرخەکان پاشەکەوت کران.");
+      alert("نرخەکان پاشەکەوت کران و یەکسەر نوێ بوونەوە.");
     });
 
     document.getElementById("copyJsonBtn").addEventListener("click", () => {
-      const json = JSON.stringify(products.map(({ id, name, price }) => ({ id, name, price })), null, 2);
-      navigator.clipboard.writeText(json).then(() => alert("JSON کۆپی کرا."));
+      navigator.clipboard.writeText(JSON.stringify(products, null, 2)).then(() => alert("JSON کۆپی کرا."));
     });
 
     document.getElementById("resetPricesBtn").addEventListener("click", () => {
@@ -643,12 +681,17 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (!cart.length) return alert("سەرەتا پاکێجێک زیاد بکە.");
-      const lines = cart.map(i => {
-        const p = products.find(x => x.id === i.id);
-        return `- ${p.name} x${i.qty} ($${p.price * i.qty})`;
-      });
-      const total = cart.reduce((sum, i) => sum + (products.find(x => x.id === i.id)?.price || 0) * i.qty, 0);
-      const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total}`;
+      let total = 0;
+      const lines = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return "";
+        const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
+        const unitPrice = v ? Number(v.price) : Number(p.price);
+        const label = v ? `${p.name} (${v.label})` : p.name;
+        total += unitPrice * item.qty;
+        return `- ${label} x${item.qty} ($${(unitPrice * item.qty).toFixed(2)})`;
+      }).filter(Boolean);
+      const message = `داواکاریی Azmar shop:\n${lines.join("\n")}\nکۆی گشتی: $${total.toFixed(2)}`;
       navigator.clipboard.writeText(message).catch(() => {});
       alert("داواکارییەکەت کۆپی کرا! ئێستا چاتی دیسکۆرد دەکرێتەوە، تەنیا Paste بکە و بینێرە.");
       window.open(`https://discord.com/users/${DISCORD_USER_ID}`, "_blank");
