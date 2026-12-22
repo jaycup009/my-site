@@ -126,7 +126,7 @@
       cursor: pointer;
     }
 
-    /* New Minimal Command Login Gate */
+    /* Frosted Aurora Login Gate */
     .gate-screen {
       position: fixed;
       inset: 0;
@@ -136,57 +136,76 @@
       justify-content: center;
       padding: 1.25rem;
       background: var(--gate-backdrop);
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(6px);
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     .gate-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
+    .gate-frame {
+      width: min(424px, 100%);
+      padding: 1.5px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.75), rgba(56, 189, 248, 0.65), rgba(168, 85, 247, 0.7));
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.68), 0 0 45px rgba(56, 189, 248, 0.16);
+    }
+
     .gate-card {
-      width: min(410px, 100%);
-      background: rgba(16, 21, 28, 0.9);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--accent);
-      border-radius: 16px;
-      padding: 1.65rem 1.5rem 1.5rem;
+      width: 100%;
+      background: rgba(12, 17, 25, 0.92);
+      backdrop-filter: blur(20px);
+      border-radius: 22.5px;
+      padding: 1.65rem 1.5rem 1.55rem;
       display: flex;
       flex-direction: column;
       gap: 1.05rem;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
     }
-    body.theme-light .gate-card { background: rgba(255, 255, 255, 0.92); }
+    body.theme-light .gate-card { background: rgba(255, 255, 255, 0.95); }
 
     .gate-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      gap: 0.85rem;
     }
-    .gate-title { margin: 0; font-size: 1.32rem; font-weight: 900; }
-    .gate-sub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
-    .gate-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--ok);
-      box-shadow: 0 0 12px var(--ok);
+    .gate-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--accent);
       flex-shrink: 0;
     }
+    .gate-title { margin: 0; font-size: 1.32rem; font-weight: 900; }
+    .gate-sub { margin: 0.22rem 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
 
-    .lang-row { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); }
+    .lang-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      padding: 0.28rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+    body.theme-light .lang-row { background: rgba(15, 23, 42, 0.04); }
     .lang-chip {
-      flex: 1;
-      padding: 0.55rem 0.4rem;
-      border: none;
-      border-bottom: 2px solid transparent;
-      border-radius: 0;
+      padding: 0.5rem 0.4rem;
+      border: 1px solid transparent;
+      border-radius: 11px;
       background: transparent;
       color: var(--muted);
-      font-weight: 700;
-      font-size: 0.84rem;
+      font-weight: 800;
+      font-size: 0.83rem;
     }
-    .lang-chip.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .lang-chip.active {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(56, 189, 248, 0.24));
+      color: var(--ink);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
 
     .login-box { display: flex; flex-direction: column; gap: 0.72rem; }
     .login-box label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
@@ -195,22 +214,22 @@
       background: var(--input-bg);
       color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      padding: 0.74rem 0.92rem;
     }
-    .login-box input:focus { border-color: var(--accent); outline: none; }
+    .login-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
     .login-submit {
       width: 100%;
-      background: var(--ink);
-      color: var(--bg-0);
+      background: linear-gradient(90deg, #34d399, #38bdf8, #a855f7);
+      color: #061018;
       border: none;
-      border-radius: 10px;
-      padding: 0.84rem;
+      border-radius: 13px;
+      padding: 0.88rem;
       font-weight: 900;
-      font-size: 0.96rem;
-      margin-top: 0.2rem;
+      font-size: 0.98rem;
+      margin-top: 0.25rem;
     }
-    .login-submit:hover { background: var(--accent); color: #061018; }
+    .login-submit:hover { filter: brightness(1.07); }
     .login-err { color: #fb7185; font-size: 0.82rem; min-height: 1.1rem; }
 
     /* Header */
@@ -373,31 +392,33 @@
   </div>
 
   <div class="gate-screen" id="gateScreen">
-    <div class="gate-card">
-      <div class="gate-head">
-        <div>
-          <h1 class="gate-title" id="gateTitle">چوونە ژوورەوە</h1>
-          <p class="gate-sub" id="gateSub">بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت</p>
+    <div class="gate-frame">
+      <div class="gate-card">
+        <div class="gate-head">
+          <div class="gate-badge">AZ</div>
+          <div>
+            <h1 class="gate-title" id="gateTitle">چوونە ژوورەوە</h1>
+            <p class="gate-sub" id="gateSub">بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت</p>
+          </div>
         </div>
-        <span class="gate-dot" title="Online"></span>
+
+        <div class="lang-row">
+          <button class="lang-chip active" type="button" id="langKuBtn" onclick="setGateLang('ku')">کوردی</button>
+          <button class="lang-chip" type="button" id="langArBtn" onclick="setGateLang('ar')">العربية</button>
+          <button class="lang-chip" type="button" id="langEnBtn" onclick="setGateLang('en')">English</button>
+        </div>
+
+        <form class="login-box" id="loginForm">
+          <label for="loginUsername" id="labelUsername">Username (ناوی بەکارهێنەر)</label>
+          <input id="loginUsername" type="text" required placeholder="ayman_k" />
+
+          <label for="loginDiscord" id="labelDiscord">Discord Tag / ID</label>
+          <input id="loginDiscord" type="text" required placeholder="ayman#0001 / @ayman" />
+
+          <div class="login-err" id="loginErr"></div>
+          <button class="login-submit" type="submit" id="loginSubmitBtn">Login و چوونە ناو شۆپ</button>
+        </form>
       </div>
-
-      <div class="lang-row">
-        <button class="lang-chip active" type="button" id="langKuBtn" onclick="setGateLang('ku')">کوردی</button>
-        <button class="lang-chip" type="button" id="langArBtn" onclick="setGateLang('ar')">العربية</button>
-        <button class="lang-chip" type="button" id="langEnBtn" onclick="setGateLang('en')">English</button>
-      </div>
-
-      <form class="login-box" id="loginForm">
-        <label for="loginUsername" id="labelUsername">Username (ناوی بەکارهێنەر)</label>
-        <input id="loginUsername" type="text" required placeholder="ayman_k" />
-
-        <label for="loginDiscord" id="labelDiscord">Discord Tag / ID</label>
-        <input id="loginDiscord" type="text" required placeholder="ayman#0001 / @ayman" />
-
-        <div class="login-err" id="loginErr"></div>
-        <button class="login-submit" type="submit" id="loginSubmitBtn">Login و چوونە ناو شۆپ</button>
-      </form>
     </div>
   </div>
 
@@ -941,10 +962,6 @@
       const key = selectedVariants[p.id] || p.variants[0].key;
       const v = p.variants.find(x => x.key === key) || p.variants[0];
       return Number(v.price) || 0;
-    }
-
-    function formatMoney(amount, currency = "$") {
-      return `${currency}${Number(amount).toFixed(2)}`;
     }
 
     function applyLang() {
