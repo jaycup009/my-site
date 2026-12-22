@@ -154,9 +154,7 @@
       gap: 1.05rem;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
     }
-    body.theme-light .gate-card {
-      background: rgba(255, 255, 255, 0.92);
-    }
+    body.theme-light .gate-card { background: rgba(255, 255, 255, 0.92); }
 
     .gate-head {
       display: flex;
@@ -176,11 +174,7 @@
       flex-shrink: 0;
     }
 
-    .lang-row {
-      display: flex;
-      gap: 0.25rem;
-      border-bottom: 1px solid var(--border);
-    }
+    .lang-row { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); }
     .lang-chip {
       flex: 1;
       padding: 0.55rem 0.4rem;
@@ -192,10 +186,7 @@
       font-weight: 700;
       font-size: 0.84rem;
     }
-    .lang-chip.active {
-      color: var(--ink);
-      border-bottom-color: var(--accent);
-    }
+    .lang-chip.active { color: var(--ink); border-bottom-color: var(--accent); }
 
     .login-box { display: flex; flex-direction: column; gap: 0.72rem; }
     .login-box label { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
@@ -281,7 +272,7 @@
     input:focus, select:focus { border-color: var(--accent); }
     button { cursor: pointer; font-weight: 700; transition: 0.16s ease; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 1.1rem; align-items: stretch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 1.1rem; align-items: stretch; }
     .card {
       background: rgba(18, 24, 33, 0.88); backdrop-filter: blur(8px);
       border: 1px solid var(--border); border-radius: 18px; padding: 1.08rem;
@@ -296,7 +287,7 @@
     .status-badge { font-size: 0.68rem; font-weight: 800; color: var(--ok); background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); padding: 0.16rem 0.55rem; border-radius: 999px; }
     .title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; margin: 0.45rem 0 0.22rem; }
     .title { margin: 0; font-size: 1.05rem; font-weight: 800; }
-    .copy-name-btn { padding: 0.2rem 0.55rem; font-size: 0.72rem; border-radius: 8px; background: var(--card-2); color: var(--muted); }
+    .copy-name-btn { padding: 0.2rem 0.55rem; font-size: 0.72rem; border-radius: 8px; background: var(--card-2); color: var(--muted); flex-shrink: 0; }
     .copy-name-btn:hover { color: var(--accent); border-color: var(--accent); }
     .desc { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; }
@@ -308,12 +299,13 @@
 
     .variant-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.65rem; display: flex; flex-direction: column; gap: 0.4rem; }
     .variant-label { font-size: 0.68rem; color: var(--muted); font-weight: 800; }
-    .variant-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.48rem 0.62rem; border-radius: 9px; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
+    .variant-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.52rem 0.65rem; border-radius: 9px; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
     .variant-opt.active { border-color: var(--accent); }
-    .variant-left { display: flex; align-items: center; gap: 0.45rem; font-size: 0.83rem; font-weight: 700; }
-    .badge-popular { font-size: 0.62rem; background: var(--accent-2); color: #090c10; padding: 0.08rem 0.4rem; border-radius: 999px; }
-    .badge-value { font-size: 0.62rem; background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35); padding: 0.08rem 0.38rem; border-radius: 999px; }
-    .variant-right { text-align: left; direction: ltr; }
+    .variant-left { display: flex; align-items: flex-start; gap: 0.45rem; font-size: 0.83rem; font-weight: 700; min-width: 0; }
+    .variant-name-row { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .badge-popular { font-size: 0.62rem; background: var(--accent-2); color: #090c10; padding: 0.08rem 0.42rem; border-radius: 999px; white-space: nowrap; }
+    .badge-value { font-size: 0.62rem; background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35); padding: 0.08rem 0.42rem; border-radius: 999px; white-space: nowrap; }
+    .variant-right { text-align: left; direction: ltr; flex-shrink: 0; }
     .variant-price { font-weight: 800; font-size: 0.88rem; }
     .variant-day { font-size: 0.7rem; color: var(--muted); direction: ltr; }
 
@@ -526,15 +518,15 @@
       <div class="summary-box">
         <div class="row">
           <span id="subtotalLabel">کۆی سەرەتایی:</span>
-          <span id="cartSubtotal">$0.00</span>
+          <span id="cartSubtotal">€0.00</span>
         </div>
         <div class="row" id="discountRow" style="display:none;color:var(--ok);">
           <span id="discountLabel">داشکاندن (20%):</span>
-          <span id="cartDiscount">-$0.00</span>
+          <span id="cartDiscount">-€0.00</span>
         </div>
         <div class="row">
           <strong id="totalLabel">کۆی گشتی:</strong>
-          <strong id="cartTotal">$0.00</strong>
+          <strong id="cartTotal">€0.00</strong>
         </div>
       </div>
 
@@ -595,10 +587,7 @@
 
           d.x += d.drift;
           d.y += d.speed;
-          if (d.y > h) {
-            d.y = -d.len;
-            d.x = Math.random() * (w + 120);
-          }
+          if (d.y > h) { d.y = -d.len; d.x = Math.random() * (w + 120); }
           if (d.x < -40) d.x = w + 20;
         }
         requestAnimationFrame(draw);
@@ -638,25 +627,25 @@
     });
 
     const defaultProducts = [
-      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "UNDETECTED", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
-      { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
-      { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
-      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "UNDETECTED", currency: "$", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
+      { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", currency: "$", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
+      { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", currency: "$", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "", currency: "$", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "", currency: "$", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
-        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "UNDETECTED", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
+        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "UNDETECTED", currency: "€", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
         desc: "هەڵبژاردنی ماوەی سپووفەر.",
         variants: [
-          { key: "3d", label: "3 Days", days: 3, price: 6, popular: false },
-          { key: "1w", label: "1 Week", days: 7, price: 19, popular: false },
-          { key: "1m", label: "1 Month", days: 30, price: 36, popular: false },
-          { key: "life", label: "Lifetime", days: null, price: 81, popular: true, bestValue: true }
+          { key: "1d", label: "Daily", days: 1, price: 4.99, popular: false },
+          { key: "1w", label: "Weekly", days: 7, price: 12.49, popular: false },
+          { key: "1m", label: "Monthly", days: 30, price: 24.99, popular: true },
+          { key: "life", label: "Lifetime", days: null, price: 249.99, popular: false, bestValue: true }
         ]
       },
-      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
-      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
-      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
-      { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "", currency: "$", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "", currency: "$", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "", currency: "$", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
+      { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", currency: "$", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
     const descI18n = {
@@ -696,7 +685,7 @@
     let cart = JSON.parse(localStorage.getItem("azmar_server_cart_v4") || "[]");
     let currentUser = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || "null");
     let orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-    let selectedVariants = { 10: "3d" };
+    let selectedVariants = { 10: "1d" };
     let selectedQtys = {};
     let adminUnlocked = false;
     let lang = "ku";
@@ -954,6 +943,10 @@
       return Number(v.price) || 0;
     }
 
+    function formatMoney(amount, currency = "$") {
+      return `${currency}${Number(amount).toFixed(2)}`;
+    }
+
     function applyLang() {
       const t = i18n[lang];
       document.documentElement.lang = lang;
@@ -1017,7 +1010,7 @@
       if (!userOrders.length) { box.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;margin:0;">${t.noOrders}</p>`; return; }
       box.innerHTML = userOrders.slice(0, 6).map((o, i) => `
         <div class="order-card">
-          <div><strong>${o.id}</strong> • $${Number(o.total).toFixed(2)}<div style="color:var(--muted);font-size:0.75rem;">${o.date}</div></div>
+          <div><strong>${o.id}</strong> • ${o.summaryTotal || `$${Number(o.total).toFixed(2)}`}<div style="color:var(--muted);font-size:0.75rem;">${o.date}</div></div>
           <button class="copy-mini" type="button" onclick="copyOrder(${i})">${t.copyBtn}</button>
         </div>
       `).join("");
@@ -1047,6 +1040,7 @@
         .sort((a, b) => sortMode === "low" ? getProductPrice(a) - getProductPrice(b) : sortMode === "high" ? getProductPrice(b) - getProductPrice(a) : 0);
 
       grid.innerHTML = filtered.map(p => {
+        const curr = p.currency || "$";
         const unitPrice = getProductPrice(p);
         const qty = selectedQtys[p.id] || 1;
         const activePrice = unitPrice * qty;
@@ -1069,18 +1063,22 @@
           <div class="variant-box">
             <div class="variant-label">${t.chooseVariant}</div>
             ${p.variants.map(v => {
-              const perDay = v.days ? `<div class="variant-day">$${(v.price / v.days).toFixed(2)}/day</div>` : "";
+              const perDay = v.days ? `<div class="variant-day">${curr}${(v.price / v.days).toFixed(2)}/day</div>` : "";
               return `
                 <div class="variant-opt ${v.key === activeKey ? "active" : ""}" onclick="selectVariant(${p.id}, '${v.key}')">
                   <div class="variant-left">
                     <span>${v.key === activeKey ? "◉" : "○"}</span>
                     <div>
-                      <div>${v.label} ${v.popular ? `<span class="badge-popular">${t.mostPopular}</span>` : ""} ${v.bestValue ? `<span class="badge-value">${t.bestValue}</span>` : ""}</div>
+                      <div class="variant-name-row">
+                        <span>${v.label}</span>
+                        ${v.popular ? `<span class="badge-popular">${t.mostPopular}</span>` : ""}
+                        ${v.bestValue ? `<span class="badge-value">${t.bestValue}</span>` : ""}
+                      </div>
                       <div class="stock-ok">∞ ${t.inStock}</div>
                     </div>
                   </div>
                   <div class="variant-right">
-                    <div class="variant-price">$${Number(v.price).toFixed(2)}</div>
+                    <div class="variant-price">${curr}${Number(v.price).toFixed(2)}</div>
                     ${perDay}
                   </div>
                 </div>
@@ -1107,9 +1105,9 @@
             </div>
             <div class="row">
               <div>
-                <span class="price">$${activePrice.toFixed(2)}</span>
-                ${promoActive ? `<div class="promo-price">$${discountedPrice.toFixed(2)} ${t.afterCode}</div>` : ""}
-                ${qty > 1 ? `<div class="variant-day">$${unitPrice.toFixed(2)} / ${t.eachLabel}</div>` : ""}
+                <span class="price">${curr}${activePrice.toFixed(2)}</span>
+                ${promoActive ? `<div class="promo-price">${curr}${discountedPrice.toFixed(2)} ${t.afterCode}</div>` : ""}
+                ${qty > 1 ? `<div class="variant-day">${curr}${unitPrice.toFixed(2)} / ${t.eachLabel}</div>` : ""}
                 ${p.variants ? `<div class="stock-ok">∞ ${t.inStock}</div>` : ""}
               </div>
               <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
@@ -1137,15 +1135,33 @@
     function removeFromCart(index) { cart.splice(index, 1); saveCart(); }
 
     function calcCartTotals() {
-      let subtotal = 0;
+      let usdSubtotal = 0;
+      let eurSubtotal = 0;
       cart.forEach(item => {
         const p = products.find(x => x.id === item.id);
         if (!p) return;
         const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
-        subtotal += (v ? Number(v.price) : Number(p.price)) * item.qty;
+        const line = (v ? Number(v.price) : Number(p.price)) * item.qty;
+        if ((p.currency || "$") === "€") eurSubtotal += line;
+        else usdSubtotal += line;
       });
-      const discount = hasActivePromo() ? subtotal * DISCOUNT_RATE : 0;
-      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+      const rate = hasActivePromo() ? DISCOUNT_RATE : 0;
+      const usdDiscount = usdSubtotal * rate;
+      const eurDiscount = eurSubtotal * rate;
+      return {
+        usdSubtotal, eurSubtotal,
+        usdDiscount, eurDiscount,
+        usdTotal: Math.max(0, usdSubtotal - usdDiscount),
+        eurTotal: Math.max(0, eurSubtotal - eurDiscount),
+        hasDiscount: rate > 0
+      };
+    }
+
+    function formatTotalsLine(usdVal, eurVal) {
+      const parts = [];
+      if (usdVal > 0 || (usdVal === 0 && eurVal === 0)) parts.push(`$${usdVal.toFixed(2)}`);
+      if (eurVal > 0) parts.push(`€${eurVal.toFixed(2)}`);
+      return parts.join(" + ");
     }
 
     function renderCart() {
@@ -1161,17 +1177,22 @@
       cartItems.innerHTML = cart.map((item, idx) => {
         const p = products.find(x => x.id === item.id);
         if (!p) return "";
+        const curr = p.currency || "$";
         const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
         const unitPrice = v ? Number(v.price) : Number(p.price);
         const label = v ? `${p.name} (${v.label})` : p.name;
-        return `<div class="cart-item"><div><div><strong>${label}</strong> × ${item.qty}</div><div style="color:var(--muted);font-size:0.84rem;">$${(unitPrice * item.qty).toFixed(2)}</div></div><button onclick="removeFromCart(${idx})">${t.removeBtn}</button></div>`;
+        return `<div class="cart-item"><div><div><strong>${label}</strong> × ${item.qty}</div><div style="color:var(--muted);font-size:0.84rem;">${curr}${(unitPrice * item.qty).toFixed(2)}</div></div><button onclick="removeFromCart(${idx})">${t.removeBtn}</button></div>`;
       }).join("");
-      const { subtotal, discount, total } = calcCartTotals();
-      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+      const totals = calcCartTotals();
+      document.getElementById("cartSubtotal").textContent = formatTotalsLine(totals.usdSubtotal, totals.eurSubtotal);
       const discountRow = document.getElementById("discountRow");
-      if (discount > 0) { discountRow.style.display = "flex"; document.getElementById("cartDiscount").textContent = `-$${discount.toFixed(2)}`; }
-      else discountRow.style.display = "none";
-      document.getElementById("cartTotal").textContent = `$${total.toFixed(2)}`;
+      if (totals.hasDiscount) {
+        discountRow.style.display = "flex";
+        document.getElementById("cartDiscount").textContent = `-${formatTotalsLine(totals.usdDiscount, totals.eurDiscount)}`;
+      } else {
+        discountRow.style.display = "none";
+      }
+      document.getElementById("cartTotal").textContent = formatTotalsLine(totals.usdTotal, totals.eurTotal);
     }
 
     document.getElementById("applyPromoBtn").addEventListener("click", () => {
@@ -1188,8 +1209,9 @@
     function renderAdminList() {
       const rows = [];
       products.forEach(p => {
-        if (p.variants) p.variants.forEach(v => rows.push(`<div class="admin-row"><div><strong>${p.name} — ${v.label}</strong></div><input type="number" min="0" step="0.5" data-pid="${p.id}" data-vkey="${v.key}" value="${v.price}" /><span style="color:var(--muted);">$</span></div>`));
-        else rows.push(`<div class="admin-row"><div><strong>${p.name}</strong></div><input type="number" min="0" step="0.5" data-pid="${p.id}" value="${p.price}" /><span style="color:var(--muted);">$</span></div>`);
+        const curr = p.currency || "$";
+        if (p.variants) p.variants.forEach(v => rows.push(`<div class="admin-row"><div><strong>${p.name} — ${v.label}</strong></div><input type="number" min="0" step="0.01" data-pid="${p.id}" data-vkey="${v.key}" value="${v.price}" /><span style="color:var(--muted);">${curr}</span></div>`));
+        else rows.push(`<div class="admin-row"><div><strong>${p.name}</strong></div><input type="number" min="0" step="0.5" data-pid="${p.id}" value="${p.price}" /><span style="color:var(--muted);">${curr}</span></div>`);
       });
       adminList.innerHTML = rows.join("");
     }
@@ -1250,15 +1272,19 @@
       const lines = cart.map(item => {
         const p = products.find(x => x.id === item.id);
         if (!p) return "";
+        const curr = p.currency || "$";
         const v = p.variants ? (p.variants.find(x => x.key === item.variantKey) || p.variants[0]) : null;
         const unitPrice = v ? Number(v.price) : Number(p.price);
-        return `- ${v ? `${p.name} (${v.label})` : p.name} x${item.qty} ($${(unitPrice * item.qty).toFixed(2)})`;
+        return `- ${v ? `${p.name} (${v.label})` : p.name} x${item.qty} (${curr}${(unitPrice * item.qty).toFixed(2)})`;
       }).filter(Boolean);
       const orderId = `#AZ-${Math.floor(1000 + Math.random() * 9000)}`;
-      const { subtotal, discount, total } = calcCartTotals();
-      const promoLine = discount > 0 ? `Promo: ${PROMO_CODE} (-20%: -$${discount.toFixed(2)})\n` : "";
-      const message = `داواکاریی Azmar shop:\nOrder ID: ${orderId}\nUser: ${currentUser.username}\nDiscord: ${currentUser.discord}\n${lines.join("\n")}\nSubtotal: $${subtotal.toFixed(2)}\n${promoLine}کۆی گشتی: $${total.toFixed(2)}`;
-      orders.unshift({ id: orderId, username: currentUser.username, total, date: new Date().toLocaleString(), message });
+      const totals = calcCartTotals();
+      const subText = formatTotalsLine(totals.usdSubtotal, totals.eurSubtotal);
+      const discText = formatTotalsLine(totals.usdDiscount, totals.eurDiscount);
+      const totalText = formatTotalsLine(totals.usdTotal, totals.eurTotal);
+      const promoLine = totals.hasDiscount ? `Promo: ${PROMO_CODE} (-20%: -${discText})\n` : "";
+      const message = `داواکاریی Azmar shop:\nOrder ID: ${orderId}\nUser: ${currentUser.username}\nDiscord: ${currentUser.discord}\n${lines.join("\n")}\nSubtotal: ${subText}\n${promoLine}کۆی گشتی: ${totalText}`;
+      orders.unshift({ id: orderId, username: currentUser.username, total: totals.usdTotal + totals.eurTotal, summaryTotal: totalText, date: new Date().toLocaleString(), message });
       orders = orders.slice(0, 30);
       localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
       renderOrders();
