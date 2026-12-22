@@ -314,9 +314,9 @@
         <input id="searchInput" type="search" placeholder="گەڕان لە خزمەتگوزارییەکان..." />
         <select id="categorySelect">
           <option value="all">هەموو بەشەکان</option>
+          <option value="optimizer">SwiftOS Optimizer</option>
           <option value="nitro">Discord Nitro</option>
           <option value="spoofer">HWID Spoofer</option>
-          <option value="optimizer">SwiftOS Optimizer</option>
           <option value="accounts">Old Accounts</option>
           <option value="cheat">Rob bun cheat</option>
         </select>
@@ -442,6 +442,7 @@
     const PUBLIC_PRICES_URL = "./prices.json";
 
     const defaultProducts = [
+      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان • In stock." },
       { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 6, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 6, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
@@ -458,7 +459,6 @@
           { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
         ]
       },
-      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان • In stock." },
       { id: 11, name: "Old Account discord 2016", cat: "accounts", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦) • In stock." },
       { id: 12, name: "Old Account discord 2017", cat: "accounts", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧) • In stock." },
       { id: 13, name: "Old Account discord 2018", cat: "accounts", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨) • In stock." },
