@@ -65,7 +65,6 @@
       gap: 0.95rem;
     }
 
-    /* Orbiting emblem (pure CSS animation, no GIF) */
     .orbit-stage {
       position: relative;
       width: 240px;
@@ -148,33 +147,12 @@
       50% { transform: scale(1.04); }
     }
 
-    .gate-badge {
-      font-size: 0.85rem;
-      letter-spacing: 5px;
-      font-weight: 800;
-      color: #e9d5ff;
-    }
-    .gate-title {
-      margin: 0;
-      font-size: 2.25rem;
-      font-weight: 900;
-      text-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
-    }
-    .gate-divider {
-      width: 140px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #a855f7, #38bdf8, transparent);
-    }
+    .gate-badge { font-size: 0.85rem; letter-spacing: 5px; font-weight: 800; color: #e9d5ff; }
+    .gate-title { margin: 0; font-size: 2.25rem; font-weight: 900; text-shadow: 0 0 24px rgba(168, 85, 247, 0.55); }
+    .gate-divider { width: 140px; height: 2px; background: linear-gradient(90deg, transparent, #a855f7, #38bdf8, transparent); }
     .gate-sub { margin: 0; color: var(--muted); font-size: 0.96rem; }
 
-    .lang-list {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0.72rem;
-      margin-top: 0.25rem;
-    }
-
+    .lang-list { width: 100%; display: flex; flex-direction: column; gap: 0.72rem; margin-top: 0.25rem; }
     .lang-row-btn {
       width: 100%;
       display: flex;
@@ -190,119 +168,38 @@
       cursor: pointer;
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    .lang-row-btn:hover {
-      transform: translateY(-2px);
-      border-color: #c084fc;
-      background: rgba(109, 40, 217, 0.26);
-    }
+    .lang-row-btn:hover { transform: translateY(-2px); border-color: #c084fc; background: rgba(109, 40, 217, 0.26); }
     .lang-tag {
-      width: 44px;
-      height: 36px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-      font-size: 0.85rem;
-      font-weight: 900;
+      width: 44px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9); font-size: 0.85rem; font-weight: 900;
       box-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
     }
 
-    /* Main Shop Layout */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(6, 4, 18, 0.84);
-      border-bottom: 1px solid rgba(139, 92, 246, 0.24);
-      padding: 0.9rem 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+      background: rgba(6, 4, 18, 0.84); border-bottom: 1px solid rgba(139, 92, 246, 0.24);
+      padding: 0.9rem 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      border-radius: 999px;
-      padding: 0.5rem 1rem;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
     }
     .pill-btn:hover { background: rgba(139, 92, 246, 0.2); border-color: var(--cyan); }
 
-    .logo-az {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-weight: 900;
-      font-size: 1.35rem;
-    }
-    .logo-az span {
-      font-size: 0.82rem;
-      padding: 0.14rem 0.45rem;
-      border-radius: 8px;
-      border: 1.5px solid rgba(167, 139, 250, 0.85);
-      color: #ede9fe;
-    }
+    .logo-az { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 900; font-size: 1.35rem; }
+    .logo-az span { font-size: 0.82rem; padding: 0.14rem 0.45rem; border-radius: 8px; border: 1.5px solid rgba(167, 139, 250, 0.85); color: #ede9fe; }
 
     .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .cart-pill { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #050712; border: none; font-weight: 900; }
 
-    .hero {
-      min-height: calc(100vh - 74px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 3rem 1.25rem;
-      gap: 1.15rem;
-    }
-    .hero-sub-badge {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: #ede9fe;
-      background: rgba(139, 92, 246, 0.18);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      padding: 0.34rem 0.95rem;
-      border-radius: 999px;
-    }
-    .hero h1 {
-      margin: 0;
-      max-width: 790px;
-      font-size: clamp(2.1rem, 5.2vw, 4.1rem);
-      line-height: 1.18;
-      font-weight: 900;
-      text-shadow: 0 0 26px rgba(139, 92, 246, 0.45);
-    }
+    .hero { min-height: calc(100vh - 74px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 1.25rem; gap: 1.15rem; }
+    .hero-sub-badge { font-size: 0.82rem; font-weight: 800; letter-spacing: 1.2px; color: #ede9fe; background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(167, 139, 250, 0.45); padding: 0.34rem 0.95rem; border-radius: 999px; }
+    .hero h1 { margin: 0; max-width: 790px; font-size: clamp(2.1rem, 5.2vw, 4.1rem); line-height: 1.18; font-weight: 900; text-shadow: 0 0 26px rgba(139, 92, 246, 0.45); }
     .hero p { margin: 0; max-width: 620px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7; }
-    .cta-ring {
-      margin-top: 0.75rem;
-      padding: 0.42rem;
-      border-radius: 22px;
-      border: 1.5px solid rgba(167, 139, 250, 0.45);
-      background: rgba(14, 10, 36, 0.78);
-    }
-    .cta-btn {
-      background: linear-gradient(135deg, #ffffff, #ede9fe);
-      color: #08051a;
-      border: none;
-      border-radius: 16px;
-      padding: 0.95rem 2.3rem;
-      font-size: 1.1rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    .cta-ring { margin-top: 0.75rem; padding: 0.42rem; border-radius: 22px; border: 1.5px solid rgba(167, 139, 250, 0.45); background: rgba(14, 10, 36, 0.78); }
+    .cta-btn { background: linear-gradient(135deg, #ffffff, #ede9fe); color: #08051a; border: none; border-radius: 16px; padding: 0.95rem 2.3rem; font-size: 1.1rem; font-weight: 900; cursor: pointer; }
 
     .shop-section { max-width: 1140px; margin: 0 auto 4rem; padding: 0 1.25rem; }
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
@@ -314,39 +211,11 @@
     button { cursor: pointer; font-weight: 700; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.25rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.9rem;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; transition: transform 0.22s ease, border-color 0.22s ease; }
     .card:hover { transform: translateY(-5px); border-color: var(--cyan); }
-    .thumb {
-      height: 135px;
-      border-radius: 14px;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      font-size: 2.2rem;
-      background: linear-gradient(135deg, var(--card-2), #070515);
-    }
+    .thumb { height: 135px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; font-size: 2.2rem; background: linear-gradient(135deg, var(--card-2), #070515); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .tag {
-      display: inline-block;
-      margin-top: 0.7rem;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #ede9fe;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.4);
-      padding: 0.2rem 0.58rem;
-      border-radius: 999px;
-    }
+    .tag { display: inline-block; margin-top: 0.7rem; font-size: 0.74rem; font-weight: 800; color: #ede9fe; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.4); padding: 0.2rem 0.58rem; border-radius: 999px; }
     .title { margin: 0.45rem 0 0.25rem; font-size: 1.12rem; }
     .desc { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
@@ -354,27 +223,9 @@
     .stock-ok { font-size: 0.8rem; color: #4ade80; font-weight: 700; }
     .add-btn { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: none; }
 
-    .variant-box {
-      background: rgba(6, 4, 18, 0.88);
-      border: 1px solid rgba(167, 139, 250, 0.25);
-      border-radius: 14px;
-      padding: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
+    .variant-box { background: rgba(6, 4, 18, 0.88); border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 14px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .variant-label { font-size: 0.72rem; letter-spacing: 0.8px; color: var(--muted); font-weight: 800; }
-    .variant-opt {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.55rem 0.65rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(25, 21, 68, 0.65);
-      cursor: pointer;
-    }
+    .variant-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.65rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(25, 21, 68, 0.65); cursor: pointer; }
     .variant-opt.active { border-color: var(--cyan); background: rgba(139, 92, 246, 0.24); }
     .variant-left { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 700; }
     .badge-popular { font-size: 0.66rem; background: #eab308; color: #1a1100; padding: 0.1rem 0.4rem; border-radius: 6px; font-weight: 900; }
@@ -382,51 +233,29 @@
     .variant-price { font-weight: 800; font-size: 0.92rem; color: #fff; }
     .variant-day { font-size: 0.72rem; color: var(--muted); direction: ltr; }
 
-    .qty-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 0.35rem 0.6rem;
-      background: rgba(12, 10, 34, 0.9);
-      font-size: 0.86rem;
-    }
+    .qty-box { display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 0.35rem 0.6rem; background: rgba(12, 10, 34, 0.9); font-size: 0.86rem; }
     .qty-controls { display: flex; align-items: center; gap: 0.5rem; direction: ltr; }
     .qty-btn { padding: 0.2rem 0.55rem; border-radius: 8px; background: var(--card-2); color: #fff; }
 
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(3, 2, 10, 0.82); backdrop-filter: blur(6px);
-      display: none; justify-content: flex-end; z-index: 40;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(3, 2, 10, 0.82); backdrop-filter: blur(6px); display: none; justify-content: flex-end; z-index: 40; }
     .drawer-backdrop.open { display: flex; }
-    .drawer {
-      width: min(410px, 100vw); height: 100%; background: #0b0820;
-      border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem;
-    }
+    .drawer { width: min(410px, 100vw); height: 100%; background: #0b0820; border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem; }
     .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
     .cart-item { background: var(--card-2); border-radius: 12px; padding: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
     .checkout-btn { width: 100%; background: linear-gradient(135deg, var(--accent-2), #10b981); color: #052e16; border: none; padding: 0.88rem; }
 
-    .admin-panel {
-      max-width: 1140px; margin: 0 auto 3.5rem; padding: 1.35rem;
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: none;
-    }
+    .admin-panel { max-width: 1140px; margin: 0 auto 3.5rem; padding: 1.35rem; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: none; }
     .admin-panel.open { display: block; }
     .admin-row { display: grid; grid-template-columns: 1fr 120px auto; gap: 0.6rem; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .admin-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
     .save-btn { background: var(--accent-2); color: #052e16; border: none; }
     .reset-btn { background: var(--card-2); color: var(--text); }
 
-    footer {
-      text-align: center; color: var(--muted); padding: 2rem 1rem 3rem;
-      border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center;
-    }
+    footer { text-align: center; color: var(--muted); padding: 2rem 1rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .admin-link { background: rgba(139, 92, 246, 0.2); color: #ede9fe; }
   </style>
 </head>
 <body>
-  <!-- Login / Language Gate Screen -->
   <div class="gate-screen" id="gateScreen">
     <div class="gate-card">
       <div class="orbit-stage" aria-hidden="true">
@@ -551,8 +380,8 @@
     const PUBLIC_PRICES_URL = "./prices.json";
 
     const defaultProducts = [
-      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان • In stock." },
-      { id: 15, name: "Dstn Aim", cat: "aim", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری • In stock." },
+      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
+      { id: 15, name: "Dstn Aim", cat: "aim", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
       { id: 1, name: "Nitro discord 1 month", cat: "nitro", price: 6, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
       { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", price: 6, icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
@@ -561,7 +390,7 @@
         cat: "spoofer",
         img: "./Good%20Morning_.jpg?v=4",
         icon: "🛡️",
-        desc: "∞ In stock • هەڵبژاردنی ماوەی سپووفەر.",
+        desc: "هەڵبژاردنی ماوەی سپووفەر.",
         variants: [
           { key: "3d", label: "3 Days", days: 3, price: 6, popular: false },
           { key: "1w", label: "1 Week", days: 7, price: 19, popular: false },
@@ -569,11 +398,59 @@
           { key: "life", label: "Lifetime", days: null, price: 81, popular: true }
         ]
       },
-      { id: 11, name: "Old Account discord 2016", cat: "accounts", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦) • In stock." },
-      { id: 12, name: "Old Account discord 2017", cat: "accounts", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧) • In stock." },
-      { id: 13, name: "Old Account discord 2018", cat: "accounts", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨) • In stock." },
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
       { id: 7, name: "Rob bun cheat", cat: "cheat", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
+
+    const descI18n = {
+      14: {
+        ku: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان.",
+        ar: "تحسين سرعة ويندوز وتقليل التأخير وزيادة FPS للألعاب.",
+        en: "Windows speed optimization, lower latency and higher FPS."
+      },
+      15: {
+        ku: "پاکێجی تایبەتی Dstn Aim بۆ یاری.",
+        ar: "حزمة Dstn Aim الخاصة للألعاب.",
+        en: "Special Dstn Aim package for gaming."
+      },
+      1: {
+        ku: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ.",
+        ar: "بوست سيرفر ومزايا ديسكورد لمدة شهر واحد.",
+        en: "Server boosts and Discord perks for 1 month."
+      },
+      2: {
+        ku: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو.",
+        ar: "رفع مستوى السيرفر للمدة المحددة.",
+        en: "Boost your server level for the selected period."
+      },
+      10: {
+        ku: "هەڵبژاردنی ماوەی سپووفەر.",
+        ar: "اختر مدة السبوفر المناسبة لك.",
+        en: "Choose your spoofer duration."
+      },
+      11: {
+        ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦).",
+        ar: "حساب ديسكورد قديم (2016).",
+        en: "Old Discord account (2016)."
+      },
+      12: {
+        ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧).",
+        ar: "حساب ديسكورد قديم (2017).",
+        en: "Old Discord account (2017)."
+      },
+      13: {
+        ku: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨).",
+        ar: "حساب ديسكورد قديم (2018).",
+        en: "Old Discord account (2018)."
+      },
+      7: {
+        ku: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری.",
+        ar: "حزمة Rob bun cheat الخاصة للسيرفر والألعاب.",
+        en: "Special Rob bun cheat package."
+      }
+    };
 
     function cloneProducts() { return JSON.parse(JSON.stringify(defaultProducts)); }
 
@@ -611,8 +488,10 @@
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
         searchPlaceholder: "گەڕان لە خزمەتگوزارییەکان...", allCats: "هەموو بەشەکان",
         drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن", totalLabel: "کۆی گشتی:",
-        checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "Add to cart",
-        removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە."
+        checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "زیادکردن بۆ سەبەتە",
+        removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە.",
+        qtyLabel: "بڕ", chooseVariant: "ماوەی پاکێج هەڵبژێرە", inStock: "بەردەستە",
+        eachLabel: "بۆ هەر یەکێک", mostPopular: "★ زۆرترین داواکاری"
       },
       ar: {
         dir: "rtl", gateTitle: "أهلاً بك", gateSub: "اختر لغتك للدخول إلى السيرفر",
@@ -622,8 +501,10 @@
         seeProductsBtn: "عرض المنتجات", sectionHeading: "Azmar shop — الباقات",
         searchPlaceholder: "ابحث في الخدمات...", allCats: "جميع الأقسام",
         drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق", totalLabel: "المجموع:",
-        checkoutBtn: "إتمام الطلب في Ticket", addBtn: "Add to cart",
-        removeBtn: "حذف", emptyCart: "سلتك فارغة."
+        checkoutBtn: "إتمام الطلب في Ticket", addBtn: "أضف إلى السلة",
+        removeBtn: "حذف", emptyCart: "سلتك فارغة.",
+        qtyLabel: "الكمية", chooseVariant: "اختر المدة", inStock: "متوفر",
+        eachLabel: "لكل قطعة", mostPopular: "★ الأكثر طلباً"
       },
       en: {
         dir: "ltr", gateTitle: "Welcome", gateSub: "Choose your language to enter the server",
@@ -634,7 +515,9 @@
         searchPlaceholder: "Search services...", allCats: "All Categories",
         drawerTitle: "Azmar shop Cart", closeCartBtn: "Close", totalLabel: "Total:",
         checkoutBtn: "Checkout in Ticket", addBtn: "Add to cart",
-        removeBtn: "Remove", emptyCart: "Your cart is empty."
+        removeBtn: "Remove", emptyCart: "Your cart is empty.",
+        qtyLabel: "Quantity", chooseVariant: "CHOOSE A VARIANT", inStock: "In stock",
+        eachLabel: "each", mostPopular: "★ MOST PURCHASED"
       }
     };
 
@@ -697,7 +580,8 @@
 
       const filtered = products.filter(p => {
         const matchCat = cat === "all" || p.cat === cat;
-        const matchText = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const descText = (descI18n[p.id] && descI18n[p.id][lang]) || p.desc;
+        const matchText = p.name.toLowerCase().includes(q) || descText.toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
@@ -706,10 +590,11 @@
         const qty = selectedQtys[p.id] || 1;
         const activePrice = unitPrice * qty;
         const activeKey = selectedVariants[p.id] || (p.variants && p.variants[0].key);
+        const descText = (descI18n[p.id] && descI18n[p.id][lang]) || p.desc;
 
         const qtyBoxHtml = `
           <div class="qty-box">
-            <span>Quantity</span>
+            <span>${t.qtyLabel}</span>
             <div class="qty-controls">
               <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
               <strong>${qty}</strong>
@@ -720,7 +605,7 @@
 
         const variantHtml = p.variants ? `
           <div class="variant-box">
-            <div class="variant-label">CHOOSE A VARIANT</div>
+            <div class="variant-label">${t.chooseVariant}</div>
             ${p.variants.map(v => {
               const perDay = v.days ? `<div class="variant-day">$${(v.price / v.days).toFixed(2)}/day</div>` : "";
               return `
@@ -728,8 +613,8 @@
                   <div class="variant-left">
                     <span>${v.key === activeKey ? "◉" : "○"}</span>
                     <div>
-                      <div>${v.label} ${v.popular ? `<span class="badge-popular">★ MOST PURCHASED</span>` : ""}</div>
-                      <div class="stock-ok">∞ In stock</div>
+                      <div>${v.label} ${v.popular ? `<span class="badge-popular">${t.mostPopular}</span>` : ""}</div>
+                      <div class="stock-ok">∞ ${t.inStock}</div>
                     </div>
                   </div>
                   <div class="variant-right">
@@ -749,14 +634,14 @@
               <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
               <div class="tag">${p.cat.toUpperCase()}</div>
               <h3 class="title">${p.name}</h3>
-              <p class="desc">${p.desc}</p>
+              <p class="desc">${descText}</p>
               ${variantHtml ? `<div style="margin-top:0.75rem;">${variantHtml}</div>` : ""}
             </div>
             <div class="row">
               <div>
                 <span class="price">$${activePrice.toFixed(2)}</span>
-                ${qty > 1 ? `<div class="variant-day">$${unitPrice.toFixed(2)} / each</div>` : ""}
-                ${p.variants ? `<div class="stock-ok">∞ In stock</div>` : ""}
+                ${qty > 1 ? `<div class="variant-day">$${unitPrice.toFixed(2)} / ${t.eachLabel}</div>` : ""}
+                ${p.variants ? `<div class="stock-ok">∞ ${t.inStock}</div>` : ""}
               </div>
               <button class="add-btn" onclick="addToCart(${p.id})">${t.addBtn}</button>
             </div>
