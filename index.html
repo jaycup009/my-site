@@ -6,35 +6,35 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg-0: #eceae4;
-      --bg-1: #faf9f6;
-      --ink: #191716;
-      --muted: #69645f;
-      --card: #faf9f6;
-      --card-2: #f2efe9;
-      --dark: #191716;
-      --dark-2: #282523;
-      --ok: #2f6f58;
-      --border: rgba(25, 23, 22, 0.12);
-      --header-bg: rgba(250, 249, 246, 0.88);
-      --gate-backdrop: rgba(25, 23, 22, 0.56);
-      --accent-warm: #c89d54;
+      --bg-0: #f3f4f6;
+      --bg-1: #ffffff;
+      --ink: #0f1115;
+      --muted: #5f6672;
+      --card: #ffffff;
+      --card-2: #f8f9fb;
+      --dark: #0f1115;
+      --dark-2: #1a1d24;
+      --accent: #111827;
+      --accent-soft: rgba(17, 24, 39, 0.08);
+      --ok: #059669;
+      --border: rgba(15, 17, 21, 0.1);
+      --header-bg: rgba(255, 255, 255, 0.86);
+      --gate-backdrop: rgba(15, 17, 21, 0.55);
     }
 
     body.theme-dark {
-      --bg-0: #11100f;
-      --bg-1: #181715;
-      --ink: #f3efe8;
-      --muted: #a69f96;
-      --card: #1d1b19;
-      --card-2: #252320;
-      --dark: #f3efe8;
-      --dark-2: #e6dfd5;
-      --ok: #68b899;
-      --border: rgba(243, 239, 232, 0.12);
-      --header-bg: rgba(17, 16, 15, 0.88);
-      --gate-backdrop: rgba(0, 0, 0, 0.74);
-      --accent-warm: #d4aa62;
+      --bg-0: #09090b;
+      --bg-1: #111115;
+      --ink: #f4f4f6;
+      --muted: #a1a1aa;
+      --card: #141419;
+      --card-2: #1b1b22;
+      --dark: #f4f4f6;
+      --dark-2: #e4e4e7;
+      --ok: #34d399;
+      --border: rgba(255, 255, 255, 0.1);
+      --header-bg: rgba(9, 9, 11, 0.86);
+      --gate-backdrop: rgba(0, 0, 0, 0.72);
     }
 
     * { box-sizing: border-box; scroll-behavior: smooth; }
@@ -46,8 +46,9 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 12% 0%, rgba(200, 157, 84, 0.08), transparent 45%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 58%, var(--bg-0) 100%);
+        radial-gradient(circle at 8% 0%, rgba(15, 23, 42, 0.05), transparent 45%),
+        radial-gradient(circle at 95% 12%, rgba(16, 185, 129, 0.06), transparent 42%),
+        var(--bg-0);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -55,16 +56,16 @@
     .promo-banner {
       position: relative;
       z-index: 25;
-      background: #141211;
-      color: #f3efe8;
-      border-bottom: 1px solid rgba(243, 239, 232, 0.12);
+      background: #0b0d12;
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding: 0.55rem 1.1rem;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.75rem;
       flex-wrap: wrap;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
     .promo-banner.hidden { display: none; }
@@ -77,12 +78,12 @@
       direction: ltr;
     }
     .promo-banner-code {
-      background: rgba(200, 157, 84, 0.16);
-      border: 1px solid rgba(200, 157, 84, 0.42);
-      padding: 0.12rem 0.52rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.12rem 0.5rem;
       border-radius: 6px;
       font-weight: 800;
-      color: #e7c586;
+      color: #fde047;
       letter-spacing: 0.6px;
     }
     .promo-banner-actions {
@@ -91,7 +92,7 @@
       gap: 0.45rem;
     }
     .promo-copy-btn {
-      background: #b9382f;
+      background: #e11d48;
       color: #ffffff;
       border: none;
       border-radius: 999px;
@@ -100,10 +101,10 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .promo-copy-btn:hover { background: #9c2d25; }
+    .promo-copy-btn:hover { background: #be123c; }
     .promo-close-btn {
       background: rgba(255, 255, 255, 0.08);
-      color: #e7e2da;
+      color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       width: 30px;
@@ -116,7 +117,7 @@
     }
     .promo-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
 
-    /* Split Stone Login Gate Screen */
+    /* Split Login Gate Screen */
     .gate-screen {
       position: fixed;
       inset: 0;
@@ -136,36 +137,26 @@
     }
 
     .gate-card {
-      width: min(880px, 100%);
+      width: min(860px, 100%);
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
       background: var(--bg-1);
       border: 1px solid var(--border);
-      border-radius: 28px;
+      border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 34px 85px rgba(25, 23, 22, 0.28);
+      box-shadow: 0 32px 80px rgba(15, 17, 21, 0.24);
     }
 
     .gate-visual {
-      background: linear-gradient(170deg, #191716 0%, #24211f 100%);
-      color: #f3efe8;
-      padding: 2.1rem 1.6rem;
+      background: linear-gradient(165deg, #0f1115 0%, #1a1d24 100%);
+      color: #fff;
+      padding: 2rem 1.6rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 0.72rem;
-      position: relative;
-    }
-    .gate-visual::after {
-      content: "EST. AZMAR";
-      position: absolute;
-      bottom: 1rem;
-      font-size: 0.65rem;
-      letter-spacing: 3px;
-      color: rgba(243, 239, 232, 0.36);
-      font-weight: 700;
+      gap: 0.7rem;
     }
 
     .orbit-stage {
@@ -174,24 +165,24 @@
       height: 164px;
       display: grid;
       place-items: center;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
     .orbit-ring {
       position: absolute;
       inset: 8px;
       border-radius: 50%;
-      border: 1px dashed rgba(243, 239, 232, 0.22);
-      animation: spinSlow 28s linear infinite;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      animation: spinSlow 26s linear infinite;
     }
     .orbit-arc {
       position: absolute;
       inset: 4px;
       border-radius: 50%;
       border: 2px solid transparent;
-      border-top-color: var(--accent-warm);
-      animation: spinSlow 9s linear infinite;
+      border-top-color: #34d399;
+      animation: spinSlow 8s linear infinite;
     }
-    .orbit-spinner { position: absolute; inset: 0; animation: spinSlow 22s linear infinite; }
+    .orbit-spinner { position: absolute; inset: 0; animation: spinSlow 20s linear infinite; }
     .orbit-node {
       position: absolute;
       top: 50%;
@@ -200,22 +191,22 @@
       height: 30px;
       margin: -15px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: grid;
       place-items: center;
       font-size: 0.85rem;
       transform: rotate(var(--angle)) translateY(-72px) rotate(calc(-1 * var(--angle)));
     }
-    .orbit-node span { display: inline-block; animation: counterSpin 22s linear infinite; }
+    .orbit-node span { display: inline-block; animation: counterSpin 20s linear infinite; }
     .center-emblem {
       position: relative;
       z-index: 2;
       width: 78px;
       height: 78px;
       border-radius: 20px;
-      background: #faf9f6;
-      color: #191716;
+      background: #fff;
+      color: #0f1115;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -224,27 +215,27 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     .center-emblem strong { font-size: 1.45rem; line-height: 1; }
-    .center-emblem small { font-size: 0.58rem; letter-spacing: 2px; color: #69645f; margin-top: 0.2rem; }
+    .center-emblem small { font-size: 0.58rem; letter-spacing: 2px; color: #5f6672; margin-top: 0.2rem; }
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes counterSpin { to { transform: rotate(-360deg); } }
 
-    .gate-badge { font-size: 0.72rem; letter-spacing: 5px; color: var(--accent-warm); font-weight: 800; }
-    .gate-sub { margin: 0; color: rgba(243, 239, 232, 0.72); font-size: 0.88rem; line-height: 1.62; max-width: 265px; }
+    .gate-badge { font-size: 0.72rem; letter-spacing: 5px; color: #34d399; font-weight: 800; }
+    .gate-sub { margin: 0; color: rgba(255, 255, 255, 0.72); font-size: 0.88rem; line-height: 1.6; max-width: 260px; }
 
     .gate-form-pane {
-      padding: 2.1rem 1.9rem;
+      padding: 2rem 1.8rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 0.85rem;
     }
-    .gate-title { margin: 0; font-size: 1.68rem; font-weight: 800; letter-spacing: -0.02em; }
+    .gate-title { margin: 0; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
     .gate-divider { display: none; }
 
     .lang-row { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
     .lang-chip {
-      padding: 0.52rem 0.6rem;
+      padding: 0.5rem 0.6rem;
       border-radius: 10px;
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -254,20 +245,21 @@
     }
     .lang-chip.active { background: var(--dark); color: var(--bg-1); border-color: var(--dark); }
 
-    .login-box { display: flex; flex-direction: column; gap: 0.56rem; text-align: start; }
+    .login-box { display: flex; flex-direction: column; gap: 0.55rem; text-align: start; }
     .login-box label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .login-box input { unicode-bidi: plaintext; }
     .login-submit {
       width: 100%;
       background: var(--dark);
       color: var(--bg-1);
       border: none;
-      padding: 0.84rem;
+      padding: 0.82rem;
       font-weight: 800;
       font-size: 0.96rem;
       margin-top: 0.25rem;
     }
     .login-submit:hover { opacity: 0.9; }
-    .login-err { color: #b9382f; font-size: 0.82rem; min-height: 1.1rem; }
+    .login-err { color: #dc2626; font-size: 0.82rem; min-height: 1.1rem; }
 
     /* Header */
     header {
@@ -291,7 +283,7 @@
 
     .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .cart-pill { background: var(--dark); color: var(--bg-1); border-color: var(--dark); }
-    .user-pill { background: rgba(47, 111, 88, 0.09); border-color: rgba(47, 111, 88, 0.28); color: var(--ok); }
+    .user-pill { background: rgba(5, 150, 105, 0.08); border-color: rgba(5, 150, 105, 0.25); color: var(--ok); }
 
     /* Hero */
     .hero {
@@ -299,30 +291,29 @@
       margin: 2rem auto 2.5rem;
       padding: 3.4rem 2rem;
       border-radius: 26px;
-      background: linear-gradient(135deg, #191716 0%, #2a2623 100%);
-      color: #f3efe8;
+      background: linear-gradient(135deg, #0f1115 0%, #1c2029 100%);
+      color: #fff;
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;
-      border: 1px solid rgba(200, 157, 84, 0.22);
-      box-shadow: 0 24px 60px rgba(25, 23, 22, 0.14);
+      box-shadow: 0 24px 60px rgba(15, 17, 21, 0.14);
     }
     body.theme-dark .hero {
-      background: linear-gradient(135deg, #221f1c 0%, #151412 100%);
-      border: 1px solid rgba(212, 170, 98, 0.22);
+      background: linear-gradient(135deg, #16161d 0%, #0d0d12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
     .hero-sub-badge {
       font-size: 0.74rem; font-weight: 800; letter-spacing: 2px;
-      color: var(--accent-warm); background: rgba(200, 157, 84, 0.12);
-      border: 1px solid rgba(200, 157, 84, 0.34); padding: 0.32rem 0.95rem; border-radius: 999px;
+      color: #34d399; background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 0.32rem 0.95rem; border-radius: 999px;
     }
     .hero h1 { margin: 0; max-width: 760px; font-size: clamp(1.9rem, 4.4vw, 3.35rem); line-height: 1.18; font-weight: 800; }
-    .hero p { margin: 0; max-width: 580px; color: rgba(243, 239, 232, 0.76); font-size: 1.05rem; line-height: 1.7; }
+    .hero p { margin: 0; max-width: 580px; color: rgba(255, 255, 255, 0.74); font-size: 1.05rem; line-height: 1.7; }
     .cta-ring { margin-top: 0.5rem; }
-    .cta-btn { background: #faf9f6; color: #191716; border: none; border-radius: 12px; padding: 0.88rem 2.1rem; font-size: 1rem; font-weight: 800; }
-    .cta-btn:hover { background: #ebe5d8; }
+    .cta-btn { background: #fff; color: #0f1115; border: none; border-radius: 12px; padding: 0.88rem 2.1rem; font-size: 1rem; font-weight: 800; }
+    .cta-btn:hover { background: #e5e7eb; }
 
     /* Sections */
     .shop-section, .info-section { max-width: 1140px; margin: 0 auto 3rem; padding: 0 1.25rem; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
     .toolbar h2 { margin: 0; font-size: 1.35rem; font-weight: 800; }
     .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
@@ -335,14 +326,14 @@
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem;
       display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; height: 100%;
-      box-shadow: 0 6px 24px rgba(25, 23, 22, 0.04);
+      box-shadow: 0 6px 24px rgba(15, 17, 21, 0.04);
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(200, 157, 84, 0.45); box-shadow: 0 14px 32px rgba(25, 23, 22, 0.1); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 17, 21, 0.12); }
     .thumb { height: 132px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; font-size: 2rem; background: var(--card-2); border: 1px solid var(--border); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
     .tag { font-size: 0.7rem; font-weight: 800; color: var(--ink); background: var(--card-2); border: 1px solid var(--border); padding: 0.2rem 0.55rem; border-radius: 999px; }
-    .status-badge { font-size: 0.68rem; font-weight: 800; color: var(--ok); background: rgba(47, 111, 88, 0.1); border: 1px solid rgba(47, 111, 88, 0.24); padding: 0.18rem 0.55rem; border-radius: 999px; }
+    .status-badge { font-size: 0.68rem; font-weight: 800; color: var(--ok); background: rgba(5, 150, 105, 0.09); border: 1px solid rgba(5, 150, 105, 0.22); padding: 0.18rem 0.55rem; border-radius: 999px; }
     .title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; margin: 0.45rem 0 0.22rem; }
     .title { margin: 0; font-size: 1.06rem; font-weight: 800; }
     .copy-name-btn { padding: 0.2rem 0.5rem; font-size: 0.72rem; border-radius: 7px; background: var(--card-2); color: var(--muted); }
@@ -358,11 +349,10 @@
     .variant-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.68rem; display: flex; flex-direction: column; gap: 0.42rem; }
     .variant-label { font-size: 0.68rem; letter-spacing: 0.7px; color: var(--muted); font-weight: 800; }
     .variant-opt { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.62rem; border-radius: 9px; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
-    .variant-opt.active { border-color: var(--accent-warm); box-shadow: inset 0 0 0 1px var(--accent-warm); }
+    .variant-opt.active { border-color: var(--dark); box-shadow: inset 0 0 0 1px var(--dark); }
     .variant-left { display: flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; font-weight: 700; }
     .badge-popular { font-size: 0.62rem; background: var(--dark); color: var(--bg-1); padding: 0.1rem 0.4rem; border-radius: 5px; font-weight: 800; }
-    .badge-value { font-size: 0.62rem; background: rgba(200, 157, 84, 0.18); color: #9c742d; border: 1px solid rgba(200, 157, 84, 0.4); padding: 0.08rem 0.38rem; border-radius: 5px; font-weight: 800; }
-    body.theme-dark .badge-value { color: #e7c586; }
+    .badge-value { font-size: 0.62rem; background: rgba(5, 150, 105, 0.14); color: var(--ok); border: 1px solid rgba(5, 150, 105, 0.3); padding: 0.08rem 0.38rem; border-radius: 5px; font-weight: 800; }
     .variant-right { text-align: left; direction: ltr; }
     .variant-price { font-weight: 800; font-size: 0.88rem; }
     .variant-day { font-size: 0.7rem; color: var(--muted); direction: ltr; }
@@ -376,10 +366,10 @@
     .info-card h3 { margin: 0 0 0.45rem; font-size: 1rem; font-weight: 800; }
     .info-card p { margin: 0; color: var(--muted); font-size: 0.89rem; line-height: 1.65; }
     .vouch-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; font-size: 0.85rem; }
-    .vouch-stars { color: var(--accent-warm); letter-spacing: 1px; }
+    .vouch-stars { color: #d97706; letter-spacing: 1px; }
 
     /* Drawer */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(25, 23, 22, 0.48); backdrop-filter: blur(5px); display: none; justify-content: flex-end; z-index: 40; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 17, 21, 0.45); backdrop-filter: blur(5px); display: none; justify-content: flex-end; z-index: 40; }
     .drawer-backdrop.open { display: flex; }
     .drawer { width: min(420px, 100vw); height: 100%; background: var(--bg-1); border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 0.82rem; overflow-y: auto; }
     .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; min-height: 90px; }
@@ -411,7 +401,7 @@
 
     @media (max-width: 760px) {
       .gate-card { grid-template-columns: 1fr; }
-      .gate-visual { padding: 1.3rem 1rem 2.2rem; }
+      .gate-visual { padding: 1.3rem 1rem; }
       .orbit-stage { width: 132px; height: 132px; }
       .orbit-node { transform: rotate(var(--angle)) translateY(-56px) rotate(calc(-1 * var(--angle))); }
       .center-emblem { width: 64px; height: 64px; border-radius: 16px; }
@@ -469,10 +459,10 @@
 
         <form class="login-box" id="loginForm">
           <label for="loginUsername" id="labelUsername">Username (ناوی بەکارهێنەر)</label>
-          <input id="loginUsername" type="text" required placeholder="بۆ نموونە: ayman_k" />
+          <input id="loginUsername" type="text" required placeholder="ayman_k" />
 
           <label for="loginDiscord" id="labelDiscord">Discord Tag / ID</label>
-          <input id="loginDiscord" type="text" required placeholder="بۆ نموونە: ayman#0001 یان @ayman" />
+          <input id="loginDiscord" type="text" required placeholder="ayman#0001 / @ayman" />
 
           <div class="login-err" id="loginErr"></div>
           <button class="login-submit" type="submit" id="loginSubmitBtn">Login و چوونە ناو شۆپ</button>
@@ -727,8 +717,8 @@
     const i18n = {
       ku: {
         dir: "rtl", gateTitle: "چوونە ژوورەوە", gateSub: "بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت",
-        labelUsername: "Username (ناوی بەکارهێنەر)", phUsername: "بۆ نموونە: ayman_k",
-        labelDiscord: "Discord Tag / ID", phDiscord: "بۆ نموونە: ayman#0001 یان @ayman",
+        labelUsername: "Username (ناوی بەکارهێنەر)", phUsername: "ayman_k",
+        labelDiscord: "Discord Tag / ID", phDiscord: "ayman#0001 / @ayman",
         loginErr: "تکایە Username و Discord IDـی دروست بنووسە.",
         loginSubmitBtn: "Login و چوونە ناو شۆپ", logoutLabel: "چوونە دەرەوە",
         supportLabel: "پشتگیری دیسکۆرد", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
@@ -762,8 +752,8 @@
       },
       ar: {
         dir: "rtl", gateTitle: "تسجيل الدخول", gateSub: "يجب إنشاء حساب وتسجيل الدخول لطلب المنتجات",
-        labelUsername: "Username (اسم المستخدم)", phUsername: "مثال: ayman_k",
-        labelDiscord: "Discord Tag / ID", phDiscord: "مثال: ayman#0001 أو @ayman",
+        labelUsername: "Username (اسم المستخدم)", phUsername: "ayman_k",
+        labelDiscord: "Discord Tag / ID", phDiscord: "ayman#0001 / @ayman",
         loginErr: "يرجى إدخال Username وDiscord ID بشكل صحيح.",
         loginSubmitBtn: "Login والدخول للمتجر", logoutLabel: "خروج",
         supportLabel: "دعم ديسكورد", cartText: "السلة", backLabel: "المنتجات",
@@ -1106,7 +1096,7 @@
           return 0;
         });
 
-      grid.innerHTML = filtered.map((p, idx) => {
+      grid.innerHTML = filtered.map(p => {
         const unitPrice = getProductPrice(p);
         const qty = selectedQtys[p.id] || 1;
         const activePrice = unitPrice * qty;
@@ -1156,14 +1146,13 @@
 
         const statusHtml = p.status ? `<span class="status-badge">● ${p.status}</span>` : "";
         const safeName = p.name.replace(/'/g, "\\'");
-        const indexNum = String(idx + 1).padStart(2, "0");
 
         return `
           <article class="card">
             <div>
               <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : p.icon}</div>
               <div class="meta-row">
-                <span class="tag">${indexNum} · ${p.cat.toUpperCase()}</span>
+                <span class="tag">${p.cat.toUpperCase()}</span>
                 ${statusHtml}
               </div>
               <div class="title-row">
@@ -1269,7 +1258,7 @@
       if (code === PROMO_CODE) {
         if (isPromoExpired()) {
           promoApplied = false;
-          msg.style.color = "#b9382f";
+          msg.style.color = "#dc2626";
           msg.textContent = t.promoExpired;
         } else {
           promoApplied = true;
@@ -1278,7 +1267,7 @@
         }
       } else {
         promoApplied = false;
-        msg.style.color = "#b9382f";
+        msg.style.color = "#dc2626";
         msg.textContent = t.promoBad;
       }
       renderProducts();
