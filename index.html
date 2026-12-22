@@ -6,17 +6,17 @@
   <title>Azmar shop</title>
   <style>
     :root {
-      --bg-0: #020308;
-      --bg-1: #060916;
-      --card: rgba(9, 13, 28, 0.84);
-      --card-2: #141c38;
+      --bg-0: #03020a;
+      --bg-1: #09051c;
+      --card: rgba(12, 10, 34, 0.86);
+      --card-2: #191544;
       --text: #f8fafc;
-      --muted: #9fb0d8;
+      --muted: #b8b2df;
       --cyan: #38bdf8;
-      --violet: #6366f1;
-      --pink: #06b6d4;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
       --accent-2: #22c55e;
-      --border: rgba(56, 189, 248, 0.22);
+      --border: rgba(139, 92, 246, 0.34);
     }
 
     * { box-sizing: border-box; scroll-behavior: smooth; }
@@ -28,50 +28,193 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(14, 165, 233, 0.16), transparent 62%),
-        radial-gradient(ellipse 70% 50% at 85% 90%, rgba(99, 102, 241, 0.13), transparent 60%),
-        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 68%, #010205 100%);
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(124, 58, 237, 0.34), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 88% 68%, rgba(192, 38, 211, 0.2), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 70%, #010105 100%);
       position: relative;
     }
 
-    /* Subtle dark vignette + scanline texture */
-    .vignette-layer {
+    /* Login Gate Screen */
+    .gate-screen {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem;
       background:
-        radial-gradient(circle at 50% 42%, transparent 32%, rgba(0, 0, 0, 0.72) 100%),
-        repeating-linear-gradient(
-          to bottom,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 4px
-        );
+        radial-gradient(circle at 50% 18%, rgba(124, 58, 237, 0.42), transparent 55%),
+        radial-gradient(circle at 86% 72%, rgba(190, 24, 93, 0.24), transparent 52%),
+        linear-gradient(180deg, #0b0524 0%, #04020d 72%, #020107 100%);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
-
-    #waveCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    .gate-screen.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
       pointer-events: none;
-      z-index: 0;
     }
 
-    header, section, footer, .drawer-backdrop {
+    .gate-card {
+      width: min(440px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.95rem;
+    }
+
+    /* Orbiting emblem (pure CSS animation, no GIF) */
+    .orbit-stage {
       position: relative;
-      z-index: 1;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.25rem;
     }
 
+    .orbit-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(196, 181, 253, 0.35);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .orbit-arc {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #a855f7;
+      border-right-color: #38bdf8;
+      filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.7));
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .orbit-spinner {
+      position: absolute;
+      inset: 0;
+      animation: spinSlow 18s linear infinite;
+    }
+
+    .orbit-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 38px;
+      height: 38px;
+      margin: -19px;
+      border-radius: 12px;
+      background: rgba(20, 14, 52, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transform: rotate(var(--angle)) translateY(-106px) rotate(calc(-1 * var(--angle)));
+    }
+    .orbit-node span {
+      display: inline-block;
+      animation: counterSpin 18s linear infinite;
+    }
+
+    .center-emblem {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #6d28d9, #4338ca 55%, #0284c7);
+      border: 2px solid rgba(216, 180, 254, 0.65);
+      box-shadow: 0 0 38px rgba(139, 92, 246, 0.68), inset 0 0 18px rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    .center-emblem strong { font-size: 2rem; line-height: 1; }
+    .center-emblem small { font-size: 0.68rem; opacity: 0.9; margin-top: 0.2rem; }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes counterSpin { to { transform: rotate(-360deg); } }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .gate-badge {
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      font-weight: 800;
+      color: #e9d5ff;
+    }
+    .gate-title {
+      margin: 0;
+      font-size: 2.25rem;
+      font-weight: 900;
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
+    }
+    .gate-divider {
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #a855f7, #38bdf8, transparent);
+    }
+    .gate-sub { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    .lang-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      margin-top: 0.25rem;
+    }
+
+    .lang-row-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.78rem 1rem;
+      border-radius: 16px;
+      background: rgba(16, 12, 42, 0.82);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .lang-row-btn:hover {
+      transform: translateY(-2px);
+      border-color: #c084fc;
+      background: rgba(109, 40, 217, 0.26);
+    }
+    .lang-tag {
+      width: 44px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      font-size: 0.85rem;
+      font-weight: 900;
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
+    }
+
+    /* Main Shop Layout */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(3, 5, 13, 0.84);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+      background: rgba(6, 4, 18, 0.84);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.24);
       padding: 0.9rem 1.4rem;
       display: flex;
       align-items: center;
@@ -81,9 +224,9 @@
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.28);
       border-radius: 999px;
       padding: 0.5rem 1rem;
       font-size: 0.92rem;
@@ -93,9 +236,8 @@
       align-items: center;
       gap: 0.45rem;
       text-decoration: none;
-      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .pill-btn:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); }
+    .pill-btn:hover { background: rgba(139, 92, 246, 0.2); border-color: var(--cyan); }
 
     .logo-az {
       display: inline-flex;
@@ -103,20 +245,17 @@
       gap: 0.35rem;
       font-weight: 900;
       font-size: 1.35rem;
-      letter-spacing: 0.6px;
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
     }
     .logo-az span {
       font-size: 0.82rem;
       padding: 0.14rem 0.45rem;
       border-radius: 8px;
-      border: 1.5px solid rgba(56, 189, 248, 0.75);
-      color: #e0f2fe;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+      border: 1.5px solid rgba(167, 139, 250, 0.85);
+      color: #ede9fe;
     }
 
     .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .cart-pill { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #030712; border: none; font-weight: 900; }
+    .cart-pill { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #050712; border: none; font-weight: 900; }
 
     .hero {
       min-height: calc(100vh - 74px);
@@ -128,43 +267,35 @@
       padding: 3rem 1.25rem;
       gap: 1.15rem;
     }
-
     .hero-sub-badge {
       font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 1.2px;
-      color: #e0f2fe;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #ede9fe;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.45);
       padding: 0.34rem 0.95rem;
       border-radius: 999px;
-      box-shadow: 0 0 24px rgba(14, 165, 233, 0.2);
     }
-
     .hero h1 {
       margin: 0;
       max-width: 790px;
       font-size: clamp(2.1rem, 5.2vw, 4.1rem);
       line-height: 1.18;
       font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 0 28px rgba(56, 189, 248, 0.28), 0 10px 30px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 0 26px rgba(139, 92, 246, 0.45);
     }
-
     .hero p { margin: 0; max-width: 620px; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.7; }
-
     .cta-ring {
       margin-top: 0.75rem;
       padding: 0.42rem;
       border-radius: 22px;
-      border: 1.5px solid rgba(56, 189, 248, 0.36);
-      background: rgba(7, 11, 24, 0.82);
-      box-shadow: 0 0 34px rgba(14, 165, 233, 0.22);
+      border: 1.5px solid rgba(167, 139, 250, 0.45);
+      background: rgba(14, 10, 36, 0.78);
     }
-
     .cta-btn {
-      background: linear-gradient(135deg, #f8fafc, #bae6fd);
-      color: #040816;
+      background: linear-gradient(135deg, #ffffff, #ede9fe);
+      color: #08051a;
       border: none;
       border-radius: 16px;
       padding: 0.95rem 2.3rem;
@@ -175,18 +306,16 @@
 
     .shop-section { max-width: 1140px; margin: 0 auto 4rem; padding: 0 1.25rem; }
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
-    .toolbar h2 { margin: 0; font-size: 1.5rem; text-shadow: 0 0 16px rgba(56, 189, 248, 0.3); }
+    .toolbar h2 { margin: 0; font-size: 1.5rem; }
     .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
     input, select, button { font-family: inherit; border-radius: 12px; border: 1px solid var(--border); padding: 0.62rem 0.95rem; font-size: 0.95rem; }
-    input, select { background: rgba(7, 11, 24, 0.95); color: var(--text); outline: none; }
+    input, select { background: rgba(12, 10, 34, 0.95); color: var(--text); outline: none; }
     button { cursor: pointer; font-weight: 700; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.25rem; }
-
     .card {
       background: var(--card);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.15rem;
@@ -194,10 +323,9 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.9rem;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.16); }
-
+    .card:hover { transform: translateY(-5px); border-color: var(--cyan); }
     .thumb {
       height: 135px;
       border-radius: 14px;
@@ -205,19 +333,17 @@
       display: grid;
       place-items: center;
       font-size: 2.2rem;
-      background: linear-gradient(135deg, var(--card-2), #040712);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, var(--card-2), #070515);
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
-
     .tag {
       display: inline-block;
       margin-top: 0.7rem;
       font-size: 0.74rem;
       font-weight: 800;
-      color: #e0f2fe;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #ede9fe;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.4);
       padding: 0.2rem 0.58rem;
       border-radius: 999px;
     }
@@ -226,11 +352,11 @@
     .row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
     .price { font-weight: 800; font-size: 1.15rem; color: var(--accent-2); direction: ltr; }
     .stock-ok { font-size: 0.8rem; color: #4ade80; font-weight: 700; }
-    .add-btn { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; border: none; }
+    .add-btn { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: none; }
 
     .variant-box {
-      background: rgba(3, 6, 15, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(6, 4, 18, 0.88);
+      border: 1px solid rgba(167, 139, 250, 0.25);
       border-radius: 14px;
       padding: 0.75rem;
       display: flex;
@@ -246,10 +372,10 @@
       padding: 0.55rem 0.65rem;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 52, 0.68);
+      background: rgba(25, 21, 68, 0.65);
       cursor: pointer;
     }
-    .variant-opt.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); }
+    .variant-opt.active { border-color: var(--cyan); background: rgba(139, 92, 246, 0.24); }
     .variant-left { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 700; }
     .badge-popular { font-size: 0.66rem; background: #eab308; color: #1a1100; padding: 0.1rem 0.4rem; border-radius: 6px; font-weight: 900; }
     .variant-right { text-align: left; direction: ltr; }
@@ -263,19 +389,19 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
       padding: 0.35rem 0.6rem;
-      background: rgba(7, 11, 24, 0.9);
+      background: rgba(12, 10, 34, 0.9);
       font-size: 0.86rem;
     }
     .qty-controls { display: flex; align-items: center; gap: 0.5rem; direction: ltr; }
     .qty-btn { padding: 0.2rem 0.55rem; border-radius: 8px; background: var(--card-2); color: #fff; }
 
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 4, 10, 0.82); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(3, 2, 10, 0.82); backdrop-filter: blur(6px);
       display: none; justify-content: flex-end; z-index: 40;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(410px, 100vw); height: 100%; background: #070b1a;
+      width: min(410px, 100vw); height: 100%; background: #0b0820;
       border-left: 1px solid var(--border); padding: 1.3rem; display: flex; flex-direction: column; gap: 1rem;
     }
     .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem; }
@@ -296,15 +422,57 @@
       text-align: center; color: var(--muted); padding: 2rem 1rem 3rem;
       border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; align-items: center;
     }
-    .admin-link { background: rgba(56, 189, 248, 0.14); color: #e0f2fe; }
+    .admin-link { background: rgba(139, 92, 246, 0.2); color: #ede9fe; }
   </style>
 </head>
 <body>
-  <canvas id="waveCanvas" aria-hidden="true"></canvas>
-  <div class="vignette-layer" aria-hidden="true"></div>
+  <!-- Login / Language Gate Screen -->
+  <div class="gate-screen" id="gateScreen">
+    <div class="gate-card">
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <div class="orbit-arc"></div>
+        <div class="orbit-spinner">
+          <div class="orbit-node" style="--angle:0deg;"><span>⚡</span></div>
+          <div class="orbit-node" style="--angle:60deg;"><span>🛡️</span></div>
+          <div class="orbit-node" style="--angle:120deg;"><span>🎯</span></div>
+          <div class="orbit-node" style="--angle:180deg;"><span>⚙️</span></div>
+          <div class="orbit-node" style="--angle:240deg;"><span>🚀</span></div>
+          <div class="orbit-node" style="--angle:300deg;"><span>🪪</span></div>
+        </div>
+        <div class="center-emblem">
+          <strong>AZ</strong>
+          <small>SHOP</small>
+        </div>
+      </div>
+
+      <div class="gate-badge">F H D</div>
+      <h1 class="gate-title" id="gateTitle">بەخێربێیت</h1>
+      <div class="gate-divider"></div>
+      <p class="gate-sub" id="gateSub">زمانەکەت هەڵبژێرە بۆ چوونە ناو سێرڤەر</p>
+
+      <div class="lang-list">
+        <button class="lang-row-btn" type="button" onclick="enterShop('ku')">
+          <span class="lang-tag">KU</span>
+          <span>کوردی</span>
+          <span>›</span>
+        </button>
+        <button class="lang-row-btn" type="button" onclick="enterShop('ar')">
+          <span class="lang-tag">AR</span>
+          <span>العربية</span>
+          <span>›</span>
+        </button>
+        <button class="lang-row-btn" type="button" onclick="enterShop('en')">
+          <span class="lang-tag">EN</span>
+          <span>English</span>
+          <span>›</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <header>
-    <button class="pill-btn" id="langBtn">🌐 <span id="langLabel">کوردی</span></button>
+    <button class="pill-btn" id="openGateBtn">🔐 <span id="gateBtnLabel">شاشەی چوونەوە</span></button>
     <div class="logo-az" aria-label="Azmar shop">AZ <span>SHOP</span></div>
     <div class="header-actions">
       <button class="pill-btn cart-pill" id="openCartBtn">
@@ -376,76 +544,6 @@
   </footer>
 
   <script>
-    // Obsidian Cyber-Wave background
-    (() => {
-      const canvas = document.getElementById("waveCanvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, t = 0, dust = [];
-      let mouseX = 0.5;
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        dust = Array.from({ length: Math.min(55, Math.floor(w / 28)) }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 0.7 + Math.random() * 1.4,
-          vy: -0.15 - Math.random() * 0.25,
-          a: 0.14 + Math.random() * 0.28
-        }));
-      }
-
-      function drawRibbon(baseY, amp, freq, speed, color, width) {
-        ctx.beginPath();
-        for (let x = 0; x <= w + 24; x += 24) {
-          const norm = x / w;
-          const pull = Math.exp(-Math.pow((norm - mouseX) * 3.2, 2)) * 22;
-          const y =
-            baseY +
-            Math.sin(x * freq + t * speed) * amp +
-            Math.cos(x * freq * 0.5 - t * speed * 0.7) * (amp * 0.45) -
-            pull;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = color;
-        ctx.lineWidth = width;
-        ctx.stroke();
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-
-        for (const p of dust) {
-          p.y += p.vy;
-          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(125, 211, 252, ${p.a})`;
-          ctx.fill();
-        }
-
-        drawRibbon(h * 0.56, 38, 0.0042, 0.012, "rgba(56, 189, 248, 0.22)", 1.6);
-        drawRibbon(h * 0.62, 48, 0.0031, -0.009, "rgba(99, 102, 241, 0.18)", 1.4);
-        drawRibbon(h * 0.68, 30, 0.0055, 0.015, "rgba(14, 165, 233, 0.12)", 1.1);
-
-        t += 1;
-        requestAnimationFrame(tick);
-      }
-
-      window.addEventListener("pointermove", (e) => {
-        mouseX = e.clientX / Math.max(1, window.innerWidth);
-      }, { passive: true });
-      window.addEventListener("resize", resize);
-      resize();
-      tick();
-    })();
-
     const TICKET_CHANNEL_ID = "1584282197630914732";
     const DISCORD_SERVER_ID = "ID_ی_سێرڤەرەکەت_لێرە_دابنێ";
     const ADMIN_PASS = "ayman@2009";
@@ -506,7 +604,8 @@
 
     const i18n = {
       ku: {
-        dir: "rtl", langLabel: "کوردی", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
+        dir: "rtl", gateTitle: "بەخێربێیت", gateSub: "زمانەکەت هەڵبژێرە بۆ چوونە ناو سێرڤەر",
+        gateBtnLabel: "شاشەی چوونەوە", cartText: "سەبەتە", backLabel: "بەرهەمەکان",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر، خێرا و ئاسان.",
         seeProductsBtn: "بەرهەمەکان ببینە", sectionHeading: "Azmar shop — پاکێجەکان",
@@ -515,8 +614,20 @@
         checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "Add to cart",
         removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە."
       },
+      ar: {
+        dir: "rtl", gateTitle: "أهلاً بك", gateSub: "اختر لغتك للدخول إلى السيرفر",
+        gateBtnLabel: "شاشة الدخول", cartText: "السلة", backLabel: "المنتجات",
+        heroTitle: "جميع خدماتك الرقمية في مكان واحد",
+        heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد بسرعة وسهولة.",
+        seeProductsBtn: "عرض المنتجات", sectionHeading: "Azmar shop — الباقات",
+        searchPlaceholder: "ابحث في الخدمات...", allCats: "جميع الأقسام",
+        drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق", totalLabel: "المجموع:",
+        checkoutBtn: "إتمام الطلب في Ticket", addBtn: "Add to cart",
+        removeBtn: "حذف", emptyCart: "سلتك فارغة."
+      },
       en: {
-        dir: "ltr", langLabel: "English", cartText: "Cart", backLabel: "Products",
+        dir: "ltr", gateTitle: "Welcome", gateSub: "Choose your language to enter the server",
+        gateBtnLabel: "Login Gate", cartText: "Cart", backLabel: "Products",
         heroTitle: "All Your Digital Services in One Place",
         heroDesc: "Memberships, server boosts, spoofers and more — fast and easy.",
         seeProductsBtn: "See Products", sectionHeading: "Azmar shop — Packages",
@@ -536,6 +647,13 @@
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     const adminPanel = document.getElementById("adminPanel");
     const adminList = document.getElementById("adminList");
+    const gateScreen = document.getElementById("gateScreen");
+
+    function enterShop(chosenLang) {
+      lang = chosenLang;
+      applyLang();
+      gateScreen.classList.add("hidden");
+    }
 
     function getProductPrice(p) {
       if (!p.variants) return Number(p.price) || 0;
@@ -548,7 +666,9 @@
       const t = i18n[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
-      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("gateTitle").textContent = t.gateTitle;
+      document.getElementById("gateSub").textContent = t.gateSub;
+      document.getElementById("gateBtnLabel").textContent = t.gateBtnLabel;
       document.getElementById("cartText").textContent = t.cartText;
       document.getElementById("backLabel").textContent = t.backLabel;
       document.getElementById("heroTitle").textContent = t.heroTitle;
@@ -739,7 +859,7 @@
       } catch (_) {}
     }
 
-    document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "ku" ? "en" : "ku"; applyLang(); });
+    document.getElementById("openGateBtn").addEventListener("click", () => gateScreen.classList.remove("hidden"));
     document.getElementById("seeProductsBtn").addEventListener("click", () => document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" }));
 
     document.getElementById("toggleAdminBtn").addEventListener("click", () => {
