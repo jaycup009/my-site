@@ -3,708 +3,531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AZMAR // Digital Vault</title>
+  <title>AZMAR — ATELIER</title>
   <style>
     :root {
-      --bg: #03040a;
-      --bg-grid: rgba(0, 242, 254, 0.045);
-      --glass: rgba(14, 18, 34, 0.62);
-      --glass-strong: rgba(14, 18, 34, 0.85);
-      --glass-hover: rgba(22, 29, 54, 0.82);
-      --ink: #f8fafc;
-      --muted: #8b9bb4;
-      --cyan: #00f2fe;
-      --purple: #a855f7;
-      --emerald: #10b981;
-      --rose: #f43f5e;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(0, 242, 254, 0.4);
-      --input-bg: rgba(6, 9, 19, 0.78);
-      --radius: 22px;
-      --radius-sm: 14px;
+      --bg: #080808;
+      --surface: #0f0f0f;
+      --surface-2: #141414;
+      --ink: #f4f4f0;
+      --muted: #8a8a85;
+      --gold: #d4af37;
+      --emerald: #34d399;
+      --rose: #f87171;
+      --line: #242424;
+      --line-strong: #3a3a3a;
+      --input-bg: #0a0a0a;
     }
 
     body.theme-light {
-      --bg: #eef2ff;
-      --bg-grid: rgba(99, 102, 241, 0.07);
-      --glass: rgba(255, 255, 255, 0.78);
-      --glass-strong: rgba(255, 255, 255, 0.94);
-      --glass-hover: rgba(255, 255, 255, 0.98);
-      --ink: #0f172a;
-      --muted: #475569;
-      --cyan: #0284c7;
-      --purple: #7c3aed;
-      --emerald: #059669;
-      --rose: #e11d48;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-glow: rgba(2, 132, 199, 0.45);
-      --input-bg: rgba(241, 245, 249, 0.95);
+      --bg: #f4f3ee;
+      --surface: #faf9f5;
+      --surface-2: #ecebe4;
+      --ink: #111111;
+      --muted: #5c5c58;
+      --gold: #9a7412;
+      --emerald: #047857;
+      --rose: #b91c1c;
+      --line: #d6d4cc;
+      --line-strong: #b0aea5;
+      --input-bg: #ffffff;
     }
 
     * { box-sizing: border-box; scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(0, 242, 254, 0.14), transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.1), transparent 45%),
-        linear-gradient(var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-      background-attachment: fixed;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* ============ LOGIN GATE (Centered Glass Vault) ============ */
+    /* ============ LOGIN (Brutalist Fullscreen Terminal) ============ */
     .gate-screen {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 300;
+      background: var(--bg);
       display: grid;
       place-items: center;
       padding: 1.5rem;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(168, 85, 247, 0.25), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(0, 242, 254, 0.22), transparent 45%),
-        rgba(3, 4, 10, 0.92);
-      backdrop-filter: blur(22px);
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      border: 12px solid var(--surface-2);
     }
-    .gate-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gate-screen.hidden { display: none; }
 
-    .gate-card {
-      width: min(440px, 100%);
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-      border-top: 1px solid rgba(0, 242, 254, 0.45);
-      border-radius: 28px;
-      padding: 2.3rem 2rem;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(0, 242, 254, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      position: relative;
-      overflow: hidden;
+    .gate-box {
+      width: min(520px, 100%);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 3rem 2.5rem;
     }
-    .gate-brand {
+    .gate-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .gate-logo {
       font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: 0.14em;
+      font-size: 1.15rem;
+      letter-spacing: 0.25em;
     }
-    .orb {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      box-shadow: 0 0 18px var(--cyan);
+    .gate-badge {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.2rem 0.55rem;
     }
-    .gate-head { text-align: center; }
-    .gate-title { margin: 0; font-size: 1.55rem; font-weight: 900; }
-    .gate-sub { margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--muted); }
+    .gate-title { margin: 0 0 0.4rem; font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; }
+    .gate-sub { margin: 0 0 1.8rem; color: var(--muted); font-size: 0.88rem; }
 
-    .lang-pills {
+    .lang-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.35rem;
-      background: var(--input-bg);
-      padding: 0.3rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
+      margin-bottom: 1.8rem;
     }
-    .lang-pill {
-      border: none;
+    .lang-strip button {
       background: transparent;
       color: var(--muted);
-      font-weight: 800;
+      border: none;
+      border-inline-end: 1px solid var(--line);
+      padding: 0.65rem;
       font-size: 0.78rem;
-      padding: 0.45rem 0.4rem;
-      border-radius: 999px;
+      font-weight: 800;
       cursor: pointer;
-      transition: 0.2s;
     }
-    .lang-pill.active {
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #03040a;
-    }
+    .lang-strip button:last-child { border-inline-end: none; }
+    .lang-strip button.active { background: var(--ink); color: var(--bg); }
 
-    .login-form { display: flex; flex-direction: column; gap: 0.85rem; }
-    .login-form label { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-bottom: 0.35rem; }
+    .login-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .login-form label { display: block; font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 0.45rem; letter-spacing: 0.08em; }
     .login-form input {
       width: 100%;
       background: var(--input-bg);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.85rem 1rem;
-      font-size: 0.94rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .login-form input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.14);
-    }
+    .login-form input:focus { border-color: var(--gold); }
     .login-submit {
       width: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #03040a;
+      background: var(--gold);
+      color: #080808;
       border: none;
-      border-radius: 14px;
-      padding: 0.95rem;
+      border-radius: 0;
+      padding: 1rem;
       font-weight: 900;
-      font-size: 0.96rem;
-      cursor: pointer;
-      margin-top: 0.25rem;
-      box-shadow: 0 12px 35px rgba(0, 242, 254, 0.22);
-      transition: transform 0.15s, filter 0.15s;
-    }
-    .login-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .login-err { color: var(--rose); font-size: 0.82rem; min-height: 1rem; text-align: center; }
-
-    /* ============ FLOATING TOP NAVBAR ============ */
-    .top-nav-wrap {
-      position: sticky;
-      top: 14px;
-      z-index: 90;
-      padding: 0 1.25rem;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-    .top-nav {
-      background: var(--glass-strong);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.55rem 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    }
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 0.9rem;
       letter-spacing: 0.08em;
-      padding-inline: 0.45rem;
-    }
-    .nav-badge {
-      font-size: 0.62rem;
-      font-weight: 900;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(0, 242, 254, 0.2), rgba(168, 85, 247, 0.2));
-      border: 1px solid rgba(0, 242, 254, 0.35);
-      color: var(--cyan);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    .nav-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      transition: 0.18s;
-    }
-    .nav-link:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-    .mini-lang {
-      display: inline-flex;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.18rem;
-    }
-    .mini-lang button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.28rem 0.58rem;
-      border-radius: 999px;
       cursor: pointer;
+      margin-top: 0.4rem;
     }
-    .mini-lang button.active {
-      background: var(--ink);
-      color: var(--bg);
-    }
-    .icon-pill {
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.42rem 0.82rem;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .icon-pill:hover { border-color: var(--cyan); }
-    .cart-pill {
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #03040a;
-      border: none;
-      border-radius: 999px;
-      padding: 0.46rem 1rem;
-      font-size: 0.8rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .cart-count {
-      background: #03040a;
-      color: var(--cyan);
-      padding: 0.08rem 0.48rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-    }
+    .login-submit:hover { filter: brightness(1.08); }
+    .login-err { color: var(--rose); font-size: 0.8rem; min-height: 1rem; }
 
-    /* ============ MAIN CONTAINER ============ */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 1.8rem 1.25rem 4rem;
-    }
-
-    /* ============ BENTO HERO GRID ============ */
-    .bento-hero {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 1.1rem;
-      margin-bottom: 2.2rem;
-    }
-    @media (max-width: 900px) {
-      .bento-hero { grid-template-columns: 1fr; }
-    }
-    .bento-card {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .bento-main {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 290px;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(0, 242, 254, 0.16), transparent 48%),
-        radial-gradient(circle at 15% 85%, rgba(168, 85, 247, 0.18), transparent 45%),
-        var(--glass);
-    }
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      width: fit-content;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--cyan);
-      background: rgba(0, 242, 254, 0.1);
-      border: 1px solid rgba(0, 242, 254, 0.3);
-      padding: 0.32rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-    .bento-main h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.9rem, 3.6vw, 3rem);
-      line-height: 1.1;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      background: linear-gradient(90deg, var(--ink) 30%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .bento-main p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.65;
-      max-width: 580px;
-    }
-
-    .bento-side {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 1.1rem;
-    }
-    .promo-bento {
-      background:
-        linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(0, 242, 254, 0.12)),
-        var(--glass);
-      border: 1px solid rgba(0, 242, 254, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .promo-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    .promo-code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 900;
-      font-size: 1.05rem;
-      color: var(--cyan);
-      background: var(--input-bg);
-      border: 1px dashed var(--cyan);
-      padding: 0.28rem 0.75rem;
-      border-radius: 10px;
-    }
-    .promo-copy-btn {
-      background: var(--cyan);
-      color: #03040a;
-      border: none;
-      border-radius: 10px;
-      padding: 0.42rem 0.95rem;
-      font-weight: 900;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .stats-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-    .stat-tile {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .stat-tile strong { font-size: 1.15rem; font-weight: 900; color: var(--ink); }
-    .stat-tile strong.live { color: var(--emerald); }
-    .stat-tile span { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
-
-    /* ============ CATEGORY PILLS & SEARCH ============ */
-    .filter-bar {
+    /* ============ TOP TICKER ============ */
+    .ticker {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.55rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.6rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
     }
-    .cat-pills {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .cat-pill {
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 0.52rem 1rem;
-      font-size: 0.82rem;
+    .ticker strong { color: var(--gold); }
+    .ticker-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.22rem 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.18s;
+    }
+    .ticker-btn:hover { background: var(--gold); color: #080808; }
+
+    /* ============ HEADER (Editorial Bar) ============ */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .brand-name { font-weight: 900; font-size: 1.45rem; letter-spacing: 0.2em; }
+    .brand-sub { font-family: ui-monospace, monospace; font-size: 0.7rem; color: var(--gold); }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .ctrl-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ctrl-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .cart-btn {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 0.52rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.5rem;
     }
-    .cat-pill:hover { color: var(--ink); border-color: var(--cyan); }
-    .cat-pill.active {
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #03040a;
-      border-color: transparent;
-      box-shadow: 0 6px 20px rgba(0, 242, 254, 0.22);
+    .cart-btn:hover { background: var(--gold); border-color: var(--gold); color: #080808; }
+
+    /* ============ HERO (Swiss Typography Grid) ============ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      border-bottom: 1px solid var(--line);
     }
-    .search-sort { display: flex; gap: 0.55rem; flex-wrap: wrap; }
-    .search-sort input, .search-sort select {
-      background: var(--glass);
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-left {
+      padding: 3.5rem 2rem;
+      border-inline-end: 1px solid var(--line);
+    }
+    .hero-kicker {
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-left h1 {
+      margin: 0 0 1.1rem;
+      font-size: clamp(2rem, 4.2vw, 3.6rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .hero-left p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 580px;
+      line-height: 1.7;
+    }
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .kpi-cell {
+      padding: 1.8rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      border-inline-end: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-cell:nth-child(2n) { border-inline-end: none; }
+    .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .kpi-val { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 900; }
+    .kpi-val.live { color: var(--emerald); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ============ FILTER STRIP ============ */
+    .filter-strip {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+    .cat-list {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-inline-end: 1px solid var(--line);
+      padding: 1rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cat-btn:hover { color: var(--ink); background: var(--surface-2); }
+    .cat-btn.active { background: var(--gold); color: #080808; }
+
+    .search-group {
+      display: flex;
+      align-items: stretch;
+      border-inline-start: 1px solid var(--line);
+    }
+    .search-group input, .search-group select {
+      background: transparent;
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.55rem 1.1rem;
+      border: none;
+      border-inline-start: 1px solid var(--line);
+      padding: 0.9rem 1.1rem;
       font-size: 0.84rem;
       outline: none;
     }
-    .search-sort input:focus, .search-sort select:focus { border-color: var(--cyan); }
+    .search-group input:first-child { border-inline-start: none; min-width: 220px; }
 
-    /* ============ PRODUCT CARDS (Cyber Glass) ============ */
-    .grid {
+    /* ============ PRODUCTS (Bordered Editorial Grid) ============ */
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      border-bottom: 1px solid var(--line);
     }
     .card {
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
+      border-inline-end: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: background 0.2s;
     }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-glow);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 25px rgba(0, 242, 254, 0.1);
-    }
-    .card-media {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #080b16;
-      overflow: hidden;
-    }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .card:hover .card-media img { transform: scale(1.06); }
-    .media-placeholder { width: 100%; height: 100%; display: grid; place-items: center; font-size: 2.5rem; }
-    .media-badges {
-      position: absolute;
-      top: 12px;
-      inset-inline-start: 12px;
-      inset-inline-end: 12px;
+    .card:hover { background: var(--surface); }
+
+    .card-top-bar {
       display: flex;
       justify-content: space-between;
-      gap: 0.4rem;
-    }
-    .badge-cat {
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(3, 4, 10, 0.78);
-      color: var(--cyan);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(0, 242, 254, 0.35);
-    }
-    .badge-status {
-      font-size: 0.65rem;
-      font-weight: 900;
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
-      color: #34d399;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .card-body { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.85rem; flex: 1; }
-    .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-    .title { margin: 0; font-size: 1.08rem; font-weight: 900; line-height: 1.3; }
-    .copy-name-btn {
-      background: var(--input-bg);
+      align-items: center;
+      padding: 0.7rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.22rem 0.55rem;
-      font-size: 0.68rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
     }
-    .copy-name-btn:hover { color: var(--cyan); border-color: var(--cyan); }
-    .desc { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
+    .status-tag { color: var(--emerald); font-weight: 800; }
+
+    .card-media {
+      aspect-ratio: 16 / 9;
+      background: #050505;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(15%); transition: filter 0.3s, transform 0.3s; }
+    .card:hover .card-media img { filter: grayscale(0%); transform: scale(1.03); }
+    .media-placeholder { width: 100%; height: 100%; display: grid; place-items: center; font-size: 2.4rem; }
+
+    .card-body {
+      padding: 1.35rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      flex: 1;
+    }
+    .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .title { margin: 0; font-size: 1.12rem; font-weight: 900; }
+    .copy-name-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      padding: 0.2rem 0.5rem;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .copy-name-btn:hover { color: var(--gold); border-color: var(--gold); }
+    .desc { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
 
     .variant-box {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.38rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
     }
-    .variant-label { font-size: 0.64rem; color: var(--cyan); font-weight: 800; letter-spacing: 0.08em; }
+    .variant-label {
+      padding: 0.45rem 0.7rem;
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, monospace;
+      font-size: 0.64rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
     .variant-opt {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.48rem 0.65rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--glass);
+      align-items: center;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--line);
       cursor: pointer;
-      transition: 0.15s;
+      font-size: 0.82rem;
     }
-    .variant-opt.active { border-color: var(--cyan); background: rgba(0, 242, 254, 0.08); }
-    .variant-left { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; }
-    .badge-popular { font-size: 0.58rem; background: var(--purple); color: #fff; padding: 0.1rem 0.42rem; border-radius: 999px; }
-    .badge-value { font-size: 0.58rem; background: rgba(16, 185, 129, 0.2); color: var(--emerald); padding: 0.1rem 0.42rem; border-radius: 999px; }
-    .variant-right { text-align: left; direction: ltr; }
-    .variant-price { font-weight: 900; font-size: 0.85rem; }
-    .variant-day { font-size: 0.66rem; color: var(--muted); }
+    .variant-opt:last-child { border-bottom: none; }
+    .variant-opt.active { background: var(--surface-2); color: var(--gold); font-weight: 800; }
 
-    .qty-box {
+    .qty-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.36rem 0.7rem;
-      background: var(--input-bg);
+      align-items: center;
+      border: 1px solid var(--line);
+      padding: 0.4rem 0.7rem;
       font-size: 0.8rem;
       color: var(--muted);
     }
-    .qty-controls { display: flex; align-items: center; gap: 0.5rem; direction: ltr; color: var(--ink); }
+    .qty-controls { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); direction: ltr; }
     .qty-btn {
-      background: var(--glass);
+      background: var(--surface-2);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.16rem 0.55rem;
+      border: 1px solid var(--line-strong);
+      width: 26px;
+      height: 26px;
       cursor: pointer;
       font-weight: 900;
     }
-    .qty-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 
     .card-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.6rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border);
-      margin-top: auto;
     }
-    .price { font-weight: 900; font-size: 1.25rem; direction: ltr; color: var(--ink); }
-    .promo-price { font-size: 0.72rem; color: var(--emerald); font-weight: 800; direction: ltr; }
+    .price { font-family: ui-monospace, monospace; font-size: 1.35rem; font-weight: 900; direction: ltr; }
+    .promo-price { font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--emerald); direction: ltr; }
     .add-btn {
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #03040a;
-      border: none;
-      border-radius: 999px;
-      padding: 0.65rem 1.25rem;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 0.7rem 1.25rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      font-size: 0.82rem;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      transition: transform 0.15s, filter 0.15s;
     }
-    .add-btn:hover { transform: scale(1.04); filter: brightness(1.08); }
+    .add-btn:hover { background: var(--gold); border-color: var(--gold); color: #080808; }
 
-    /* ============ INFO & VOUCHES ============ */
-    .section-block { margin-top: 3rem; }
-    .section-title { font-size: 1.4rem; font-weight: 900; margin: 0 0 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
-    .section-title::before { content: ""; width: 8px; height: 22px; border-radius: 999px; background: linear-gradient(180deg, var(--cyan), var(--purple)); }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
-    .info-card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.35rem;
+    /* ============ INFO SECTIONS ============ */
+    .section-band {
+      border-bottom: 1px solid var(--line);
     }
-    .info-card h3 { margin: 0 0 0.45rem; font-size: 0.98rem; font-weight: 800; }
-    .info-card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
-    .vouch-top { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.86rem; }
-    .vouch-stars { color: var(--cyan); letter-spacing: 0.08em; }
+    .band-header {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+    }
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .band-cell {
+      padding: 1.8rem 1.5rem;
+      border-inline-end: 1px solid var(--line);
+    }
+    .band-cell:last-child { border-inline-end: none; }
+    .band-cell h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    .band-cell p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
+    .stars { color: var(--gold); letter-spacing: 0.1em; }
 
     /* ============ ADMIN PANEL ============ */
     .admin-panel {
-      margin-top: 2.5rem;
-      background: var(--glass-strong);
-      border: 1px solid rgba(0, 242, 254, 0.35);
-      border-radius: 24px;
-      padding: 1.5rem;
       display: none;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 2rem 1.5rem;
     }
     .admin-panel.open { display: block; }
     .admin-row {
       display: grid;
       grid-template-columns: 1fr 120px auto;
-      gap: 0.6rem;
+      gap: 0.8rem;
       align-items: center;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
     }
     .admin-row input {
       background: var(--input-bg);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--line-strong);
       padding: 0.45rem 0.7rem;
     }
-    .admin-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
-    .save-btn { background: var(--emerald); color: #03150e; border: none; border-radius: 999px; padding: 0.65rem 1.2rem; font-weight: 900; cursor: pointer; }
-    .reset-btn { background: var(--input-bg); color: var(--ink); border: 1px solid var(--border); border-radius: 999px; padding: 0.65rem 1.2rem; font-weight: 700; cursor: pointer; }
+    .admin-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+
+    /* ============ FOOTER ============ */
+    footer {
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
 
     /* ============ CART DRAWER ============ */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 10, 0.72);
-      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       justify-content: flex-end;
-      z-index: 150;
+      z-index: 250;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(430px, 100vw);
+      width: min(440px, 100vw);
       height: 100%;
-      background: var(--glass-strong);
-      border-inline-start: 1px solid rgba(0, 242, 254, 0.25);
-      padding: 1.4rem;
+      background: var(--surface);
+      border-inline-start: 1px solid var(--line-strong);
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 1rem;
       overflow-y: auto;
     }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
-    .cart-items { flex: 1; display: flex; flex-direction: column; gap: 0.65rem; min-height: 90px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .cart-items { flex: 1; display: flex; flex-direction: column; gap: 0.6rem; }
     .cart-item {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
       padding: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
     }
     .cart-item button {
-      background: rgba(244, 63, 94, 0.14);
+      background: transparent;
       color: var(--rose);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      border-radius: 8px;
-      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--rose);
+      padding: 0.25rem 0.6rem;
       cursor: pointer;
-      font-weight: 700;
     }
     .promo-row { display: flex; gap: 0.5rem; }
     .promo-row input {
@@ -712,109 +535,56 @@
       text-transform: uppercase;
       background: var(--input-bg);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.58rem 1rem;
-      outline: none;
+      border: 1px solid var(--line-strong);
+      padding: 0.6rem 0.85rem;
     }
-    .promo-row button {
-      background: var(--ink);
-      color: var(--bg);
-      border: none;
-      border-radius: 999px;
-      padding: 0.58rem 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .promo-msg { font-size: 0.8rem; color: var(--emerald); min-height: 1rem; }
-    .summary-box { border-top: 1px solid var(--border); padding-top: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; }
     .checkout-btn {
       width: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      color: #03040a;
+      background: var(--gold);
+      color: #080808;
       border: none;
-      border-radius: 999px;
-      padding: 0.92rem;
+      padding: 0.95rem;
       font-weight: 900;
-      font-size: 0.94rem;
       cursor: pointer;
     }
-    .orders-box { border-top: 1px solid var(--border); padding-top: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
-    .orders-box h3 { margin: 0; font-size: 0.92rem; }
+    .orders-box { border-top: 1px solid var(--line); padding-top: 1rem; }
     .order-card {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.65rem 0.78rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 0.65rem 0.8rem;
       font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-    }
-    .copy-mini {
-      background: var(--glass);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.28rem 0.65rem;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    footer {
-      margin-top: 3.5rem;
-      padding: 1.4rem 1.6rem;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-    .stats-bar { display: inline-flex; align-items: center; gap: 0.65rem; }
-    .admin-link {
-      background: var(--input-bg);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 242, 254, 0.35);
-      border-radius: 999px;
-      padding: 0.45rem 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
+      margin-bottom: 0.5rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- Login Vault Gate -->
+  <!-- Login Terminal -->
   <div class="gate-screen" id="gateScreen">
-    <div class="gate-card">
-      <div class="gate-brand">
-        <span class="orb"></span>
-        <span>AZMAR VAULT</span>
+    <div class="gate-box">
+      <div class="gate-top">
+        <span class="gate-logo">AZMAR</span>
+        <span class="gate-badge">ATELIER V4</span>
       </div>
-      <div class="gate-head">
-        <h1 class="gate-title" id="gateTitle">چوونە ژوورەوە</h1>
-        <p class="gate-sub" id="gateSub">بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت</p>
-      </div>
+      <h1 class="gate-title" id="gateTitle">چوونە ژوورەوە</h1>
+      <p class="gate-sub" id="gateSub">بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت</p>
 
-      <div class="lang-pills">
-        <button class="lang-pill active" type="button" id="langKuBtn" onclick="setLang('ku')">کوردی</button>
-        <button class="lang-pill" type="button" id="langArBtn" onclick="setLang('ar')">العربية</button>
-        <button class="lang-pill" type="button" id="langEnBtn" onclick="setLang('en')">English</button>
+      <div class="lang-strip">
+        <button type="button" id="langKuBtn" class="active" onclick="setLang('ku')">کوردی</button>
+        <button type="button" id="langArBtn" onclick="setLang('ar')">العربية</button>
+        <button type="button" id="langEnBtn" onclick="setLang('en')">English</button>
       </div>
 
       <form class="login-form" id="loginForm">
         <div>
-          <label for="loginUsername" id="labelUsername">Username (ناوی بەکارهێنەر)</label>
+          <label for="loginUsername" id="labelUsername">USERNAME</label>
           <input id="loginUsername" type="text" required placeholder="ayman_k" />
         </div>
         <div>
-          <label for="loginDiscord" id="labelDiscord">Discord Tag / ID</label>
+          <label for="loginDiscord" id="labelDiscord">DISCORD TAG / ID</label>
           <input id="loginDiscord" type="text" required placeholder="ayman#0001 / @ayman" />
         </div>
         <div class="login-err" id="loginErr"></div>
@@ -823,196 +593,167 @@
     </div>
   </div>
 
-  <!-- Floating Top Navbar -->
-  <div class="top-nav-wrap">
-    <nav class="top-nav">
-      <div class="nav-brand">
-        <span class="orb"></span>
-        <span>AZMAR</span>
-        <span class="nav-badge">V3</span>
-      </div>
-
-      <div class="nav-links">
-        <a class="nav-link" href="#productsSection" id="navProducts">پاکێجەکان</a>
-        <a class="nav-link" href="#vouchesSection" id="linkVouchesLabel">بۆچوونەکان</a>
-        <a class="nav-link" href="#faqSection" id="linkFaqLabel">پرسیار و مەرج</a>
-        <a class="nav-link" href="https://discord.gg/ZNvRt8DTbr" target="_blank" rel="noopener" id="supportLabel">دیسکۆرد ↗</a>
-      </div>
-
-      <div class="nav-actions">
-        <div class="mini-lang">
-          <button type="button" id="sideLangKuBtn" class="active" onclick="setLang('ku')">KU</button>
-          <button type="button" id="sideLangArBtn" onclick="setLang('ar')">AR</button>
-          <button type="button" id="sideLangEnBtn" onclick="setLang('en')">EN</button>
-        </div>
-        <button class="icon-pill" id="themeToggleBtn" type="button">☀️</button>
-        <button class="icon-pill" id="accountBtn" type="button">👤 <span id="accountLabel">Login</span></button>
-        <button class="icon-pill" id="logoutBtn" type="button" style="display:none;">🚪</button>
-        <button class="cart-pill" id="openCartBtn" type="button">
-          <span id="cartText">سەبەتە</span>
-          <span class="cart-count" id="cartCount">0</span>
-        </button>
-      </div>
-    </nav>
+  <!-- Top Promo Ticker -->
+  <div class="ticker">
+    <span>DISCOUNT: <strong>-20% OFF</strong> — CODE: <strong>HEWRRTX</strong> — ENDS IN: <strong id="promoCountdown">2d 00h 00m 00s</strong></span>
+    <button class="ticker-btn" type="button" id="promoCopyBtn">COPY CODE</button>
   </div>
 
-  <!-- Main Content -->
-  <main class="container">
-    <!-- Bento Hero -->
-    <section class="bento-hero">
-      <div class="bento-card bento-main">
-        <div>
-          <div class="hero-tag">● POWERED BY AYMAN</div>
-          <h1 id="heroTitle">هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن</h1>
-          <p id="heroDesc">ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر — خێرا، ڕێک و بە شێوەی Ticket.</p>
-        </div>
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <span class="brand-name">AZMAR</span>
+      <span class="brand-sub">// BY AYMAN</span>
+    </div>
+
+    <div class="header-controls">
+      <button class="ctrl-btn active" type="button" id="sideLangKuBtn" onclick="setLang('ku')">KU</button>
+      <button class="ctrl-btn" type="button" id="sideLangArBtn" onclick="setLang('ar')">AR</button>
+      <button class="ctrl-btn" type="button" id="sideLangEnBtn" onclick="setLang('en')">EN</button>
+      <button class="ctrl-btn" id="themeToggleBtn" type="button">LIGHT</button>
+      <a class="ctrl-btn" href="https://discord.gg/ZNvRt8DTbr" target="_blank" rel="noopener" id="supportLabel">DISCORD ↗</a>
+      <button class="ctrl-btn" id="accountBtn" type="button"><span id="accountLabel">LOGIN</span></button>
+      <button class="ctrl-btn" id="logoutBtn" type="button" style="display:none;">OUT</button>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        <span id="cartText">سەبەتە</span>
+        [<span id="cartCount">0</span>]
+      </button>
+    </div>
+  </header>
+
+  <!-- Swiss Hero Grid -->
+  <section class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-kicker">EST. 2026 — DIGITAL STOREFRONT</div>
+      <h1 id="heroTitle">هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن</h1>
+      <p id="heroDesc">ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر — خێرا، ڕێک و بە شێوەی Ticket.</p>
+    </div>
+    <div class="hero-right">
+      <div class="kpi-cell">
+        <span class="kpi-lbl" id="kpiStatus">دۆخی زیندوو</span>
+        <span class="kpi-val live">● UNDETECTED</span>
       </div>
-
-      <div class="bento-side">
-        <div class="bento-card promo-bento" id="promoBanner">
-          <div class="promo-top">
-            <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">⚡ -20% DISCOUNT</span>
-            <span style="font-size:0.76rem;color:var(--muted);direction:ltr;" id="promoCountdown">2d 00h 00m 00s</span>
-          </div>
-          <div class="promo-top">
-            <span class="promo-code-pill">HEWRRTX</span>
-            <button class="promo-copy-btn" type="button" id="promoCopyBtn">Copy</button>
-          </div>
-        </div>
-
-        <div class="stats-mini-grid">
-          <div class="stat-tile">
-            <strong class="live">● UNDETECTED</strong>
-            <span id="kpiStatus">دۆخی زیندوو</span>
-          </div>
-          <div class="stat-tile">
-            <strong>∞ STOCK</strong>
-            <span id="kpiStock">خێرا</span>
-          </div>
-          <div class="stat-tile">
-            <strong>€4.99</strong>
-            <span id="kpiSpoofer">دەستپێکی سپووفەر</span>
-          </div>
-          <div class="stat-tile">
-            <strong>24/7</strong>
-            <span>Discord Ticket</span>
-          </div>
-        </div>
+      <div class="kpi-cell">
+        <span class="kpi-lbl" id="kpiStock">خێرا</span>
+        <span class="kpi-val">∞ STOCK</span>
       </div>
-    </section>
-
-    <!-- Category Pills & Search -->
-    <section id="productsSection">
-      <div class="filter-bar">
-        <div class="cat-pills" id="catTabs">
-          <button class="cat-pill active" data-cat="all" id="catAllLabel">هەموو پاکێجەکان</button>
-          <button class="cat-pill" data-cat="optimizer">⚙️ SwiftOS Optimizer</button>
-          <button class="cat-pill" data-cat="aim">🎯 Dstn Aim</button>
-          <button class="cat-pill" data-cat="cheat">🔥 <span id="catCheatLabel">چیتەکان</span></button>
-          <button class="cat-pill" data-cat="spoofer">🛡️ <span id="catSpooferLabel">سپووفەر</span></button>
-          <button class="cat-pill" data-cat="nitro">⚡ <span id="catNitroLabel">نیترو و بووست</span></button>
-          <button class="cat-pill" data-cat="accounts">🪪 <span id="catAccountsLabel">ئەکاونتی کۆن</span></button>
-        </div>
-
-        <div class="search-sort">
-          <input id="searchInput" type="search" placeholder="گەڕان لە خزمەتگوزارییەکان..." />
-          <select id="categorySelect" style="display:none;">
-            <option value="all">All</option>
-            <option value="optimizer">Optimizer</option>
-            <option value="aim">Aim</option>
-            <option value="nitro">Nitro</option>
-            <option value="spoofer">Spoofer</option>
-            <option value="accounts">Accounts</option>
-            <option value="cheat">Cheat</option>
-          </select>
-          <select id="sortSelect">
-            <option value="default">ڕیزکردنی بنەڕەت</option>
-            <option value="low">نرخ: کەم بۆ زۆر</option>
-            <option value="high">نرخ: زۆر بۆ کەم</option>
-          </select>
-        </div>
+      <div class="kpi-cell">
+        <span class="kpi-lbl" id="kpiSpoofer">دەستپێکی سپووفەر</span>
+        <span class="kpi-val gold">€4.99</span>
       </div>
-
-      <div class="grid" id="productsGrid"></div>
-    </section>
-
-    <!-- Vouches -->
-    <section class="section-block" id="vouchesSection">
-      <h2 class="section-title" id="vouchesHeading">بۆچوونی کڕیاران (Vouches)</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <div class="vouch-top"><strong dir="ltr">@i.998</strong><span class="vouch-stars">★★★★★</span></div>
-          <p>خێرا چالاک کرا، هیچ کێشەیەکی نەبوو لە FiveM.</p>
-        </div>
-        <div class="info-card">
-          <div class="vouch-top"><strong dir="ltr">@i.998</strong><span class="vouch-stars">★★★★★</span></div>
-          <p>پشتگیری باش و نرخەکان گونجاون.</p>
-        </div>
-        <div class="info-card">
-          <div class="vouch-top"><strong dir="ltr">@i.998</strong><span class="vouch-stars">★★★★★</span></div>
-          <p>ئەکاونت و بووستەکان بە خێرایی گەیشتن.</p>
-        </div>
+      <div class="kpi-cell">
+        <span class="kpi-lbl">SUPPORT</span>
+        <span class="kpi-val">24/7</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section class="section-block" id="faqSection">
-      <h2 class="section-title" id="faqHeading">پرسیارە باوەکان و مەرجەکان</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>چۆن داواکاری تەواو بکەم؟</h3>
-          <p>سەرەتا Login بکە، پاکێجەکە بخەرە سەبەتە، کۆدی HEWRRTX دابنێ و لە Ticketـی دیسکۆرد Pasteـی بکە.</p>
-        </div>
-        <div class="info-card">
-          <h3>شێوازەکانی پارەدان چین؟</h3>
-          <p>لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت.</p>
-        </div>
-        <div class="info-card">
-          <h3>مەرجی گەڕانەوەی پارە (Refund)</h3>
-          <p>بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە.</p>
-        </div>
-      </div>
-    </section>
+  <!-- Filter Strip -->
+  <div class="filter-strip">
+    <div class="cat-list" id="catTabs">
+      <button class="cat-btn active" data-cat="all" id="catAllLabel">هەموو پاکێجەکان</button>
+      <button class="cat-btn" data-cat="optimizer">SwiftOS Optimizer</button>
+      <button class="cat-btn" data-cat="aim">Dstn Aim</button>
+      <button class="cat-btn" data-cat="cheat" id="catCheatLabel">چیتەکان</button>
+      <button class="cat-btn" data-cat="spoofer" id="catSpooferLabel">سپووفەر</button>
+      <button class="cat-btn" data-cat="nitro" id="catNitroLabel">نیترو و بووست</button>
+      <button class="cat-btn" data-cat="accounts" id="catAccountsLabel">ئەکاونتی کۆن</button>
+    </div>
 
-    <!-- Admin Panel -->
-    <section class="admin-panel" id="adminPanel">
-      <h2 style="margin-top:0;">پەنێلی دەستکاری نرخەکان (Azmar Vault)</h2>
-      <div id="adminList"></div>
-      <div class="admin-actions">
-        <button class="save-btn" id="savePricesBtn">پاشەکەوت بۆ هەموو خەڵک</button>
-        <button class="reset-btn" id="copyJsonBtn">کۆپی JSON</button>
-        <button class="reset-btn" id="resetPricesBtn">گەڕانەوە بۆ سەرەتا</button>
-      </div>
-    </section>
+    <div class="search-group">
+      <input id="searchInput" type="search" placeholder="گەڕان لە خزمەتگوزارییەکان..." />
+      <select id="sortSelect">
+        <option value="default">ڕیزکردنی بنەڕەت</option>
+        <option value="low">نرخ: کەم بۆ زۆر</option>
+        <option value="high">نرخ: زۆر بۆ کەم</option>
+      </select>
+    </div>
+  </div>
+  <select id="categorySelect" style="display:none;">
+    <option value="all">all</option>
+    <option value="optimizer">optimizer</option>
+    <option value="aim">aim</option>
+    <option value="nitro">nitro</option>
+    <option value="spoofer">spoofer</option>
+    <option value="accounts">accounts</option>
+    <option value="cheat">cheat</option>
+  </select>
 
-    <!-- Footer -->
-    <footer>
-      <span>AZMAR VAULT — POWERED BY AYMAN</span>
-      <div class="stats-bar">
-        <span>👁️ <span id="todayVisitorsLabel">سەردانی ئەمڕۆ</span>: <strong id="todayVisitorsCount">0</strong></span>
-        <span>•</span>
-        <span>📊 <span id="totalVisitorsLabel">کۆی سەردانیکەران</span>: <strong id="totalVisitorsCount">0</strong></span>
+  <!-- Products -->
+  <section class="products-grid" id="productsGrid"></section>
+
+  <!-- Vouches -->
+  <section class="section-band" id="vouchesSection">
+    <div class="band-header" id="vouchesHeading">بۆچوونی کڕیاران (VOUCHES)</div>
+    <div class="band-grid">
+      <div class="band-cell">
+        <div class="row" style="margin-bottom:0.5rem;"><strong dir="ltr">@i.998</strong><span class="stars">★★★★★</span></div>
+        <p>خێرا چالاک کرا، هیچ کێشەیەکی نەبوو لە FiveM.</p>
       </div>
-      <button class="admin-link" id="toggleAdminBtn">Admin Panel</button>
-    </footer>
-  </main>
+      <div class="band-cell">
+        <div class="row" style="margin-bottom:0.5rem;"><strong dir="ltr">@i.998</strong><span class="stars">★★★★★</span></div>
+        <p>پشتگیری باش و نرخەکان گونجاون.</p>
+      </div>
+      <div class="band-cell">
+        <div class="row" style="margin-bottom:0.5rem;"><strong dir="ltr">@i.998</strong><span class="stars">★★★★★</span></div>
+        <p>ئەکاونت و بووستەکان بە خێرایی گەیشتن.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-band" id="faqSection">
+    <div class="band-header" id="faqHeading">پرسیارە باوەکان و مەرجەکان</div>
+    <div class="band-grid">
+      <div class="band-cell">
+        <h3>چۆن داواکاری تەواو بکەم؟</h3>
+        <p>سەرەتا Login بکە، پاکێجەکە بخەرە سەبەتە، کۆدی HEWRRTX دابنێ و لە Ticketـی دیسکۆرد Pasteـی بکە.</p>
+      </div>
+      <div class="band-cell">
+        <h3>شێوازەکانی پارەدان چین؟</h3>
+        <p>لە ڕێگەی Ticketـەوە لەگەڵ تیمی Azmar shop ڕێکدەکەویت.</p>
+      </div>
+      <div class="band-cell">
+        <h3>مەرجی گەڕانەوەی پارە (Refund)</h3>
+        <p>بەرهەمە دیجیتاڵییەکان دوای گەیاندن یان چالاککردن گەڕانەوەی پارەیان نییە.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Panel -->
+  <section class="admin-panel" id="adminPanel">
+    <h2 style="margin-top:0;">پەنێلی دەستکاری نرخەکان (Azmar Atelier)</h2>
+    <div id="adminList"></div>
+    <div class="admin-actions">
+      <button class="cart-btn" id="savePricesBtn">پاشەکەوت بۆ هەموو خەڵک</button>
+      <button class="ctrl-btn" id="copyJsonBtn">کۆپی JSON</button>
+      <button class="ctrl-btn" id="resetPricesBtn">گەڕانەوە بۆ سەرەتا</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>AZMAR ATELIER — POWERED BY AYMAN</span>
+    <span><span id="todayVisitorsLabel">سەردانی ئەمڕۆ</span>: <strong id="todayVisitorsCount">0</strong> / <span id="totalVisitorsLabel">کۆی سەردانیکەران</span>: <strong id="totalVisitorsCount">0</strong></span>
+    <button class="ctrl-btn" id="toggleAdminBtn">ADMIN PANEL</button>
+  </footer>
 
   <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer">
       <div class="row">
         <h2 style="margin:0;" id="drawerTitle">سەبەتەی Azmar shop</h2>
-        <button id="closeCartBtn" class="copy-mini">داخستن</button>
+        <button id="closeCartBtn" class="ctrl-btn">داخستن</button>
       </div>
       <div class="cart-items" id="cartItems"></div>
 
       <div class="promo-row">
-        <input id="promoInput" type="text" placeholder="کۆدی داشکاندن (HEWRRTX)" />
-        <button type="button" id="applyPromoBtn">Apply</button>
+        <input id="promoInput" type="text" placeholder="HEWRRTX" />
+        <button type="button" id="applyPromoBtn" class="ctrl-btn active">APPLY</button>
       </div>
-      <div class="promo-msg" id="promoMsg"></div>
+      <div id="promoMsg" style="font-size:0.8rem;min-height:1rem;color:var(--emerald);"></div>
 
-      <div class="summary-box">
+      <div style="border-top:1px solid var(--line);padding-top:0.85rem;display:flex;flex-direction:column;gap:0.4rem;">
         <div class="row"><span id="subtotalLabel">کۆی سەرەتایی:</span><span id="cartSubtotal">$0.00</span></div>
         <div class="row" id="discountRow" style="display:none;color:var(--emerald);"><span id="discountLabel">داشکاندن (20%):</span><span id="cartDiscount">-$0.00</span></div>
         <div class="row"><strong id="totalLabel">کۆی گشتی:</strong><strong id="cartTotal">$0.00</strong></div>
@@ -1021,7 +762,7 @@
       <button class="checkout-btn" id="checkoutBtn">تەواوکردنی داواکاری لە Ticket</button>
 
       <div class="orders-box">
-        <h3 id="myOrdersHeading">داواکارییەکانی من</h3>
+        <h3 style="margin:0 0 0.6rem;font-size:0.9rem;" id="myOrdersHeading">داواکارییەکانی من</h3>
         <div id="ordersList"></div>
       </div>
     </aside>
@@ -1045,7 +786,7 @@
     function applyTheme(mode) {
       const isLight = mode === "light";
       document.body.classList.toggle("theme-light", isLight);
-      themeToggleBtn.textContent = isLight ? "🌙" : "☀️";
+      themeToggleBtn.textContent = isLight ? "DARK" : "LIGHT";
     }
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
     themeToggleBtn.addEventListener("click", () => {
@@ -1055,25 +796,25 @@
     });
 
     const defaultProducts = [
-      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "UNDETECTED", currency: "$", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "⚙️", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
-      { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", currency: "$", price: 5, img: "./image.png", icon: "🎯", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
-      { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", currency: "$", price: 150, img: "./download%20(44).jpg", icon: "🔥", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
-      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "", currency: "$", price: 4, img: "./download%20(42).jpg", icon: "⚡", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
-      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "", currency: "$", price: 6, img: "./download%20(42).jpg", icon: "🚀", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
+      { id: 14, name: "SwiftOS Optimizer", cat: "optimizer", status: "UNDETECTED", currency: "$", price: 30, img: "./Cleaner%20-Master%20Optimizer%20Free.jpg", icon: "01", desc: "باشترکردنی خێرایی ویندۆز، کەمکردنەوەی دیلەی و FPS بۆ یارییەکان." },
+      { id: 15, name: "Dstn Aim", cat: "aim", status: "UNDETECTED", currency: "$", price: 5, img: "./image.png", icon: "02", desc: "پاکێجی تایبەتی Dstn Aim بۆ یاری." },
+      { id: 16, name: "Vionex cheat External cutume bulid", cat: "cheat", status: "UNDETECTED", currency: "$", price: 150, img: "./download%20(44).jpg", icon: "03", desc: "وەشانی تایبەتی Vionex cheat External custom build." },
+      { id: 1, name: "Nitro discord 1 month", cat: "nitro", status: "", currency: "$", price: 4, img: "./download%20(42).jpg", icon: "04", desc: "بووستی سێرڤەر و تایبەتمەندییەکانی دیسکۆرد بۆ یەک مانگ." },
+      { id: 2, name: "Server Boost Pack (14x)", cat: "nitro", status: "", currency: "$", price: 6, img: "./download%20(42).jpg", icon: "05", desc: "بەرزکردنەوەی ئاستی سێرڤەر بۆ ماوەی دیاریکراو." },
       {
-        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "UNDETECTED", currency: "€", img: "./Good%20Morning_.jpg?v=4", icon: "🛡️",
+        id: 10, name: "ROB RUN SPOOFER", cat: "spoofer", status: "UNDETECTED", currency: "€", img: "./Good%20Morning_.jpg?v=4", icon: "06",
         desc: "هەڵبژاردنی ماوەی سپووفەر.",
         variants: [
-          { key: "1d", label: "Daily", days: 1, price: 4.99, popular: false },
-          { key: "1w", label: "Weekly", days: 7, price: 12.49, popular: false },
+          { key: "1d", label: "Daily", days: 1, price: 4.99 },
+          { key: "1w", label: "Weekly", days: 7, price: 12.49 },
           { key: "1m", label: "Monthly", days: 30, price: 24.99, popular: true },
-          { key: "life", label: "Lifetime", days: null, price: 249.99, popular: false, bestValue: true }
+          { key: "life", label: "Lifetime", days: null, price: 249.99, bestValue: true }
         ]
       },
-      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "", currency: "$", price: 15, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
-      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "", currency: "$", price: 5, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
-      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "", currency: "$", price: 4, img: "./download%20(42).jpg", icon: "🪪", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
-      { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", currency: "$", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "🕵️", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
+      { id: 11, name: "Old Account discord 2016", cat: "accounts", status: "", currency: "$", price: 15, img: "./download%20(42).jpg", icon: "07", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٦)." },
+      { id: 12, name: "Old Account discord 2017", cat: "accounts", status: "", currency: "$", price: 5, img: "./download%20(42).jpg", icon: "08", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٧)." },
+      { id: 13, name: "Old Account discord 2018", cat: "accounts", status: "", currency: "$", price: 4, img: "./download%20(42).jpg", icon: "09", desc: "ئەکاونتی کۆنی دیسکۆرد (٢٠١٨)." },
+      { id: 7, name: "Rob bun cheat", cat: "cheat", status: "UNDETECTED", currency: "$", price: 22, img: "./Good%20Morning_.jpg?v=4", icon: "10", desc: "پاکێجی تایبەتی Rob bun cheat بۆ سێرڤەر و یاری." }
     ];
 
     const descI18n = {
@@ -1121,12 +862,11 @@
     const i18n = {
       ku: {
         dir: "rtl", gateTitle: "چوونە ژوورەوە", gateSub: "بۆ داواکاری کردن پێویستە ئەکاونتت هەبێت و Login بکەیت",
-        labelUsername: "Username (ناوی بەکارهێنەر)", labelDiscord: "Discord Tag / ID",
+        labelUsername: "USERNAME", labelDiscord: "DISCORD TAG / ID",
         loginErr: "تکایە Username و Discord IDـی دروست بنووسە.", loginSubmitBtn: "دەستپێبکە و بچۆ ناو شۆپ",
-        navProducts: "پاکێجەکان", catAllLabel: "هەموو پاکێجەکان", catCheatLabel: "چیتەکان", catSpooferLabel: "سپووفەر",
+        catAllLabel: "هەموو پاکێجەکان", catCheatLabel: "چیتەکان", catSpooferLabel: "سپووفەر",
         catNitroLabel: "نیترو و بووست", catAccountsLabel: "ئەکاونتی کۆن",
-        linkVouchesLabel: "بۆچوونەکان", linkFaqLabel: "پرسیار و مەرج",
-        supportLabel: "دیسکۆرد ↗", cartText: "سەبەتە",
+        supportLabel: "DISCORD ↗", cartText: "سەبەتە",
         heroTitle: "هەموو خزمەتگوزارییە دیجیتاڵییەکانت لە یەک شوێن",
         heroDesc: "ئەندامێتی، بووستی سێرڤەر، سپووفەر و زۆر شتی تر — خێرا، ڕێک و بە شێوەی Ticket.",
         kpiStatus: "دۆخی زیندوو", kpiStock: "خێرا", kpiSpoofer: "دەستپێکی سپووفەر",
@@ -1134,68 +874,63 @@
         sortDefault: "ڕیزکردنی بنەڕەت", sortLow: "نرخ: کەم بۆ زۆر", sortHigh: "نرخ: زۆر بۆ کەم",
         drawerTitle: "سەبەتەی Azmar shop", closeCartBtn: "داخستن",
         subtotalLabel: "کۆی سەرەتایی:", discountLabel: "داشکاندن (20%):", totalLabel: "کۆی گشتی:",
-        checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "زیادکردن بۆ سەبەتە",
+        checkoutBtn: "تەواوکردنی داواکاری لە Ticket", addBtn: "زیادکردن +",
         removeBtn: "لابردن", emptyCart: "سەبەتەکەت بەتاڵە.", qtyLabel: "بڕ",
-        chooseVariant: "ماوەی پاکێج هەڵبژێرە", copyNameBtn: "کۆپی ناو",
-        afterCode: "دوای HEWRRTX", mostPopular: "★ زۆرترین", bestValue: "Best value",
-        vouchesHeading: "بۆچوونی کڕیاران (Vouches)", faqHeading: "پرسیارە باوەکان و مەرجەکان",
+        chooseVariant: "CHOOSE VARIANT", copyNameBtn: "کۆپی ناو",
+        afterCode: "دوای HEWRRTX", vouchesHeading: "بۆچوونی کڕیاران (VOUCHES)", faqHeading: "پرسیارە باوەکان و مەرجەکان",
         myOrdersHeading: "داواکارییەکانی من", noOrders: "هیچ داواکارییەک تۆمار نەکراوە.", copyBtn: "کۆپی",
         todayVisitorsLabel: "سەردانی ئەمڕۆ", totalVisitorsLabel: "کۆی سەردانیکەران",
-        promoOk: "کۆدی HEWRRTX چالاک کرا (20% داشکاندن).", promoBad: "کۆدی داشکاندن هەڵەیە.",
+        promoOk: "کۆدی HEWRRTX چالاک کرا (20%).", promoBad: "کۆدی داشکاندن هەڵەیە.",
         promoExpired: "کۆدی داشکاندن بەسەر چوو.", copiedText: "کۆپی کرا!",
-        needLogin: "سەرەتا پێویستە Login بکەیت بۆ داواکاری."
+        needLogin: "سەرەتا پێویستە Login بکەیت."
       },
       ar: {
         dir: "rtl", gateTitle: "تسجيل الدخول", gateSub: "يجب تسجيل الدخول لطلب المنتجات",
-        labelUsername: "Username (اسم المستخدم)", labelDiscord: "Discord Tag / ID",
-        loginErr: "يرجى إدخال Username وDiscord ID بشكل صحيح.", loginSubmitBtn: "دخول للمتجر",
-        navProducts: "الباقات", catAllLabel: "كل الباقات", catCheatLabel: "أدوات اللعب", catSpooferLabel: "سبوفر HWID",
+        labelUsername: "USERNAME", labelDiscord: "DISCORD TAG / ID",
+        loginErr: "يرجى إدخال البيانات بشكل صحيح.", loginSubmitBtn: "دخول للمتجر",
+        catAllLabel: "كل الباقات", catCheatLabel: "أدوات اللعب", catSpooferLabel: "سبوفر HWID",
         catNitroLabel: "نيترو وبوستات", catAccountsLabel: "حسابات قديمة",
-        linkVouchesLabel: "آراء العملاء", linkFaqLabel: "الأسئلة والسياسة",
-        supportLabel: "ديسكورد ↗", cartText: "السلة",
+        supportLabel: "DISCORD ↗", cartText: "السلة",
         heroTitle: "جميع خدماتك الرقمية في مكان واحد",
         heroDesc: "اشتراكات، بوستات سيرفر، سبوفر والمزيد — بسرعة وسهولة عبر Ticket.",
         kpiStatus: "الحالة المباشرة", kpiStock: "فوري", kpiSpoofer: "يبدأ من",
         searchPlaceholder: "ابحث في الخدمات...",
-        sortDefault: "الترتيب الافتراضي", sortLow: "السعر: الأقل إلى الأعلى", sortHigh: "السعر: الأعلى إلى الأقل",
+        sortDefault: "الترتيب الافتراضي", sortLow: "الأقل إلى الأعلى", sortHigh: "الأعلى إلى الأقل",
         drawerTitle: "سلة Azmar shop", closeCartBtn: "إغلاق",
         subtotalLabel: "المجموع الفرعي:", discountLabel: "خصم (20%):", totalLabel: "المجموع:",
-        checkoutBtn: "إتمام الطلب في Ticket", addBtn: "أضف إلى السلة",
+        checkoutBtn: "إتمام الطلب في Ticket", addBtn: "إضافة +",
         removeBtn: "حذف", emptyCart: "سلتك فارغة.", qtyLabel: "الكمية",
-        chooseVariant: "اختر المدة", copyNameBtn: "نسخ الاسم",
-        afterCode: "بعد HEWRRTX", mostPopular: "★ الأكثر", bestValue: "Best value",
-        vouchesHeading: "آراء العملاء (Vouches)", faqHeading: "الأسئلة الشائعة والسياسات",
+        chooseVariant: "CHOOSE VARIANT", copyNameBtn: "نسخ الاسم",
+        afterCode: "بعد HEWRRTX", vouchesHeading: "آراء العملاء (VOUCHES)", faqHeading: "الأسئلة الشائعة والسياسات",
         myOrdersHeading: "طلباتي", noOrders: "لا توجد طلبات مسجلة.", copyBtn: "نسخ",
         todayVisitorsLabel: "زوار اليوم", totalVisitorsLabel: "إجمالي الزوار",
-        promoOk: "تم تفعيل كود HEWRRTX (خصم 20%).", promoBad: "كود الخصم غير صحيح.",
-        promoExpired: "انتهت صلاحية كود الخصم.", copiedText: "تم النسخ!",
-        needLogin: "يجب تسجيل الدخول أولاً لإتمام الطلب."
+        promoOk: "تم تفعيل كود HEWRRTX (20%).", promoBad: "كود الخصم غير صحيح.",
+        promoExpired: "انتهت صلاحية الكود.", copiedText: "تم النسخ!",
+        needLogin: "يجب تسجيل الدخول أولاً."
       },
       en: {
-        dir: "ltr", gateTitle: "Sign In", gateSub: "Sign in to place orders via Discord ticket",
-        labelUsername: "Username", labelDiscord: "Discord Tag / ID",
-        loginErr: "Please enter a valid Username and Discord ID.", loginSubmitBtn: "Enter Vault",
-        navProducts: "Packages", catAllLabel: "All Packages", catCheatLabel: "Cheats", catSpooferLabel: "HWID Spoofer",
-        catNitroLabel: "Nitro & Boosts", catAccountsLabel: "Old Accounts",
-        linkVouchesLabel: "Vouches", linkFaqLabel: "FAQ & Policy",
-        supportLabel: "Discord ↗", cartText: "Cart",
+        dir: "ltr", gateTitle: "SIGN IN", gateSub: "Sign in to place orders via Discord ticket",
+        labelUsername: "USERNAME", labelDiscord: "DISCORD TAG / ID",
+        loginErr: "Please enter valid credentials.", loginSubmitBtn: "ENTER STOREFRONT",
+        catAllLabel: "ALL", catCheatLabel: "CHEATS", catSpooferLabel: "SPOOFER",
+        catNitroLabel: "NITRO & BOOSTS", catAccountsLabel: "ACCOUNTS",
+        supportLabel: "DISCORD ↗", cartText: "CART",
         heroTitle: "All Your Digital Services in One Place",
         heroDesc: "Memberships, server boosts, spoofers and more — fast, clean and ticket-ready.",
-        kpiStatus: "Live Status", kpiStock: "Instant", kpiSpoofer: "Spoofer Start",
+        kpiStatus: "LIVE STATUS", kpiStock: "INSTANT", kpiSpoofer: "SPOOFER START",
         searchPlaceholder: "Search services...",
-        sortDefault: "Default order", sortLow: "Price: Low → High", sortHigh: "Price: High → Low",
-        drawerTitle: "Azmar shop Cart", closeCartBtn: "Close",
+        sortDefault: "Default", sortLow: "Low → High", sortHigh: "High → Low",
+        drawerTitle: "Azmar shop Cart", closeCartBtn: "CLOSE",
         subtotalLabel: "Subtotal:", discountLabel: "Discount (20%):", totalLabel: "Total:",
-        checkoutBtn: "Checkout in Ticket", addBtn: "Add to cart",
+        checkoutBtn: "CHECKOUT IN TICKET", addBtn: "ADD +",
         removeBtn: "Remove", emptyCart: "Your cart is empty.", qtyLabel: "Qty",
-        chooseVariant: "CHOOSE A VARIANT", copyNameBtn: "Copy name",
-        afterCode: "after HEWRRTX", mostPopular: "★ POPULAR", bestValue: "Best value",
-        vouchesHeading: "Customer Vouches", faqHeading: "FAQ & Policy",
-        myOrdersHeading: "My Orders", noOrders: "No orders recorded yet.", copyBtn: "Copy",
-        todayVisitorsLabel: "Today's visits", totalVisitorsLabel: "Total visitors",
-        promoOk: "Code HEWRRTX applied (20% off).", promoBad: "Invalid promo code.",
-        promoExpired: "Promo code has expired.", copiedText: "Copied!",
-        needLogin: "Please sign in before ordering."
+        chooseVariant: "CHOOSE VARIANT", copyNameBtn: "COPY",
+        afterCode: "after HEWRRTX", vouchesHeading: "CUSTOMER VOUCHES", faqHeading: "FAQ & POLICY",
+        myOrdersHeading: "MY ORDERS", noOrders: "No orders recorded yet.", copyBtn: "COPY",
+        todayVisitorsLabel: "Today", totalVisitorsLabel: "Total",
+        promoOk: "Code HEWRRTX applied (20%).", promoBad: "Invalid promo code.",
+        promoExpired: "Promo code expired.", copiedText: "COPIED",
+        needLogin: "Please sign in first."
       }
     };
 
@@ -1210,9 +945,9 @@
     const adminList = document.getElementById("adminList");
     const gateScreen = document.getElementById("gateScreen");
 
-    document.querySelectorAll("#catTabs .cat-pill").forEach(btn => {
+    document.querySelectorAll("#catTabs .cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#catTabs .cat-pill").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#catTabs .cat-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         categorySelect.value = btn.dataset.cat;
         renderProducts();
@@ -1244,8 +979,8 @@
       document.getElementById("promoInput").value = PROMO_CODE;
       document.getElementById("applyPromoBtn").click();
       const b = document.getElementById("promoCopyBtn");
-      b.textContent = i18n[lang].copiedText;
-      setTimeout(() => b.textContent = "Copy", 1200);
+      b.textContent = "COPIED";
+      setTimeout(() => b.textContent = "COPY CODE", 1200);
     });
 
     function copyProductName(name, btn) {
@@ -1278,11 +1013,11 @@
       const acc = document.getElementById("accountLabel");
       const out = document.getElementById("logoutBtn");
       if (currentUser && currentUser.username) {
-        acc.textContent = currentUser.username;
-        out.style.display = "inline-flex";
+        acc.textContent = currentUser.username.toUpperCase();
+        out.style.display = "inline-block";
         gateScreen.classList.add("hidden");
       } else {
-        acc.textContent = "Login";
+        acc.textContent = "LOGIN";
         out.style.display = "none";
         gateScreen.classList.remove("hidden");
       }
@@ -1332,14 +1067,11 @@
       document.getElementById("labelUsername").textContent = t.labelUsername;
       document.getElementById("labelDiscord").textContent = t.labelDiscord;
       document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
-      document.getElementById("navProducts").textContent = t.navProducts;
       document.getElementById("catAllLabel").textContent = t.catAllLabel;
       document.getElementById("catCheatLabel").textContent = t.catCheatLabel;
       document.getElementById("catSpooferLabel").textContent = t.catSpooferLabel;
       document.getElementById("catNitroLabel").textContent = t.catNitroLabel;
       document.getElementById("catAccountsLabel").textContent = t.catAccountsLabel;
-      document.getElementById("linkVouchesLabel").textContent = t.linkVouchesLabel;
-      document.getElementById("linkFaqLabel").textContent = t.linkFaqLabel;
       document.getElementById("supportLabel").textContent = t.supportLabel;
       document.getElementById("cartText").textContent = t.cartText;
       document.getElementById("heroTitle").textContent = t.heroTitle;
@@ -1375,7 +1107,7 @@
       box.innerHTML = list.slice(0, 6).map((o, i) => `
         <div class="order-card">
           <div><strong>${o.id}</strong> • ${o.summaryTotal || ""}<div style="color:var(--muted);font-size:0.74rem;">${o.date}</div></div>
-          <button class="copy-mini" type="button" onclick="copyOrder(${i})">${t.copyBtn}</button>
+          <button class="ctrl-btn" type="button" onclick="copyOrder(${i})">${t.copyBtn}</button>
         </div>
       `).join("");
     }
@@ -1401,7 +1133,7 @@
         })
         .sort((a, b) => sortMode === "low" ? getProductPrice(a) - getProductPrice(b) : sortMode === "high" ? getProductPrice(b) - getProductPrice(a) : 0);
 
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = filtered.map((p, idx) => {
         const curr = p.currency || "$";
         const unitPrice = getProductPrice(p);
         const qty = selectedQtys[p.id] || 1;
@@ -1410,22 +1142,15 @@
         const activeKey = selectedVariants[p.id] || (p.variants && p.variants[0].key);
         const descText = (descI18n[p.id] && descI18n[p.id][lang]) || p.desc;
         const safeName = p.name.replace(/'/g, "\\'");
+        const num = String(idx + 1).padStart(2, "0");
 
         const variantsHtml = p.variants ? `
           <div class="variant-box">
             <div class="variant-label">${t.chooseVariant}</div>
             ${p.variants.map(v => `
               <div class="variant-opt ${v.key === activeKey ? "active" : ""}" onclick="selectVariant(${p.id}, '${v.key}')">
-                <div class="variant-left">
-                  <span>${v.key === activeKey ? "◉" : "○"}</span>
-                  <span>${v.label}</span>
-                  ${v.popular ? `<span class="badge-popular">${t.mostPopular}</span>` : ""}
-                  ${v.bestValue ? `<span class="badge-value">${t.bestValue}</span>` : ""}
-                </div>
-                <div class="variant-right">
-                  <div class="variant-price">${curr}${Number(v.price).toFixed(2)}</div>
-                  ${v.days ? `<div class="variant-day">${curr}${(v.price / v.days).toFixed(2)}/d</div>` : ""}
-                </div>
+                <span>${v.key === activeKey ? "■" : "□"} ${v.label}</span>
+                <strong dir="ltr">${curr}${Number(v.price).toFixed(2)}</strong>
               </div>
             `).join("")}
           </div>
@@ -1433,12 +1158,12 @@
 
         return `
           <article class="card">
+            <div class="card-top-bar">
+              <span>NO. ${num} / ${p.cat.toUpperCase()}</span>
+              ${p.status ? `<span class="status-tag">● ${p.status}</span>` : `<span>AVAILABLE</span>`}
+            </div>
             <div class="card-media">
-              ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : `<div class="media-placeholder">${p.icon}</div>`}
-              <div class="media-badges">
-                <span class="badge-cat">${p.cat.toUpperCase()}</span>
-                ${p.status ? `<span class="badge-status">● ${p.status}</span>` : ""}
-              </div>
+              ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />` : `<div class="media-placeholder">${num}</div>`}
             </div>
             <div class="card-body">
               <div class="title-row">
@@ -1447,7 +1172,7 @@
               </div>
               <p class="desc">${descText}</p>
               ${variantsHtml}
-              <div class="qty-box">
+              <div class="qty-row">
                 <span>${t.qtyLabel}</span>
                 <div class="qty-controls">
                   <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
@@ -1465,7 +1190,7 @@
             </div>
           </article>
         `;
-      }).join("") || `<p style="color:var(--muted)">هیچ پاکێجێک نەدۆزرایەوە.</p>`;
+      }).join("") || `<div style="padding:2rem;color:var(--muted)">هیچ پاکێجێک نەدۆزرایەوە.</div>`;
     }
 
     function selectVariant(id, key) { selectedVariants[id] = key; renderProducts(); }
